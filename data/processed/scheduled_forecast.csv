@@ -1,0 +1,29 @@
+month,series,point,low,high,basis
+2026-11,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2026-12,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-01,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-02,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-03,Festival and large event filings,547944.0,0.0,5260029.0,median of 4 springs; high = largest spring in one month
+2027-04,Festival and large event filings,2926871.0,0.0,5260029.0,median of 4 springs; high = largest spring in one month
+2027-05,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-06,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-07,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-08,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2027-09,Festival and large event filings,0.0,0.0,14395075.0,October amount could shift to this month
+2027-10,Festival and large event filings,13331275.0,0.0,14395075.0,median of 4 Octobers; low = no event or moved
+2027-11,Festival and large event filings,0.0,0.0,14395075.0,October amount could shift to this month
+2027-12,Festival and large event filings,0.0,0.0,0.0,no scheduled event
+2026-11,UT campus,4026971.0,192169.0,4026971.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2026-12,UT campus,1003516.0,102813.0,1276638.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-01,UT campus,578568.0,578568.0,1042083.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-02,UT campus,2064436.0,1913448.0,2064436.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-03,UT campus,1792610.0,1792610.0,1925265.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-04,UT campus,2617428.0,1164298.0,2617428.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-05,UT campus,3282901.0,1898633.0,3620301.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-06,UT campus,1530264.0,269711.0,1533221.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-07,UT campus,1438184.0,51113.0,1771203.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-08,UT campus,2169133.0,69373.0,2249103.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-09,UT campus,6393324.0,200970.0,7269076.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-10,UT campus,5234982.0,415860.0,7524761.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-11,UT campus,4026971.0,192169.0,4026971.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"
+2027-12,UT campus,1003516.0,102813.0,1276638.0,"sum of parts (arena, stadium, other campus), each from full-reporting years; low = same month 2025"

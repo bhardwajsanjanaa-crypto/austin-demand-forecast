@@ -1,0 +1,28 @@
+model,unique_id,MASE,WAPE_pct,bias_pct,points,coverage_80_pct,coverage_95_pct,review_flags
+ETS + Fri/Sat (runner-up),Airport,2.35,12.927,5.073,12.0,91.667,100.0,0
+ETS + Fri/Sat (runner-up),Austin ex-campus,0.633,2.49,0.36,12.0,100.0,100.0,0
+ETS + Fri/Sat (runner-up),Central,0.449,1.672,0.865,12.0,91.667,100.0,0
+ETS + Fri/Sat (runner-up),Downtown,1.157,6.158,-4.502,12.0,83.333,100.0,0
+ETS + Fri/Sat (runner-up),East and Riverside,1.426,6.732,-1.145,12.0,75.0,83.333,0
+ETS + Fri/Sat (runner-up),North and Domain,0.609,2.969,1.869,12.0,91.667,100.0,0
+ETS + Fri/Sat (runner-up),South,1.693,7.368,6.872,12.0,50.0,75.0,4
+ETS + Fri/Sat (runner-up),South Central,1.588,7.454,-7.454,12.0,41.667,75.0,5
+ETS + Fri/Sat (runner-up),West and Lakes,0.638,2.63,1.811,12.0,91.667,100.0,0
+Final (locked),Airport,1.717,9.443,-0.425,12.0,91.667,91.667,0
+Final (locked),Austin ex-campus,0.643,2.531,-1.418,12.0,75.0,100.0,1
+Final (locked),Central,0.383,1.426,-0.77,12.0,100.0,100.0,0
+Final (locked),Downtown,0.995,5.293,-2.526,12.0,83.333,100.0,0
+Final (locked),East and Riverside,1.037,4.895,-1.822,12.0,83.333,100.0,0
+Final (locked),North and Domain,0.472,2.3,0.565,12.0,100.0,100.0,0
+Final (locked),South,1.183,5.148,3.78,12.0,91.667,100.0,0
+Final (locked),South Central,1.346,6.321,-6.321,12.0,91.667,100.0,0
+Final (locked),West and Lakes,0.415,1.711,0.578,12.0,100.0,100.0,0
+Seasonal naive (baseline),Airport,2.782,15.3,-9.783,12.0,91.667,91.667,0
+Seasonal naive (baseline),Austin ex-campus,1.009,3.973,-1.808,12.0,100.0,100.0,0
+Seasonal naive (baseline),Central,1.043,3.882,-3.229,12.0,100.0,100.0,0
+Seasonal naive (baseline),Downtown,1.319,7.019,0.361,12.0,100.0,100.0,0
+Seasonal naive (baseline),East and Riverside,1.358,6.41,-4.696,12.0,100.0,100.0,0
+Seasonal naive (baseline),North and Domain,0.669,3.26,-1.827,12.0,100.0,100.0,0
+Seasonal naive (baseline),South,1.258,5.474,-2.042,12.0,100.0,100.0,0
+Seasonal naive (baseline),South Central,1.007,4.728,-3.32,12.0,100.0,100.0,0
+Seasonal naive (baseline),West and Lakes,0.578,2.381,-0.396,12.0,100.0,100.0,0

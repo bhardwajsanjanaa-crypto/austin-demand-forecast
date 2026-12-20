@@ -1,0 +1,1705 @@
+month,series,sales
+2015-01,Airport,867154.0
+2015-01,Central,3776156.0
+2015-01,Downtown,17398858.0
+2015-01,East and Riverside,3909513.0
+2015-01,North and Domain,9764022.0
+2015-01,South,2205288.0
+2015-01,South Central,5907178.0
+2015-01,West and Lakes,4952586.0
+2015-01,Austin ex-campus,48938893.0
+2015-01,Festival and large event filings,0.0
+2015-01,UT campus,124301.0
+2015-01,City total,49063194.0
+2015-02,Airport,823654.0
+2015-02,Central,3788738.0
+2015-02,Downtown,18156923.0
+2015-02,East and Riverside,4018096.0
+2015-02,North and Domain,9626221.0
+2015-02,South,2142529.0
+2015-02,South Central,6022176.0
+2015-02,West and Lakes,4891433.0
+2015-02,Austin ex-campus,49616239.0
+2015-02,Festival and large event filings,0.0
+2015-02,UT campus,178227.0
+2015-02,City total,49794466.0
+2015-03,Airport,1022857.0
+2015-03,Central,4364282.0
+2015-03,Downtown,30244376.0
+2015-03,East and Riverside,5887841.0
+2015-03,North and Domain,10596464.0
+2015-03,South,2500156.0
+2015-03,South Central,7214654.0
+2015-03,West and Lakes,5515521.0
+2015-03,Austin ex-campus,67519566.0
+2015-03,Festival and large event filings,0.0
+2015-03,UT campus,251629.0
+2015-03,City total,67771195.0
+2015-04,Airport,1009666.0
+2015-04,Central,4489770.0
+2015-04,Downtown,21311566.0
+2015-04,East and Riverside,4705634.0
+2015-04,North and Domain,10112604.0
+2015-04,South,2457774.0
+2015-04,South Central,6942939.0
+2015-04,West and Lakes,5885136.0
+2015-04,Austin ex-campus,57073913.0
+2015-04,Festival and large event filings,0.0
+2015-04,UT campus,161725.0
+2015-04,City total,57235638.0
+2015-05,Airport,781832.0
+2015-05,Central,4578629.0
+2015-05,Downtown,23189751.0
+2015-05,East and Riverside,5157427.0
+2015-05,North and Domain,10862389.0
+2015-05,South,2541306.0
+2015-05,South Central,7524476.0
+2015-05,West and Lakes,6844402.0
+2015-05,Austin ex-campus,61625550.0
+2015-05,Festival and large event filings,0.0
+2015-05,UT campus,268158.0
+2015-05,City total,61893708.0
+2015-06,Airport,876088.0
+2015-06,Central,3842125.0
+2015-06,Downtown,18632113.0
+2015-06,East and Riverside,4270338.0
+2015-06,North and Domain,9812247.0
+2015-06,South,2356553.0
+2015-06,South Central,6526643.0
+2015-06,West and Lakes,6388319.0
+2015-06,Austin ex-campus,52853369.0
+2015-06,Festival and large event filings,0.0
+2015-06,UT campus,100509.0
+2015-06,City total,52953878.0
+2015-07,Airport,834077.0
+2015-07,Central,3754804.0
+2015-07,Downtown,19763781.0
+2015-07,East and Riverside,4338883.0
+2015-07,North and Domain,9585768.0
+2015-07,South,2321291.0
+2015-07,South Central,6790760.0
+2015-07,West and Lakes,6433423.0
+2015-07,Austin ex-campus,53959910.0
+2015-07,Festival and large event filings,0.0
+2015-07,UT campus,70047.0
+2015-07,City total,54029957.0
+2015-08,Airport,894367.0
+2015-08,Central,3767808.0
+2015-08,Downtown,20100778.0
+2015-08,East and Riverside,4485050.0
+2015-08,North and Domain,9597437.0
+2015-08,South,2268695.0
+2015-08,South Central,6494467.0
+2015-08,West and Lakes,5822364.0
+2015-08,Austin ex-campus,53576773.0
+2015-08,Festival and large event filings,0.0
+2015-08,UT campus,146335.0
+2015-08,City total,53723108.0
+2015-09,Airport,806702.0
+2015-09,Central,4041367.0
+2015-09,Downtown,20769309.0
+2015-09,East and Riverside,4401781.0
+2015-09,North and Domain,9261943.0
+2015-09,South,2188066.0
+2015-09,South Central,6388928.0
+2015-09,West and Lakes,5449515.0
+2015-09,Austin ex-campus,53454978.0
+2015-09,Festival and large event filings,0.0
+2015-09,UT campus,688948.0
+2015-09,City total,54143926.0
+2015-10,Airport,952707.0
+2015-10,Central,4212518.0
+2015-10,Downtown,24191333.0
+2015-10,East and Riverside,5056895.0
+2015-10,North and Domain,9984694.0
+2015-10,South,2373459.0
+2015-10,South Central,7480053.0
+2015-10,West and Lakes,6022881.0
+2015-10,Austin ex-campus,60427536.0
+2015-10,Festival and large event filings,0.0
+2015-10,UT campus,271309.0
+2015-10,City total,60698845.0
+2015-11,Airport,892342.0
+2015-11,Central,3655579.0
+2015-11,Downtown,18976666.0
+2015-11,East and Riverside,4282815.0
+2015-11,North and Domain,9138518.0
+2015-11,South,2050542.0
+2015-11,South Central,6386807.0
+2015-11,West and Lakes,5342350.0
+2015-11,Austin ex-campus,50874743.0
+2015-11,Festival and large event filings,0.0
+2015-11,UT campus,471312.0
+2015-11,City total,51346055.0
+2015-12,Airport,883372.0
+2015-12,Central,3882566.0
+2015-12,Downtown,19811908.0
+2015-12,East and Riverside,4731755.0
+2015-12,North and Domain,10975019.0
+2015-12,South,2163157.0
+2015-12,South Central,6714543.0
+2015-12,West and Lakes,6094033.0
+2015-12,Austin ex-campus,55403133.0
+2015-12,Festival and large event filings,0.0
+2015-12,UT campus,284245.0
+2015-12,City total,55687378.0
+2016-01,Airport,653266.0
+2016-01,Central,3775773.0
+2016-01,Downtown,20051752.0
+2016-01,East and Riverside,4344961.0
+2016-01,North and Domain,10196154.0
+2016-01,South,2172602.0
+2016-01,South Central,6451499.0
+2016-01,West and Lakes,5622236.0
+2016-01,Austin ex-campus,53404288.0
+2016-01,Festival and large event filings,0.0
+2016-01,UT campus,163756.0
+2016-01,City total,53568044.0
+2016-02,Airport,840286.0
+2016-02,Central,3953219.0
+2016-02,Downtown,20661652.0
+2016-02,East and Riverside,4585059.0
+2016-02,North and Domain,10482996.0
+2016-02,South,2238303.0
+2016-02,South Central,6579839.0
+2016-02,West and Lakes,5626797.0
+2016-02,Austin ex-campus,55103807.0
+2016-02,Festival and large event filings,0.0
+2016-02,UT campus,183964.0
+2016-02,City total,55287771.0
+2016-03,Airport,1061794.0
+2016-03,Central,4072533.0
+2016-03,Downtown,30583832.0
+2016-03,East and Riverside,6082921.0
+2016-03,North and Domain,11198849.0
+2016-03,South,2390032.0
+2016-03,South Central,7333218.0
+2016-03,West and Lakes,6207402.0
+2016-03,Austin ex-campus,69061490.0
+2016-03,Festival and large event filings,0.0
+2016-03,UT campus,285778.0
+2016-03,City total,69347268.0
+2016-04,Airport,1130591.0
+2016-04,Central,4520840.0
+2016-04,Downtown,26416750.0
+2016-04,East and Riverside,5280224.0
+2016-04,North and Domain,11650583.0
+2016-04,South,2467546.0
+2016-04,South Central,7665489.0
+2016-04,West and Lakes,6798076.0
+2016-04,Austin ex-campus,66078519.0
+2016-04,Festival and large event filings,0.0
+2016-04,UT campus,264381.0
+2016-04,City total,66342900.0
+2016-05,Airport,839194.0
+2016-05,Central,4262696.0
+2016-05,Downtown,23037549.0
+2016-05,East and Riverside,4625244.0
+2016-05,North and Domain,11276545.0
+2016-05,South,2426645.0
+2016-05,South Central,7357660.0
+2016-05,West and Lakes,6753992.0
+2016-05,Austin ex-campus,60741917.0
+2016-05,Festival and large event filings,0.0
+2016-05,UT campus,304965.0
+2016-05,City total,61046882.0
+2016-06,Airport,971887.0
+2016-06,Central,3868642.0
+2016-06,Downtown,20490381.0
+2016-06,East and Riverside,4244267.0
+2016-06,North and Domain,11048214.0
+2016-06,South,2392295.0
+2016-06,South Central,6770067.0
+2016-06,West and Lakes,6294559.0
+2016-06,Austin ex-campus,56248704.0
+2016-06,Festival and large event filings,0.0
+2016-06,UT campus,106879.0
+2016-06,City total,56355583.0
+2016-07,Airport,794870.0
+2016-07,Central,3733049.0
+2016-07,Downtown,20805990.0
+2016-07,East and Riverside,4420344.0
+2016-07,North and Domain,11331629.0
+2016-07,South,2410755.0
+2016-07,South Central,7021186.0
+2016-07,West and Lakes,6597982.0
+2016-07,Austin ex-campus,57267758.0
+2016-07,Festival and large event filings,0.0
+2016-07,UT campus,135446.0
+2016-07,City total,57403204.0
+2016-08,Airport,692782.0
+2016-08,Central,3588580.0
+2016-08,Downtown,19198035.0
+2016-08,East and Riverside,4064191.0
+2016-08,North and Domain,10720569.0
+2016-08,South,2303584.0
+2016-08,South Central,6540608.0
+2016-08,West and Lakes,5769287.0
+2016-08,Austin ex-campus,53019845.0
+2016-08,Festival and large event filings,0.0
+2016-08,UT campus,85061.0
+2016-08,City total,53104906.0
+2016-09,Airport,906592.0
+2016-09,Central,3953261.0
+2016-09,Downtown,23335028.0
+2016-09,East and Riverside,4380108.0
+2016-09,North and Domain,11353964.0
+2016-09,South,2342234.0
+2016-09,South Central,6966594.0
+2016-09,West and Lakes,5950940.0
+2016-09,Austin ex-campus,59349316.0
+2016-09,Festival and large event filings,0.0
+2016-09,UT campus,612983.0
+2016-09,City total,59962299.0
+2016-10,Airport,830113.0
+2016-10,Central,4176172.0
+2016-10,Downtown,24864242.0
+2016-10,East and Riverside,4798341.0
+2016-10,North and Domain,11634018.0
+2016-10,South,2390239.0
+2016-10,South Central,7715894.0
+2016-10,West and Lakes,6085841.0
+2016-10,Austin ex-campus,62649238.0
+2016-10,Festival and large event filings,0.0
+2016-10,UT campus,427253.0
+2016-10,City total,63076491.0
+2016-11,Airport,915345.0
+2016-11,Central,3669662.0
+2016-11,Downtown,19800256.0
+2016-11,East and Riverside,4232886.0
+2016-11,North and Domain,10787629.0
+2016-11,South,2141851.0
+2016-11,South Central,6996080.0
+2016-11,West and Lakes,5383523.0
+2016-11,Austin ex-campus,54071763.0
+2016-11,Festival and large event filings,0.0
+2016-11,UT campus,547128.0
+2016-11,City total,54618891.0
+2016-12,Airport,787943.0
+2016-12,Central,3984767.0
+2016-12,Downtown,20597973.0
+2016-12,East and Riverside,4370062.0
+2016-12,North and Domain,13379659.0
+2016-12,South,2386856.0
+2016-12,South Central,7373155.0
+2016-12,West and Lakes,6146547.0
+2016-12,Austin ex-campus,59177577.0
+2016-12,Festival and large event filings,0.0
+2016-12,UT campus,308047.0
+2016-12,City total,59485624.0
+2017-01,Airport,703962.0
+2017-01,Central,3557364.0
+2017-01,Downtown,19404965.0
+2017-01,East and Riverside,4375073.0
+2017-01,North and Domain,11610238.0
+2017-01,South,2264575.0
+2017-01,South Central,6619944.0
+2017-01,West and Lakes,5199145.0
+2017-01,Austin ex-campus,53874880.0
+2017-01,Festival and large event filings,0.0
+2017-01,UT campus,170382.0
+2017-01,City total,54045262.0
+2017-02,Airport,746044.0
+2017-02,Central,3646303.0
+2017-02,Downtown,21522079.0
+2017-02,East and Riverside,4733125.0
+2017-02,North and Domain,11821234.0
+2017-02,South,2337935.0
+2017-02,South Central,6753051.0
+2017-02,West and Lakes,5480582.0
+2017-02,Austin ex-campus,57178710.0
+2017-02,Festival and large event filings,0.0
+2017-02,UT campus,363236.0
+2017-02,City total,57541946.0
+2017-03,Airport,1192371.0
+2017-03,Central,4390520.0
+2017-03,Downtown,32856697.0
+2017-03,East and Riverside,6460351.0
+2017-03,North and Domain,13256911.0
+2017-03,South,2679569.0
+2017-03,South Central,8098422.0
+2017-03,West and Lakes,6651205.0
+2017-03,Austin ex-campus,75761887.0
+2017-03,Festival and large event filings,0.0
+2017-03,UT campus,348144.0
+2017-03,City total,76110031.0
+2017-04,Airport,923529.0
+2017-04,Central,4333221.0
+2017-04,Downtown,25181563.0
+2017-04,East and Riverside,5588757.0
+2017-04,North and Domain,12860675.0
+2017-04,South,2616717.0
+2017-04,South Central,8137600.0
+2017-04,West and Lakes,6519248.0
+2017-04,Austin ex-campus,66313916.0
+2017-04,Festival and large event filings,0.0
+2017-04,UT campus,420386.0
+2017-04,City total,66734302.0
+2017-05,Airport,889641.0
+2017-05,Central,4281363.0
+2017-05,Downtown,23462591.0
+2017-05,East and Riverside,5377257.0
+2017-05,North and Domain,12336435.0
+2017-05,South,2608315.0
+2017-05,South Central,7814082.0
+2017-05,West and Lakes,6554424.0
+2017-05,Austin ex-campus,63479262.0
+2017-05,Festival and large event filings,0.0
+2017-05,UT campus,325209.0
+2017-05,City total,63804471.0
+2017-06,Airport,1084628.0
+2017-06,Central,3926736.0
+2017-06,Downtown,21396157.0
+2017-06,East and Riverside,5140381.0
+2017-06,North and Domain,12425577.0
+2017-06,South,2468607.0
+2017-06,South Central,7382187.0
+2017-06,West and Lakes,6398372.0
+2017-06,Austin ex-campus,60378318.0
+2017-06,Festival and large event filings,0.0
+2017-06,UT campus,126694.0
+2017-06,City total,60505012.0
+2017-07,Airport,788654.0
+2017-07,Central,3675123.0
+2017-07,Downtown,21267625.0
+2017-07,East and Riverside,5311796.0
+2017-07,North and Domain,12011585.0
+2017-07,South,2522619.0
+2017-07,South Central,7104381.0
+2017-07,West and Lakes,6377829.0
+2017-07,Austin ex-campus,59196392.0
+2017-07,Festival and large event filings,0.0
+2017-07,UT campus,74629.0
+2017-07,City total,59271021.0
+2017-08,Airport,664290.0
+2017-08,Central,3504848.0
+2017-08,Downtown,18656435.0
+2017-08,East and Riverside,4775149.0
+2017-08,North and Domain,11329943.0
+2017-08,South,2327397.0
+2017-08,South Central,6543338.0
+2017-08,West and Lakes,5551044.0
+2017-08,Austin ex-campus,53444813.0
+2017-08,Festival and large event filings,0.0
+2017-08,UT campus,49564.0
+2017-08,City total,53494377.0
+2017-09,Airport,1017380.0
+2017-09,Central,4000027.0
+2017-09,Downtown,24976254.0
+2017-09,East and Riverside,5751305.0
+2017-09,North and Domain,12419403.0
+2017-09,South,2616717.0
+2017-09,South Central,7438931.0
+2017-09,West and Lakes,6134854.0
+2017-09,Austin ex-campus,64464160.0
+2017-09,Festival and large event filings,0.0
+2017-09,UT campus,431272.0
+2017-09,City total,64895432.0
+2017-10,Airport,972665.0
+2017-10,Central,4024089.0
+2017-10,Downtown,25773459.0
+2017-10,East and Riverside,5646723.0
+2017-10,North and Domain,12500076.0
+2017-10,South,2619173.0
+2017-10,South Central,7788519.0
+2017-10,West and Lakes,6039363.0
+2017-10,Austin ex-campus,65468880.0
+2017-10,Festival and large event filings,0.0
+2017-10,UT campus,717289.0
+2017-10,City total,66186169.0
+2017-11,Airport,891639.0
+2017-11,Central,3735692.0
+2017-11,Downtown,21420374.0
+2017-11,East and Riverside,5159635.0
+2017-11,North and Domain,11553976.0
+2017-11,South,2333210.0
+2017-11,South Central,7005210.0
+2017-11,West and Lakes,5382043.0
+2017-11,Austin ex-campus,57578130.0
+2017-11,Festival and large event filings,0.0
+2017-11,UT campus,440402.0
+2017-11,City total,58018532.0
+2017-12,Airport,899958.0
+2017-12,Central,4290137.0
+2017-12,Downtown,23171752.0
+2017-12,East and Riverside,5358775.0
+2017-12,North and Domain,14121724.0
+2017-12,South,2550410.0
+2017-12,South Central,7398753.0
+2017-12,West and Lakes,6080794.0
+2017-12,Austin ex-campus,63958272.0
+2017-12,Festival and large event filings,0.0
+2017-12,UT campus,388891.0
+2017-12,City total,64347163.0
+2018-01,Airport,775287.0
+2018-01,Central,3512707.0
+2018-01,Downtown,19757540.0
+2018-01,East and Riverside,4950545.0
+2018-01,North and Domain,11625265.0
+2018-01,South,2281563.0
+2018-01,South Central,6438248.0
+2018-01,West and Lakes,5127819.0
+2018-01,Austin ex-campus,54552255.0
+2018-01,Festival and large event filings,0.0
+2018-01,UT campus,289725.0
+2018-01,City total,54841980.0
+2018-02,Airport,876858.0
+2018-02,Central,3774575.0
+2018-02,Downtown,22590631.0
+2018-02,East and Riverside,5410549.0
+2018-02,North and Domain,12292805.0
+2018-02,South,2391327.0
+2018-02,South Central,6886250.0
+2018-02,West and Lakes,5383975.0
+2018-02,Austin ex-campus,59690718.0
+2018-02,Festival and large event filings,0.0
+2018-02,UT campus,284908.0
+2018-02,City total,59975626.0
+2018-03,Airport,982916.0
+2018-03,Central,4589741.0
+2018-03,Downtown,35345877.0
+2018-03,East and Riverside,7806783.0
+2018-03,North and Domain,14292627.0
+2018-03,South,2952197.0
+2018-03,South Central,8831431.0
+2018-03,West and Lakes,6574900.0
+2018-03,Austin ex-campus,81484747.0
+2018-03,Festival and large event filings,0.0
+2018-03,UT campus,379723.0
+2018-03,City total,81864470.0
+2018-04,Airport,937836.0
+2018-04,Central,4539462.0
+2018-04,Downtown,27534158.0
+2018-04,East and Riverside,6554446.0
+2018-04,North and Domain,12708193.0
+2018-04,South,2693295.0
+2018-04,South Central,8738783.0
+2018-04,West and Lakes,6589744.0
+2018-04,Austin ex-campus,70391838.0
+2018-04,Festival and large event filings,0.0
+2018-04,UT campus,364592.0
+2018-04,City total,70756430.0
+2018-05,Airport,920493.0
+2018-05,Central,4619992.0
+2018-05,Downtown,26892843.0
+2018-05,East and Riverside,6477891.0
+2018-05,North and Domain,13054578.0
+2018-05,South,2732906.0
+2018-05,South Central,8435245.0
+2018-05,West and Lakes,6629970.0
+2018-05,Austin ex-campus,69870009.0
+2018-05,Festival and large event filings,0.0
+2018-05,UT campus,530801.0
+2018-05,City total,70400810.0
+2018-06,Airport,915057.0
+2018-06,Central,4280527.0
+2018-06,Downtown,25052042.0
+2018-06,East and Riverside,6568987.0
+2018-06,North and Domain,13157652.0
+2018-06,South,2640630.0
+2018-06,South Central,8048164.0
+2018-06,West and Lakes,6589908.0
+2018-06,Austin ex-campus,67354428.0
+2018-06,Festival and large event filings,0.0
+2018-06,UT campus,246438.0
+2018-06,City total,67600866.0
+2018-07,Airport,837444.0
+2018-07,Central,3860832.0
+2018-07,Downtown,22392907.0
+2018-07,East and Riverside,6403134.0
+2018-07,North and Domain,12261024.0
+2018-07,South,2476548.0
+2018-07,South Central,7764744.0
+2018-07,West and Lakes,6172138.0
+2018-07,Austin ex-campus,62259894.0
+2018-07,Festival and large event filings,0.0
+2018-07,UT campus,35587.0
+2018-07,City total,62295481.0
+2018-08,Airport,741595.0
+2018-08,Central,4044258.0
+2018-08,Downtown,23889691.0
+2018-08,East and Riverside,6659173.0
+2018-08,North and Domain,12234646.0
+2018-08,South,2519131.0
+2018-08,South Central,7599016.0
+2018-08,West and Lakes,6066848.0
+2018-08,Austin ex-campus,63846619.0
+2018-08,Festival and large event filings,0.0
+2018-08,UT campus,98671.0
+2018-08,City total,63945290.0
+2018-09,Airport,942009.0
+2018-09,Central,4330943.0
+2018-09,Downtown,28397322.0
+2018-09,East and Riverside,6737978.0
+2018-09,North and Domain,12604599.0
+2018-09,South,2560009.0
+2018-09,South Central,8025897.0
+2018-09,West and Lakes,6034647.0
+2018-09,Austin ex-campus,69743619.0
+2018-09,Festival and large event filings,0.0
+2018-09,UT campus,672759.0
+2018-09,City total,70416378.0
+2018-10,Airport,887988.0
+2018-10,Central,4067964.0
+2018-10,Downtown,28115784.0
+2018-10,East and Riverside,6830057.0
+2018-10,North and Domain,12330432.0
+2018-10,South,2618183.0
+2018-10,South Central,8460761.0
+2018-10,West and Lakes,6188701.0
+2018-10,Austin ex-campus,69606528.0
+2018-10,Festival and large event filings,0.0
+2018-10,UT campus,843796.0
+2018-10,City total,70450324.0
+2018-11,Airport,936313.0
+2018-11,Central,4004874.0
+2018-11,Downtown,24379940.0
+2018-11,East and Riverside,6416742.0
+2018-11,North and Domain,11988215.0
+2018-11,South,2441769.0
+2018-11,South Central,7927333.0
+2018-11,West and Lakes,5853074.0
+2018-11,Austin ex-campus,64048550.0
+2018-11,Festival and large event filings,0.0
+2018-11,UT campus,816817.0
+2018-11,City total,64865367.0
+2018-12,Airport,785612.0
+2018-12,Central,4209039.0
+2018-12,Downtown,25695959.0
+2018-12,East and Riverside,6603835.0
+2018-12,North and Domain,14172682.0
+2018-12,South,2589652.0
+2018-12,South Central,7981944.0
+2018-12,West and Lakes,6354367.0
+2018-12,Austin ex-campus,68494103.0
+2018-12,Festival and large event filings,0.0
+2018-12,UT campus,288031.0
+2018-12,City total,68782134.0
+2019-01,Airport,672100.0
+2019-01,Central,3799273.0
+2019-01,Downtown,21879570.0
+2019-01,East and Riverside,6107980.0
+2019-01,North and Domain,12110262.0
+2019-01,South,2482310.0
+2019-01,South Central,7199389.0
+2019-01,West and Lakes,5656950.0
+2019-01,Austin ex-campus,60015265.0
+2019-01,Festival and large event filings,0.0
+2019-01,UT campus,375746.0
+2019-01,City total,60391011.0
+2019-02,Airport,864852.0
+2019-02,Central,4124165.0
+2019-02,Downtown,25117144.0
+2019-02,East and Riverside,6751345.0
+2019-02,North and Domain,12453019.0
+2019-02,South,2543634.0
+2019-02,South Central,7641574.0
+2019-02,West and Lakes,5668483.0
+2019-02,Austin ex-campus,65263387.0
+2019-02,Festival and large event filings,0.0
+2019-02,UT campus,323123.0
+2019-02,City total,65586510.0
+2019-03,Airport,1223897.0
+2019-03,Central,4751581.0
+2019-03,Downtown,36248416.0
+2019-03,East and Riverside,9241614.0
+2019-03,North and Domain,16352636.0
+2019-03,South,3202827.0
+2019-03,South Central,9910385.0
+2019-03,West and Lakes,7159746.0
+2019-03,Austin ex-campus,88221047.0
+2019-03,Festival and large event filings,0.0
+2019-03,UT campus,469733.0
+2019-03,City total,88690780.0
+2019-04,Airport,1086875.0
+2019-04,Central,4644202.0
+2019-04,Downtown,27868187.0
+2019-04,East and Riverside,7512468.0
+2019-04,North and Domain,13215443.0
+2019-04,South,2868441.0
+2019-04,South Central,9040617.0
+2019-04,West and Lakes,6975651.0
+2019-04,Austin ex-campus,73334224.0
+2019-04,Festival and large event filings,0.0
+2019-04,UT campus,443325.0
+2019-04,City total,73777549.0
+2019-05,Airport,1153350.0
+2019-05,Central,4955815.0
+2019-05,Downtown,30717935.0
+2019-05,East and Riverside,8021924.0
+2019-05,North and Domain,14296750.0
+2019-05,South,3048658.0
+2019-05,South Central,9332967.0
+2019-05,West and Lakes,7552244.0
+2019-05,Austin ex-campus,79207686.0
+2019-05,Festival and large event filings,0.0
+2019-05,UT campus,479549.0
+2019-05,City total,79687235.0
+2019-06,Airport,1117995.0
+2019-06,Central,4354351.0
+2019-06,Downtown,26257650.0
+2019-06,East and Riverside,7359818.0
+2019-06,North and Domain,13839389.0
+2019-06,South,2940186.0
+2019-06,South Central,8709610.0
+2019-06,West and Lakes,7452301.0
+2019-06,Austin ex-campus,72169409.0
+2019-06,Festival and large event filings,0.0
+2019-06,UT campus,451179.0
+2019-06,City total,72620588.0
+2019-07,Airport,928196.0
+2019-07,Central,3990479.0
+2019-07,Downtown,24276923.0
+2019-07,East and Riverside,7047052.0
+2019-07,North and Domain,13290784.0
+2019-07,South,2832174.0
+2019-07,South Central,8088927.0
+2019-07,West and Lakes,7242820.0
+2019-07,Austin ex-campus,67826649.0
+2019-07,Festival and large event filings,0.0
+2019-07,UT campus,73932.0
+2019-07,City total,67900581.0
+2019-08,Airport,1077283.0
+2019-08,Central,4326535.0
+2019-08,Downtown,27267378.0
+2019-08,East and Riverside,7810080.0
+2019-08,North and Domain,13909734.0
+2019-08,South,2883505.0
+2019-08,South Central,8265697.0
+2019-08,West and Lakes,7340537.0
+2019-08,Austin ex-campus,73026296.0
+2019-08,Festival and large event filings,0.0
+2019-08,UT campus,178788.0
+2019-08,City total,73205084.0
+2019-09,Airport,1077976.0
+2019-09,Central,4575041.0
+2019-09,Downtown,30291938.0
+2019-09,East and Riverside,7299041.0
+2019-09,North and Domain,13265535.0
+2019-09,South,2855308.0
+2019-09,South Central,8326522.0
+2019-09,West and Lakes,7324803.0
+2019-09,Austin ex-campus,75176153.0
+2019-09,Festival and large event filings,0.0
+2019-09,UT campus,1932707.0
+2019-09,City total,77108860.0
+2019-10,Airport,1078094.0
+2019-10,Central,4325472.0
+2019-10,Downtown,28217784.0
+2019-10,East and Riverside,8104859.0
+2019-10,North and Domain,13619066.0
+2019-10,South,2886853.0
+2019-10,South Central,8968811.0
+2019-10,West and Lakes,7601778.0
+2019-10,Austin ex-campus,74954822.0
+2019-10,Festival and large event filings,0.0
+2019-10,UT campus,1024128.0
+2019-10,City total,75978950.0
+2019-11,Airport,1204932.0
+2019-11,Central,4306573.0
+2019-11,Downtown,27417955.0
+2019-11,East and Riverside,8044377.0
+2019-11,North and Domain,13513920.0
+2019-11,South,2873464.0
+2019-11,South Central,8747338.0
+2019-11,West and Lakes,7170375.0
+2019-11,Austin ex-campus,73425894.0
+2019-11,Festival and large event filings,0.0
+2019-11,UT campus,1359392.0
+2019-11,City total,74785286.0
+2019-12,Airport,1067652.0
+2019-12,Central,4407333.0
+2019-12,Downtown,25875278.0
+2019-12,East and Riverside,7483113.0
+2019-12,North and Domain,14901543.0
+2019-12,South,2884845.0
+2019-12,South Central,8398046.0
+2019-12,West and Lakes,7592470.0
+2019-12,Austin ex-campus,72755572.0
+2019-12,Festival and large event filings,0.0
+2019-12,UT campus,317707.0
+2019-12,City total,73073279.0
+2020-01,Airport,842894.0
+2020-01,Central,3887386.0
+2020-01,Downtown,23984367.0
+2020-01,East and Riverside,7112166.0
+2020-01,North and Domain,13235598.0
+2020-01,South,2818170.0
+2020-01,South Central,7560271.0
+2020-01,West and Lakes,7107303.0
+2020-01,Austin ex-campus,66684607.0
+2020-01,Festival and large event filings,0.0
+2020-01,UT campus,257590.0
+2020-01,City total,66942197.0
+2020-02,Airport,985557.0
+2020-02,Central,4287245.0
+2020-02,Downtown,26276736.0
+2020-02,East and Riverside,7702248.0
+2020-02,North and Domain,14013443.0
+2020-02,South,2824016.0
+2020-02,South Central,8591233.0
+2020-02,West and Lakes,7298568.0
+2020-02,Austin ex-campus,72126774.0
+2020-02,Festival and large event filings,0.0
+2020-02,UT campus,373278.0
+2020-02,City total,72500052.0
+2020-03,Airport,541578.0
+2020-03,Central,2280067.0
+2020-03,Downtown,11657801.0
+2020-03,East and Riverside,3660777.0
+2020-03,North and Domain,7006709.0
+2020-03,South,1637425.0
+2020-03,South Central,4347181.0
+2020-03,West and Lakes,4094603.0
+2020-03,Austin ex-campus,35297054.0
+2020-03,Festival and large event filings,0.0
+2020-03,UT campus,187332.0
+2020-03,City total,35484386.0
+2020-04,Airport,19349.0
+2020-04,Central,461451.0
+2020-04,Downtown,355916.0
+2020-04,East and Riverside,281323.0
+2020-04,North and Domain,390690.0
+2020-04,South,258785.0
+2020-04,South Central,261352.0
+2020-04,West and Lakes,647313.0
+2020-04,Austin ex-campus,2676179.0
+2020-04,Festival and large event filings,0.0
+2020-04,UT campus,2483.0
+2020-04,City total,2678662.0
+2020-05,Airport,65307.0
+2020-05,Central,1153084.0
+2020-05,Downtown,3615680.0
+2020-05,East and Riverside,1119521.0
+2020-05,North and Domain,3662843.0
+2020-05,South,890333.0
+2020-05,South Central,2328125.0
+2020-05,West and Lakes,2753539.0
+2020-05,Austin ex-campus,15783043.0
+2020-05,Festival and large event filings,0.0
+2020-05,UT campus,2563.0
+2020-05,City total,15785606.0
+2020-06,Airport,178473.0
+2020-06,Central,1652484.0
+2020-06,Downtown,7534072.0
+2020-06,East and Riverside,2338084.0
+2020-06,North and Domain,6558278.0
+2020-06,South,1714223.0
+2020-06,South Central,3625396.0
+2020-06,West and Lakes,4502618.0
+2020-06,Austin ex-campus,28259108.0
+2020-06,Festival and large event filings,0.0
+2020-06,UT campus,13067.0
+2020-06,City total,28272175.0
+2020-07,Airport,195167.0
+2020-07,Central,1436712.0
+2020-07,Downtown,4021157.0
+2020-07,East and Riverside,1759159.0
+2020-07,North and Domain,4556021.0
+2020-07,South,1302461.0
+2020-07,South Central,3014892.0
+2020-07,West and Lakes,3918082.0
+2020-07,Austin ex-campus,20269854.0
+2020-07,Festival and large event filings,0.0
+2020-07,UT campus,5836.0
+2020-07,City total,20275690.0
+2020-08,Airport,273556.0
+2020-08,Central,1906152.0
+2020-08,Downtown,6401260.0
+2020-08,East and Riverside,2549383.0
+2020-08,North and Domain,6389460.0
+2020-08,South,1670541.0
+2020-08,South Central,4248054.0
+2020-08,West and Lakes,4871745.0
+2020-08,Austin ex-campus,28563376.0
+2020-08,Festival and large event filings,0.0
+2020-08,UT campus,13393.0
+2020-08,City total,28576769.0
+2020-09,Airport,304512.0
+2020-09,Central,2157287.0
+2020-09,Downtown,9451518.0
+2020-09,East and Riverside,3557163.0
+2020-09,North and Domain,7990680.0
+2020-09,South,2059278.0
+2020-09,South Central,4849279.0
+2020-09,West and Lakes,5240459.0
+2020-09,Austin ex-campus,35855426.0
+2020-09,Festival and large event filings,0.0
+2020-09,UT campus,118335.0
+2020-09,City total,35973761.0
+2020-10,Airport,396891.0
+2020-10,Central,2689296.0
+2020-10,Downtown,13734381.0
+2020-10,East and Riverside,4463146.0
+2020-10,North and Domain,9279771.0
+2020-10,South,2424990.0
+2020-10,South Central,6244231.0
+2020-10,West and Lakes,5918425.0
+2020-10,Austin ex-campus,45365553.0
+2020-10,Festival and large event filings,0.0
+2020-10,UT campus,452984.0
+2020-10,City total,45818537.0
+2020-11,Airport,383922.0
+2020-11,Central,2309470.0
+2020-11,Downtown,10274595.0
+2020-11,East and Riverside,3722258.0
+2020-11,North and Domain,7968289.0
+2020-11,South,2075343.0
+2020-11,South Central,5499461.0
+2020-11,West and Lakes,4831318.0
+2020-11,Austin ex-campus,37237952.0
+2020-11,Festival and large event filings,0.0
+2020-11,UT campus,309737.0
+2020-11,City total,37547689.0
+2020-12,Airport,413856.0
+2020-12,Central,2353863.0
+2020-12,Downtown,9632421.0
+2020-12,East and Riverside,3353834.0
+2020-12,North and Domain,8393804.0
+2020-12,South,2093533.0
+2020-12,South Central,5031352.0
+2020-12,West and Lakes,4636851.0
+2020-12,Austin ex-campus,36078205.0
+2020-12,Festival and large event filings,0.0
+2020-12,UT campus,37015.0
+2020-12,City total,36115220.0
+2021-01,Airport,277438.0
+2021-01,Central,2490927.0
+2021-01,Downtown,10848697.0
+2021-01,East and Riverside,3851832.0
+2021-01,North and Domain,8562245.0
+2021-01,South,2250051.0
+2021-01,South Central,5368125.0
+2021-01,West and Lakes,4514555.0
+2021-01,Austin ex-campus,38346596.0
+2021-01,Festival and large event filings,0.0
+2021-01,UT campus,8928.0
+2021-01,City total,38355524.0
+2021-02,Airport,377181.0
+2021-02,Central,2238851.0
+2021-02,Downtown,10314274.0
+2021-02,East and Riverside,3407543.0
+2021-02,North and Domain,6772141.0
+2021-02,South,1761894.0
+2021-02,South Central,4285693.0
+2021-02,West and Lakes,3405546.0
+2021-02,Austin ex-campus,32691561.0
+2021-02,Festival and large event filings,0.0
+2021-02,UT campus,33885.0
+2021-02,City total,32725446.0
+2021-03,Airport,691246.0
+2021-03,Central,3857155.0
+2021-03,Downtown,19534397.0
+2021-03,East and Riverside,6036831.0
+2021-03,North and Domain,12771573.0
+2021-03,South,3500118.0
+2021-03,South Central,7872845.0
+2021-03,West and Lakes,6823739.0
+2021-03,Austin ex-campus,61307326.0
+2021-03,Festival and large event filings,0.0
+2021-03,UT campus,101017.0
+2021-03,City total,61408343.0
+2021-04,Airport,660569.0
+2021-04,Central,4643336.0
+2021-04,Downtown,23804998.0
+2021-04,East and Riverside,6877205.0
+2021-04,North and Domain,13268744.0
+2021-04,South,3820400.0
+2021-04,South Central,8547409.0
+2021-04,West and Lakes,7852061.0
+2021-04,Austin ex-campus,69686938.0
+2021-04,Festival and large event filings,0.0
+2021-04,UT campus,134560.0
+2021-04,City total,69821498.0
+2021-05,Airport,1188113.0
+2021-05,Central,5503238.0
+2021-05,Downtown,29998078.0
+2021-05,East and Riverside,8237131.0
+2021-05,North and Domain,15147121.0
+2021-05,South,4146240.0
+2021-05,South Central,9512199.0
+2021-05,West and Lakes,8475886.0
+2021-05,Austin ex-campus,82409536.0
+2021-05,Festival and large event filings,0.0
+2021-05,UT campus,150146.0
+2021-05,City total,82559682.0
+2021-06,Airport,1337132.0
+2021-06,Central,5086813.0
+2021-06,Downtown,25599152.0
+2021-06,East and Riverside,7852607.0
+2021-06,North and Domain,15491620.0
+2021-06,South,3897834.0
+2021-06,South Central,9344014.0
+2021-06,West and Lakes,8379037.0
+2021-06,Austin ex-campus,77176940.0
+2021-06,Festival and large event filings,0.0
+2021-06,UT campus,285424.0
+2021-06,City total,77462364.0
+2021-07,Airport,1403879.0
+2021-07,Central,4974022.0
+2021-07,Downtown,29226779.0
+2021-07,East and Riverside,8431111.0
+2021-07,North and Domain,17245401.0
+2021-07,South,3964056.0
+2021-07,South Central,9693787.0
+2021-07,West and Lakes,8625459.0
+2021-07,Austin ex-campus,83768083.0
+2021-07,Festival and large event filings,0.0
+2021-07,UT campus,52276.0
+2021-07,City total,83820359.0
+2021-08,Airport,1308020.0
+2021-08,Central,4471480.0
+2021-08,Downtown,24321366.0
+2021-08,East and Riverside,7936098.0
+2021-08,North and Domain,14566874.0
+2021-08,South,3410975.0
+2021-08,South Central,8313284.0
+2021-08,West and Lakes,7662328.0
+2021-08,Austin ex-campus,72169379.0
+2021-08,Festival and large event filings,0.0
+2021-08,UT campus,51540.0
+2021-08,City total,72220919.0
+2021-09,Airport,1389818.0
+2021-09,Central,5163902.0
+2021-09,Downtown,29511344.0
+2021-09,East and Riverside,9705890.0
+2021-09,North and Domain,14830628.0
+2021-09,South,3790314.0
+2021-09,South Central,9654664.0
+2021-09,West and Lakes,8317380.0
+2021-09,Austin ex-campus,82567179.0
+2021-09,Festival and large event filings,0.0
+2021-09,UT campus,2593623.0
+2021-09,City total,85160802.0
+2021-10,Airport,1666877.0
+2021-10,Central,5737963.0
+2021-10,Downtown,35248027.0
+2021-10,East and Riverside,9995575.0
+2021-10,North and Domain,17141915.0
+2021-10,South,4163366.0
+2021-10,South Central,11822178.0
+2021-10,West and Lakes,9026174.0
+2021-10,Austin ex-campus,95005254.0
+2021-10,Festival and large event filings,0.0
+2021-10,UT campus,1096339.0
+2021-10,City total,96101593.0
+2021-11,Airport,1741480.0
+2021-11,Central,5181225.0
+2021-11,Downtown,26717688.0
+2021-11,East and Riverside,8347301.0
+2021-11,North and Domain,14202729.0
+2021-11,South,3525786.0
+2021-11,South Central,9984265.0
+2021-11,West and Lakes,7777484.0
+2021-11,Austin ex-campus,77662355.0
+2021-11,Festival and large event filings,0.0
+2021-11,UT campus,1443485.0
+2021-11,City total,79105840.0
+2021-12,Airport,1693854.0
+2021-12,Central,5408451.0
+2021-12,Downtown,27104439.0
+2021-12,East and Riverside,8117152.0
+2021-12,North and Domain,15963459.0
+2021-12,South,3584976.0
+2021-12,South Central,9672369.0
+2021-12,West and Lakes,7984861.0
+2021-12,Austin ex-campus,79694438.0
+2021-12,Festival and large event filings,0.0
+2021-12,UT campus,522829.0
+2021-12,City total,80217267.0
+2022-01,Airport,1237527.0
+2022-01,Central,4122724.0
+2022-01,Downtown,22273966.0
+2022-01,East and Riverside,7074063.0
+2022-01,North and Domain,12822283.0
+2022-01,South,3344163.0
+2022-01,South Central,8134614.0
+2022-01,West and Lakes,6169840.0
+2022-01,Austin ex-campus,65343175.0
+2022-01,Festival and large event filings,0.0
+2022-01,UT campus,172789.0
+2022-01,City total,65515964.0
+2022-02,Airport,1503804.0
+2022-02,Central,5038444.0
+2022-02,Downtown,27078108.0
+2022-02,East and Riverside,8576522.0
+2022-02,North and Domain,14341413.0
+2022-02,South,3516990.0
+2022-02,South Central,9161658.0
+2022-02,West and Lakes,7008735.0
+2022-02,Austin ex-campus,76387214.0
+2022-02,Festival and large event filings,0.0
+2022-02,UT campus,871290.0
+2022-02,City total,77258504.0
+2022-03,Airport,2026622.0
+2022-03,Central,6212717.0
+2022-03,Downtown,40695566.0
+2022-03,East and Riverside,12091683.0
+2022-03,North and Domain,19089677.0
+2022-03,South,4632985.0
+2022-03,South Central,12586304.0
+2022-03,West and Lakes,9034621.0
+2022-03,Austin ex-campus,106596754.0
+2022-03,Festival and large event filings,0.0
+2022-03,UT campus,434888.0
+2022-03,City total,107031642.0
+2022-04,Airport,2039976.0
+2022-04,Central,7084949.0
+2022-04,Downtown,40518572.0
+2022-04,East and Riverside,11851684.0
+2022-04,North and Domain,17654606.0
+2022-04,South,5009109.0
+2022-04,South Central,13061042.0
+2022-04,West and Lakes,10275386.0
+2022-04,Austin ex-campus,107703370.0
+2022-04,Festival and large event filings,0.0
+2022-04,UT campus,915178.0
+2022-04,City total,108618548.0
+2022-05,Airport,1991369.0
+2022-05,Central,6738310.0
+2022-05,Downtown,37113078.0
+2022-05,East and Riverside,10640154.0
+2022-05,North and Domain,16844224.0
+2022-05,South,4525527.0
+2022-05,South Central,12254087.0
+2022-05,West and Lakes,10462976.0
+2022-05,Austin ex-campus,100784642.0
+2022-05,Festival and large event filings,0.0
+2022-05,UT campus,3924782.0
+2022-05,City total,104709424.0
+2022-06,Airport,1987152.0
+2022-06,Central,6062690.0
+2022-06,Downtown,32881652.0
+2022-06,East and Riverside,9549109.0
+2022-06,North and Domain,16092770.0
+2022-06,South,4167298.0
+2022-06,South Central,11068668.0
+2022-06,West and Lakes,8442131.0
+2022-06,Austin ex-campus,90449076.0
+2022-06,Festival and large event filings,0.0
+2022-06,UT campus,1669081.0
+2022-06,City total,92118157.0
+2022-07,Airport,2148644.0
+2022-07,Central,5660296.0
+2022-07,Downtown,33228515.0
+2022-07,East and Riverside,10000146.0
+2022-07,North and Domain,16981018.0
+2022-07,South,4301737.0
+2022-07,South Central,10900490.0
+2022-07,West and Lakes,9272184.0
+2022-07,Austin ex-campus,92651500.0
+2022-07,Festival and large event filings,0.0
+2022-07,UT campus,399986.0
+2022-07,City total,93051486.0
+2022-08,Airport,1884821.0
+2022-08,Central,5615563.0
+2022-08,Downtown,31097324.0
+2022-08,East and Riverside,9754483.0
+2022-08,North and Domain,16033768.0
+2022-08,South,3988903.0
+2022-08,South Central,9927230.0
+2022-08,West and Lakes,8177276.0
+2022-08,Austin ex-campus,86626999.0
+2022-08,Festival and large event filings,0.0
+2022-08,UT campus,1760075.0
+2022-08,City total,88387074.0
+2022-09,Airport,2296461.0
+2022-09,Central,6417784.0
+2022-09,Downtown,38160328.0
+2022-09,East and Riverside,10746917.0
+2022-09,North and Domain,16393167.0
+2022-09,South,4512649.0
+2022-09,South Central,11632999.0
+2022-09,West and Lakes,9161366.0
+2022-09,Austin ex-campus,99536838.0
+2022-09,Festival and large event filings,0.0
+2022-09,UT campus,4550185.0
+2022-09,City total,104087023.0
+2022-10,Airport,2414389.0
+2022-10,Central,6619384.0
+2022-10,Downtown,40057200.0
+2022-10,East and Riverside,11448174.0
+2022-10,North and Domain,17783721.0
+2022-10,South,4671321.0
+2022-10,South Central,13342111.0
+2022-10,West and Lakes,9077947.0
+2022-10,Austin ex-campus,105617893.0
+2022-10,Festival and large event filings,0.0
+2022-10,UT campus,5389192.0
+2022-10,City total,111007085.0
+2022-11,Airport,2052913.0
+2022-11,Central,6018663.0
+2022-11,Downtown,31559640.0
+2022-11,East and Riverside,9533147.0
+2022-11,North and Domain,14802857.0
+2022-11,South,3824016.0
+2022-11,South Central,10779732.0
+2022-11,West and Lakes,7954278.0
+2022-11,Austin ex-campus,86680708.0
+2022-11,Festival and large event filings,0.0
+2022-11,UT campus,3692653.0
+2022-11,City total,90373361.0
+2022-12,Airport,1921386.0
+2022-12,Central,6646055.0
+2022-12,Downtown,32170190.0
+2022-12,East and Riverside,10480050.0
+2022-12,North and Domain,17558408.0
+2022-12,South,4322401.0
+2022-12,South Central,11520116.0
+2022-12,West and Lakes,8682916.0
+2022-12,Austin ex-campus,93449911.0
+2022-12,Festival and large event filings,0.0
+2022-12,UT campus,1276638.0
+2022-12,City total,94726549.0
+2023-01,Airport,1638978.0
+2023-01,Central,5681617.0
+2023-01,Downtown,28709896.0
+2023-01,East and Riverside,9594870.0
+2023-01,North and Domain,15140676.0
+2023-01,South,4006691.0
+2023-01,South Central,10417498.0
+2023-01,West and Lakes,7519866.0
+2023-01,Austin ex-campus,82870555.0
+2023-01,Festival and large event filings,0.0
+2023-01,UT campus,661547.0
+2023-01,City total,83532102.0
+2023-02,Airport,1747874.0
+2023-02,Central,6096030.0
+2023-02,Downtown,31640563.0
+2023-02,East and Riverside,10843324.0
+2023-02,North and Domain,14901785.0
+2023-02,South,4079917.0
+2023-02,South Central,11010907.0
+2023-02,West and Lakes,7615870.0
+2023-02,Austin ex-campus,88078997.0
+2023-02,Festival and large event filings,0.0
+2023-02,UT campus,1900340.0
+2023-02,City total,89979337.0
+2023-03,Airport,2307194.0
+2023-03,Central,7259579.0
+2023-03,Downtown,41783582.0
+2023-03,East and Riverside,14323715.0
+2023-03,North and Domain,19512112.0
+2023-03,South,5163960.0
+2023-03,South Central,13899380.0
+2023-03,West and Lakes,9726208.0
+2023-03,Austin ex-campus,114145615.0
+2023-03,Festival and large event filings,0.0
+2023-03,UT campus,1163564.0
+2023-03,City total,115309179.0
+2023-04,Airport,2225506.0
+2023-04,Central,7450551.0
+2023-04,Downtown,37892256.0
+2023-04,East and Riverside,12872990.0
+2023-04,North and Domain,16684575.0
+2023-04,South,4975813.0
+2023-04,South Central,13359714.0
+2023-04,West and Lakes,10119662.0
+2023-04,Austin ex-campus,105741640.0
+2023-04,Festival and large event filings,3114327.0
+2023-04,UT campus,1568323.0
+2023-04,City total,110424290.0
+2023-05,Airport,2104009.0
+2023-05,Central,7057485.0
+2023-05,Downtown,35716722.0
+2023-05,East and Riverside,12846448.0
+2023-05,North and Domain,16708756.0
+2023-05,South,4565605.0
+2023-05,South Central,12575955.0
+2023-05,West and Lakes,10409734.0
+2023-05,Austin ex-campus,102139197.0
+2023-05,Festival and large event filings,0.0
+2023-05,UT campus,1169004.0
+2023-05,City total,103308201.0
+2023-06,Airport,2101845.0
+2023-06,Central,6230172.0
+2023-06,Downtown,31218978.0
+2023-06,East and Riverside,11530305.0
+2023-06,North and Domain,15886117.0
+2023-06,South,4578972.0
+2023-06,South Central,11246798.0
+2023-06,West and Lakes,9260574.0
+2023-06,Austin ex-campus,92186025.0
+2023-06,Festival and large event filings,0.0
+2023-06,UT campus,1384153.0
+2023-06,City total,93570178.0
+2023-07,Airport,1894906.0
+2023-07,Central,5862813.0
+2023-07,Downtown,29504590.0
+2023-07,East and Riverside,11211258.0
+2023-07,North and Domain,16240554.0
+2023-07,South,5033426.0
+2023-07,South Central,10880721.0
+2023-07,West and Lakes,9282499.0
+2023-07,Austin ex-campus,90039391.0
+2023-07,Festival and large event filings,0.0
+2023-07,UT campus,1771203.0
+2023-07,City total,91810594.0
+2023-08,Airport,1710872.0
+2023-08,Central,5943553.0
+2023-08,Downtown,28618201.0
+2023-08,East and Riverside,10256110.0
+2023-08,North and Domain,14372908.0
+2023-08,South,5150893.0
+2023-08,South Central,9846722.0
+2023-08,West and Lakes,8785208.0
+2023-08,Austin ex-campus,84809364.0
+2023-08,Festival and large event filings,0.0
+2023-08,UT campus,1656367.0
+2023-08,City total,86465731.0
+2023-09,Airport,2073651.0
+2023-09,Central,6603577.0
+2023-09,Downtown,36188865.0
+2023-09,East and Riverside,11901815.0
+2023-09,North and Domain,15711491.0
+2023-09,South,4495584.0
+2023-09,South Central,11356414.0
+2023-09,West and Lakes,9130052.0
+2023-09,Austin ex-campus,97610683.0
+2023-09,Festival and large event filings,0.0
+2023-09,UT campus,3845486.0
+2023-09,City total,101456169.0
+2023-10,Airport,2313270.0
+2023-10,Central,6647147.0
+2023-10,Downtown,35769225.0
+2023-10,East and Riverside,12171350.0
+2023-10,North and Domain,15563593.0
+2023-10,South,4554206.0
+2023-10,South Central,13886921.0
+2023-10,West and Lakes,9287037.0
+2023-10,Austin ex-campus,100334090.0
+2023-10,Festival and large event filings,14250496.0
+2023-10,UT campus,2426589.0
+2023-10,City total,117011175.0
+2023-11,Airport,2432379.0
+2023-11,Central,6492162.0
+2023-11,Downtown,31291965.0
+2023-11,East and Riverside,10708194.0
+2023-11,North and Domain,14253269.0
+2023-11,South,3974051.0
+2023-11,South Central,11159625.0
+2023-11,West and Lakes,8475099.0
+2023-11,Austin ex-campus,88923377.0
+2023-11,Festival and large event filings,0.0
+2023-11,UT campus,2294463.0
+2023-11,City total,91217840.0
+2023-12,Airport,2012459.0
+2023-12,Central,7080451.0
+2023-12,Downtown,30738068.0
+2023-12,East and Riverside,11477968.0
+2023-12,North and Domain,17721180.0
+2023-12,South,4377106.0
+2023-12,South Central,11891294.0
+2023-12,West and Lakes,9370320.0
+2023-12,Austin ex-campus,94822039.0
+2023-12,Festival and large event filings,0.0
+2023-12,UT campus,1118193.0
+2023-12,City total,95940232.0
+2024-01,Airport,1385853.0
+2024-01,Central,5541290.0
+2024-01,Downtown,24229466.0
+2024-01,East and Riverside,9150450.0
+2024-01,North and Domain,13318716.0
+2024-01,South,3953290.0
+2024-01,South Central,8489813.0
+2024-01,West and Lakes,7458338.0
+2024-01,Austin ex-campus,73651575.0
+2024-01,Festival and large event filings,0.0
+2024-01,UT campus,1042083.0
+2024-01,City total,74693658.0
+2024-02,Airport,1724337.0
+2024-02,Central,6816571.0
+2024-02,Downtown,29406193.0
+2024-02,East and Riverside,11624627.0
+2024-02,North and Domain,14593476.0
+2024-02,South,4440660.0
+2024-02,South Central,10747988.0
+2024-02,West and Lakes,8592422.0
+2024-02,Austin ex-campus,88063462.0
+2024-02,Festival and large event filings,0.0
+2024-02,UT campus,1693984.0
+2024-02,City total,89757446.0
+2024-03,Airport,2181632.0
+2024-03,Central,7421397.0
+2024-03,Downtown,38323287.0
+2024-03,East and Riverside,15220451.0
+2024-03,North and Domain,16915752.0
+2024-03,South,5451983.0
+2024-03,South Central,12841014.0
+2024-03,West and Lakes,10130752.0
+2024-03,Austin ex-campus,108628937.0
+2024-03,Festival and large event filings,2715082.0
+2024-03,UT campus,1497464.0
+2024-03,City total,112841483.0
+2024-04,Airport,2376821.0
+2024-04,Central,7556468.0
+2024-04,Downtown,36578927.0
+2024-04,East and Riverside,13781801.0
+2024-04,North and Domain,15307779.0
+2024-04,South,5191639.0
+2024-04,South Central,12563120.0
+2024-04,West and Lakes,10663785.0
+2024-04,Austin ex-campus,104184470.0
+2024-04,Festival and large event filings,2544947.0
+2024-04,UT campus,2078170.0
+2024-04,City total,108807587.0
+2024-05,Airport,2491246.0
+2024-05,Central,7574100.0
+2024-05,Downtown,35471635.0
+2024-05,East and Riverside,14308795.0
+2024-05,North and Domain,15666116.0
+2024-05,South,4996826.0
+2024-05,South Central,12025289.0
+2024-05,West and Lakes,10740138.0
+2024-05,Austin ex-campus,103412153.0
+2024-05,Festival and large event filings,0.0
+2024-05,UT campus,3028070.0
+2024-05,City total,106440223.0
+2024-06,Airport,2445414.0
+2024-06,Central,6558051.0
+2024-06,Downtown,28783425.0
+2024-06,East and Riverside,12154638.0
+2024-06,North and Domain,14683554.0
+2024-06,South,4518143.0
+2024-06,South Central,10028655.0
+2024-06,West and Lakes,9589735.0
+2024-06,Austin ex-campus,88880143.0
+2024-06,Festival and large event filings,0.0
+2024-06,UT campus,24734.0
+2024-06,City total,88904877.0
+2024-07,Airport,1941092.0
+2024-07,Central,5668928.0
+2024-07,Downtown,26238249.0
+2024-07,East and Riverside,11121775.0
+2024-07,North and Domain,14056870.0
+2024-07,South,4109878.0
+2024-07,South Central,9162487.0
+2024-07,West and Lakes,8771401.0
+2024-07,Austin ex-campus,81171661.0
+2024-07,Festival and large event filings,0.0
+2024-07,UT campus,1341367.0
+2024-07,City total,82513028.0
+2024-08,Airport,1978450.0
+2024-08,Central,6318914.0
+2024-08,Downtown,29292127.0
+2024-08,East and Riverside,11913078.0
+2024-08,North and Domain,13883320.0
+2024-08,South,4425201.0
+2024-08,South Central,9523390.0
+2024-08,West and Lakes,9303253.0
+2024-08,Austin ex-campus,86756860.0
+2024-08,Festival and large event filings,0.0
+2024-08,UT campus,2249103.0
+2024-08,City total,89005963.0
+2024-09,Airport,1923564.0
+2024-09,Central,6699565.0
+2024-09,Downtown,32302181.0
+2024-09,East and Riverside,11999313.0
+2024-09,North and Domain,13978916.0
+2024-09,South,4696692.0
+2024-09,South Central,9789151.0
+2024-09,West and Lakes,9029708.0
+2024-09,Austin ex-campus,90536138.0
+2024-09,Festival and large event filings,0.0
+2024-09,UT campus,1109137.0
+2024-09,City total,91645275.0
+2024-10,Airport,2282310.0
+2024-10,Central,7467790.0
+2024-10,Downtown,37453738.0
+2024-10,East and Riverside,13735386.0
+2024-10,North and Domain,14812888.0
+2024-10,South,4837005.0
+2024-10,South Central,12121505.0
+2024-10,West and Lakes,9790761.0
+2024-10,Austin ex-campus,102622632.0
+2024-10,Festival and large event filings,14395075.0
+2024-10,UT campus,2352844.0
+2024-10,City total,119370551.0
+2024-11,Airport,2882394.0
+2024-11,Central,7360886.0
+2024-11,Downtown,32656636.0
+2024-11,East and Riverside,13316138.0
+2024-11,North and Domain,13987684.0
+2024-11,South,5087666.0
+2024-11,South Central,11034712.0
+2024-11,West and Lakes,9558279.0
+2024-11,Austin ex-campus,96000252.0
+2024-11,Festival and large event filings,0.0
+2024-11,UT campus,2235319.0
+2024-11,City total,98235571.0
+2024-12,Airport,1869350.0
+2024-12,Central,7157658.0
+2024-12,Downtown,30405597.0
+2024-12,East and Riverside,11770506.0
+2024-12,North and Domain,15701834.0
+2024-12,South,4712746.0
+2024-12,South Central,10984149.0
+2024-12,West and Lakes,9166844.0
+2024-12,Austin ex-campus,91885904.0
+2024-12,Festival and large event filings,0.0
+2024-12,UT campus,825788.0
+2024-12,City total,92711692.0
+2025-01,Airport,1268786.0
+2025-01,Central,5865105.0
+2025-01,Downtown,23888522.0
+2025-01,East and Riverside,9850196.0
+2025-01,North and Domain,12581153.0
+2025-01,South,4145617.0
+2025-01,South Central,8136694.0
+2025-01,West and Lakes,7606700.0
+2025-01,Austin ex-campus,73439966.0
+2025-01,Festival and large event filings,0.0
+2025-01,UT campus,1000222.0
+2025-01,City total,74440188.0
+2025-02,Airport,1451240.0
+2025-02,Central,6888021.0
+2025-02,Downtown,29010595.0
+2025-02,East and Riverside,11811797.0
+2025-02,North and Domain,13596103.0
+2025-02,South,4488742.0
+2025-02,South Central,9477866.0
+2025-02,West and Lakes,8126904.0
+2025-02,Austin ex-campus,84951250.0
+2025-02,Festival and large event filings,0.0
+2025-02,UT campus,1913448.0
+2025-02,City total,86864698.0
+2025-03,Airport,1952813.0
+2025-03,Central,7988087.0
+2025-03,Downtown,38452294.0
+2025-03,East and Riverside,16380511.0
+2025-03,North and Domain,16121704.0
+2025-03,South,5614057.0
+2025-03,South Central,12508632.0
+2025-03,West and Lakes,10328006.0
+2025-03,Austin ex-campus,109460320.0
+2025-03,Festival and large event filings,0.0
+2025-03,UT campus,1925265.0
+2025-03,City total,111385585.0
+2025-04,Airport,1849012.0
+2025-04,Central,8148773.0
+2025-04,Downtown,33644916.0
+2025-04,East and Riverside,14531987.0
+2025-04,North and Domain,16549292.0
+2025-04,South,5100395.0
+2025-04,South Central,11027310.0
+2025-04,West and Lakes,10307107.0
+2025-04,Austin ex-campus,101262524.0
+2025-04,Festival and large event filings,5140680.0
+2025-04,UT campus,1164298.0
+2025-04,City total,107567501.0
+2025-05,Airport,2010133.0
+2025-05,Central,8354275.0
+2025-05,Downtown,33593924.0
+2025-05,East and Riverside,15496471.0
+2025-05,North and Domain,17339361.0
+2025-05,South,5972604.0
+2025-05,South Central,11811608.0
+2025-05,West and Lakes,10914596.0
+2025-05,Austin ex-campus,105598650.0
+2025-05,Festival and large event filings,0.0
+2025-05,UT campus,1898633.0
+2025-05,City total,107497283.0
+2025-06,Airport,2171313.0
+2025-06,Central,6733703.0
+2025-06,Downtown,25599473.0
+2025-06,East and Riverside,12392206.0
+2025-06,North and Domain,14926713.0
+2025-06,South,5376050.0
+2025-06,South Central,9634938.0
+2025-06,West and Lakes,9523812.0
+2025-06,Austin ex-campus,86432884.0
+2025-06,Festival and large event filings,0.0
+2025-06,UT campus,269711.0
+2025-06,City total,86702595.0
+2025-07,Airport,2327021.0
+2025-07,Central,6248004.0
+2025-07,Downtown,24772933.0
+2025-07,East and Riverside,12050052.0
+2025-07,North and Domain,14819616.0
+2025-07,South,5185969.0
+2025-07,South Central,8826949.0
+2025-07,West and Lakes,8919204.0
+2025-07,Austin ex-campus,83223944.0
+2025-07,Festival and large event filings,0.0
+2025-07,UT campus,51113.0
+2025-07,City total,83275057.0
+2025-08,Airport,2150357.0
+2025-08,Central,7163762.0
+2025-08,Downtown,27366625.0
+2025-08,East and Riverside,13513877.0
+2025-08,North and Domain,15538142.0
+2025-08,South,5469582.0
+2025-08,South Central,9322479.0
+2025-08,West and Lakes,9384658.0
+2025-08,Austin ex-campus,89995104.0
+2025-08,Festival and large event filings,0.0
+2025-08,UT campus,69373.0
+2025-08,City total,90064477.0
+2025-09,Airport,2239728.0
+2025-09,Central,7411163.0
+2025-09,Downtown,30485642.0
+2025-09,East and Riverside,12709183.0
+2025-09,North and Domain,14114943.0
+2025-09,South,5229270.0
+2025-09,South Central,9699199.0
+2025-09,West and Lakes,8895710.0
+2025-09,Austin ex-campus,90882654.0
+2025-09,Festival and large event filings,0.0
+2025-09,UT campus,200970.0
+2025-09,City total,91083624.0
+2025-10,Airport,2777104.0
+2025-10,Central,7661114.0
+2025-10,Downtown,35285960.0
+2025-10,East and Riverside,15072690.0
+2025-10,North and Domain,16445128.0
+2025-10,South,5607246.0
+2025-10,South Central,11670758.0
+2025-10,West and Lakes,9898336.0
+2025-10,Austin ex-campus,104505772.0
+2025-10,Festival and large event filings,12412054.0
+2025-10,UT campus,415860.0
+2025-10,City total,117333685.0
+2025-11,Airport,2828778.0
+2025-11,Central,7584850.0
+2025-11,Downtown,30748290.0
+2025-11,East and Riverside,13658874.0
+2025-11,North and Domain,14041753.0
+2025-11,South,5130888.0
+2025-11,South Central,10687215.0
+2025-11,West and Lakes,9285538.0
+2025-11,Austin ex-campus,94064655.0
+2025-11,Festival and large event filings,0.0
+2025-11,UT campus,192169.0
+2025-11,City total,94256824.0
+2025-12,Airport,2242081.0
+2025-12,Central,7377831.0
+2025-12,Downtown,28780514.0
+2025-12,East and Riverside,12006229.0
+2025-12,North and Domain,16660430.0
+2025-12,South,5209627.0
+2025-12,South Central,10775133.0
+2025-12,West and Lakes,9226076.0
+2025-12,Austin ex-campus,92290830.0
+2025-12,Festival and large event filings,0.0
+2025-12,UT campus,102813.0
+2025-12,City total,92393643.0
+2026-01,Airport,1466326.0
+2026-01,Central,6197382.0
+2026-01,Downtown,24192087.0
+2026-01,East and Riverside,10521826.0
+2026-01,North and Domain,13313053.0
+2026-01,South,4558245.0
+2026-01,South Central,8407125.0
+2026-01,West and Lakes,7498207.0
+2026-01,Austin ex-campus,76158464.0
+2026-01,Festival and large event filings,0.0
+2026-01,UT campus,492553.0
+2026-01,City total,76651017.0
+2026-02,Airport,1853254.0
+2026-02,Central,7398931.0
+2026-02,Downtown,28432209.0
+2026-02,East and Riverside,12979088.0
+2026-02,North and Domain,14750025.0
+2026-02,South,4779855.0
+2026-02,South Central,9869751.0
+2026-02,West and Lakes,8454494.0
+2026-02,Austin ex-campus,88523618.0
+2026-02,Festival and large event filings,0.0
+2026-02,UT campus,1900760.0
+2026-02,City total,90424378.0
+2026-03,Airport,2763923.0
+2026-03,Central,7854960.0
+2026-03,Downtown,31773942.0
+2026-03,East and Riverside,16154516.0
+2026-03,North and Domain,16376187.0
+2026-03,South,5591908.0
+2026-03,South Central,12160931.0
+2026-03,West and Lakes,9886009.0
+2026-03,Austin ex-campus,102566436.0
+2026-03,Festival and large event filings,1095889.0
+2026-03,UT campus,1687503.0
+2026-03,City total,105349828.0
+2026-04,Airport,2352745.0
+2026-04,Central,8308109.0
+2026-04,Downtown,31822300.0
+2026-04,East and Riverside,14380973.0
+2026-04,North and Domain,16043333.0
+2026-04,South,5330351.0
+2026-04,South Central,12043477.0
+2026-04,West and Lakes,10210453.0
+2026-04,Austin ex-campus,100504790.0
+2026-04,Festival and large event filings,2739415.0
+2026-04,UT campus,2434150.0
+2026-04,City total,105678355.0
+2026-05,Airport,2333268.0
+2026-05,Central,8634251.0
+2026-05,Downtown,32809815.0
+2026-05,East and Riverside,15973110.0
+2026-05,North and Domain,16807730.0
+2026-05,South,6038085.0
+2026-05,South Central,12519546.0
+2026-05,West and Lakes,11102458.0
+2026-05,Austin ex-campus,106226093.0
+2026-05,Festival and large event filings,0.0
+2026-05,UT campus,3620301.0
+2026-05,City total,109846394.0
+2026-06,Airport,2255030.0
+2026-06,Central,6962644.0
+2026-06,Downtown,27606721.0
+2026-06,East and Riverside,14589351.0
+2026-06,North and Domain,14953476.0
+2026-06,South,5433660.0
+2026-06,South Central,10188568.0
+2026-06,West and Lakes,9471464.0
+2026-06,Austin ex-campus,91488864.0
+2026-06,Festival and large event filings,0.0
+2026-06,UT campus,1533221.0
+2026-06,City total,93022085.0
+2026-07,Airport,2111145.0
+2026-07,Central,6657300.0
+2026-07,Downtown,26450906.0
+2026-07,East and Riverside,13334487.0
+2026-07,North and Domain,14933043.0
+2026-07,South,4869290.0
+2026-07,South Central,10053407.0
+2026-07,West and Lakes,8964047.0
+2026-07,Austin ex-campus,87394483.0
+2026-07,Festival and large event filings,0.0
+2026-07,UT campus,1021493.0
+2026-07,City total,88415976.0
+2026-08,Airport,1656910.0
+2026-08,Central,7003218.0
+2026-08,Downtown,27337449.0
+2026-08,East and Riverside,12462258.0
+2026-08,North and Domain,15249275.0
+2026-08,South,4722601.0
+2026-08,South Central,9587300.0
+2026-08,West and Lakes,9234531.0
+2026-08,Austin ex-campus,87259364.0
+2026-08,Festival and large event filings,0.0
+2026-08,UT campus,2106540.0
+2026-08,City total,89365904.0
+2026-09,Airport,2715069.0
+2026-09,Central,7510569.0
+2026-09,Downtown,34139587.0
+2026-09,East and Riverside,13410240.0
+2026-09,North and Domain,14843445.0
+2026-09,South,5775267.0
+2026-09,South Central,10134025.0
+2026-09,West and Lakes,9360489.0
+2026-09,Austin ex-campus,97911706.0
+2026-09,Festival and large event filings,0.0
+2026-09,UT campus,7269076.0
+2026-09,City total,105180782.0
+2026-10,Airport,3076080.0
+2026-10,Central,8392620.0
+2026-10,Downtown,39755966.0
+2026-10,East and Riverside,17254076.0
+2026-10,North and Domain,17130844.0
+2026-10,South,5842367.0
+2026-10,South Central,11971649.0
+2026-10,West and Lakes,10384365.0
+2026-10,Austin ex-campus,113825720.0
+2026-10,Festival and large event filings,11575550.0
+2026-10,UT campus,7524761.0
+2026-10,City total,132926032.0

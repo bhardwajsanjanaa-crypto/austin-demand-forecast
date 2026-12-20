@@ -1,0 +1,146 @@
+# Project settings. Change them here, not in code.
+
+city: AUSTIN                      # location_city filter on the Comptroller data
+
+# Last month with complete reports. Chosen 2026-12-17 from the snapshot of that day:
+# at least 99% of the previous month's filers had filed again, and the report count
+# held steady. November 2026 was still filling up. Agreed with Sanjana at the Milestone 1 review.
+# Separate decision from the target. October totals may still be revised: compare
+# October totals and splits against the January 2027 snapshot.
+cutoff_month: 2026-10
+
+# Main forecast series: total receipts (liquor + wine + beer + cover). See CLAUDE.md, "Target".
+target: total
+# Product mix uses only reports with a breakdown, through this month, because the
+# latest months' splits look unfinished in the 2026-12-17 snapshot.
+product_mix_end: 2026-09
+# After the model is chosen, refit it on alcohol only through this month to check
+# that trend and seasonality hold.
+alcohol_check_end: 2026-09
+
+# Forecast from the month after the cutoff through December 2027 (14 months).
+forecast_start: 2026-11
+forecast_end: 2027-12
+
+# Completeness rule used in sql/02_quality_checks.sql, kept here for reference.
+completeness:
+  min_continuing_rate: 0.99       # share of last month's filers who filed again
+  min_reports_vs_prev3: 0.98      # report count against the average of the prior 3 months
+
+holdout_months: 12                # last complete months kept untouched until models are chosen
+
+areas: data/reference/areas.csv     # zip to area map, agreed with Sanjana 2026-12-18
+
+# UT campus (zip 78712) is its own series, outside the modeled hierarchy: its stadium
+# and arena filings have a reporting gap in fall 2023 to 2025. Forecast as a scheduled range.
+campus_zip: "78712"
+
+# Festival and large event filings (agreed with Sanjana 2026-12-18). A location-month is an
+# event row when it is at least `min_amount`, outside the campus zip, and either
+#   relative: at least `ratio` x the location's trailing 12-month median (positive months,
+#             current month excluded) AND at least `city_share` of that month's city total, or
+#   spring:   in `spring_months`, at least `ratio` x the same median, filed by a taxpayer that
+#             has a relative-rule event row in October (the same operators).
+# Only the amount above the trailing median moves to the event series; the median stays in
+# the location's area. Forecast as a scheduled range, not a fitted model.
+event_rule:
+  ratio: 5
+  city_share: 0.03
+  min_amount: 1000000
+  spring_months: [3, 4]
+
+# Scheduled ranges for the event series (src/scheduled.py).
+event_schedule:
+  main_month: 10                  # October festival
+  shift_months: [9, 11]           # the October amount could move to a neighbouring month
+
+seed: 42
+
+# Milestone 3 backtest (src/backtest.py). The last `holdout_months` complete months
+# (2025-11 to 2026-10) are never used here; they are scored once in Milestone 5.
+backtest:
+  horizon: 14                     # same length as the real forecast (2026-11 to 2027-12)
+  n_origins: 9                    # rolling forecast origins, one month apart
+  levels: [80, 95]                # prediction interval levels to score
+  covid_window: [2020-03, 2021-12]  # months treated as COVID-affected
+  post_recovery_start: 2022-01    # first month of the "post-recovery only" training option
+  bridge_seasonal_years: [2015, 2019]  # years used for the seasonal shape when bridging COVID
+  pre_covid_end: 2020-02          # second, calmer backtest ends here
+
+# Milestone 4 (src/advanced.py). Same 9 origins and horizon as the backtest above.
+advanced:
+  # Forecast averages, fixed before seeing Milestone 4 results (no picking after the fact).
+  combos:
+    "Avg: seasonal naive + ETS": ["Seasonal naive|no fix", "ETS (auto)|bridged"]
+    "Avg: calendar seasonal naive + calendar ETS": ["Seasonal naive + Fri/Sat|bridged", "ETS + Fri/Sat|bridged"]
+    "Avg: calendar SN + calendar ETS + calendar HW": ["Seasonal naive + Fri/Sat|bridged", "ETS + Fri/Sat|bridged", "Holt-Winters additive + Fri/Sat|bridged"]
+  lightgbm:                       # small data (9 series x ~200 months), so a small, untuned model
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 15
+    min_child_samples: 20
+    lags: [1, 2, 3, 12]
+  # Base forecast sets that use a different model for the city and for the areas; reconciliation
+  # then makes them add up. Before COVID, "bridged" members are matched with "no fix".
+  mixed_sets:
+    "Mixed (Milestone 3 picks): seasonal naive city, HW additive areas":
+      city: "Seasonal naive|no fix"
+      areas: "Holt-Winters additive|bridged"
+    "Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas":
+      city: "Seasonal naive + Fri/Sat|bridged"
+      areas: "Avg: calendar SN + calendar ETS + calendar HW|average"
+
+# Milestone 5 (src/final.py). LOCKED 2026-12-20, before the holdout (2025-11 to 2026-10) was
+# read. Chosen from the Milestone 4 backtest only. The holdout is scored once and the choice is
+# NOT changed afterwards, whatever the score: a single year is too little to re-select on.
+final:
+  locked_on: 2026-12-20
+  city_model: "Seasonal naive + Fri/Sat"            # last year, adjusted for weekend nights
+  area_models: ["Seasonal naive + Fri/Sat", "ETS + Fri/Sat", "Holt-Winters additive + Fri/Sat"]  # simple average
+  covid_treatment: bridged
+  reconciliation: WLS-by-size                       # areas + Other add up to Austin ex-campus
+  baseline: "Seasonal naive"                        # reported next to the choice, always
+  runner_up: "ETS + Fri/Sat"                        # reported for comparison, not used
+  # Intervals: from our own backtest errors of the final, reconciled forecast. For each series,
+  # the 80th and 95th percentiles of |log(actual / forecast)| over all 9 origins x 14 horizons;
+  # interval = forecast x exp(-q) to forecast x exp(+q). Same width at every horizon: errors
+  # barely grow with horizon for the city, but they do for some areas at 13-14 months, so those
+  # months' area intervals may be too narrow.
+  interval_levels: [80, 95]
+  # Planning calendar, from the 2027 forecast of each area (actual calendar, weekends included).
+  # index = month / average 2027 month.
+  calendar:
+    peak_at_least: 1.05     # "Support the peak"
+    quiet_at_most: 0.95     # "Test in a quiet month"
+    build_months_before: 1  # "Build before the peak": the month before a peak, if not itself a peak
+  # Monitoring rule (CLAUDE.md): review the model if actuals fall outside the 80% interval two
+  # months in a row.
+  monitor_months_in_a_row: 2
+
+# Planning assumptions chosen on 2026-12-20, AFTER the holdout was scored (Sanjana's decision).
+# They do not touch the locked Austin ex-campus model or its holdout score: the holdout city
+# total still uses the earlier campus rule (src/scheduled.py, campus_ranges).
+post_holdout:
+  decided_on: 2026-12-20
+  # UT campus 2027, built from components, each from periods when it reported in full.
+  # Location keys in the campus zip; every other campus location is "other". Publish totals only.
+  campus_components:
+    arena:
+      label: campus arena account
+      keys: ["12083213087-15"]
+      years: [2023, 2024, 2026]       # full-reporting years (opened May 2022; gaps in 2025)
+    stadium:
+      label: campus stadium account
+      keys: ["17519750495-23", "17519750495-123"]   # earlier and current location numbers
+      years: [2022, 2026]             # the two years with fall sales in the data
+    other_recent_months: 12           # other campus venues: same month, last 12 months
+  # point = sum of the parts, each part = median of the same calendar month over its years.
+  # low  = the same month of 2025 (a reporting gap like 2025), or the point if lower.
+  # high = the earlier rule's high (largest same month, last 4 years), or the point if higher.
+  campus_low_year: 2025
+  # Area intervals 13 and 14 months ahead (Nov and Dec 2027) are widened by how much the
+  # backtest errors grew there: mean |log error| at 13-14 / mean at 1-12, per area, never below 1.
+  widen_horizons: [13, 14]
+  # 2027 growth after inflation: assumed 2027 price change = BLS CPI for alcohol away from home,
+  # last 12 months available against the 12 before. An assumption, not a forecast.
+  inflation_months: 12

@@ -1,0 +1,38 @@
+backtest,treatment,model,mean_MASE,mean_WAPE_pct,mean_bias_pct,mean_coverage_80_pct,mean_coverage_95_pct,areas_beating_snaive,areas
+post-COVID,average,Avg: calendar SN + calendar ETS + calendar HW,1.431,6.66,0.84,72.72,91.67,6,8
+post-COVID,average,Avg: calendar seasonal naive + calendar ETS,1.492,6.93,0.14,74.7,93.06,6,8
+post-COVID,average,Avg: seasonal naive + ETS,1.551,7.21,0.48,94.64,99.5,7,8
+post-COVID,bridged,ETS (auto),1.565,7.31,1.11,71.63,90.97,5,8
+post-COVID,bridged,ETS + Fri/Sat,1.457,6.85,0.5,71.33,91.57,6,8
+post-COVID,bridged,Holt-Winters additive,1.536,7.21,2.51,62.5,82.14,5,8
+post-COVID,bridged,Holt-Winters additive + Fri/Sat,1.439,6.74,2.23,63.59,83.53,6,8
+post-COVID,bridged,Holt-Winters multiplicative,2.43,11.28,7.76,54.96,73.51,2,8
+post-COVID,bridged,LightGBM (global),2.334,11.03,8.73,57.24,63.19,3,8
+post-COVID,bridged,"SARIMA (auto, logs)",1.947,9.16,5.71,61.51,84.13,4,8
+post-COVID,bridged,SARIMA + Fri/Sat (logs),1.86,8.79,6.27,62.9,81.45,4,8
+post-COVID,bridged,Seasonal naive + Fri/Sat,1.695,7.75,-0.21,70.93,90.08,5,8
+post-COVID,dummies,"SARIMA (auto, logs)",1.892,8.84,2.78,72.52,88.19,3,8
+post-COVID,no fix,ETS (auto),1.748,8.04,-0.17,97.62,99.7,4,8
+post-COVID,no fix,Holt-Winters additive,2.155,9.94,1.11,88.0,96.03,2,8
+post-COVID,no fix,Holt-Winters multiplicative,1.673,7.77,1.39,98.31,99.9,5,8
+post-COVID,no fix,"SARIMA (auto, logs)",2.28,10.46,0.94,99.7,100.0,1,8
+post-COVID,no fix,Seasonal average (2 yr),2.056,9.42,-0.88,,,1,8
+post-COVID,no fix,Seasonal naive,1.735,7.95,-0.14,97.02,100.0,0,8
+post-COVID,post-recovery,ETS (auto),2.325,10.66,0.07,75.89,90.87,0,8
+post-COVID,post-recovery,Holt-Winters additive,1.705,7.88,4.25,60.62,81.55,5,8
+post-COVID,post-recovery,Holt-Winters multiplicative,1.767,8.15,5.19,67.16,88.69,5,8
+post-COVID,post-recovery,"SARIMA (auto, logs)",1.864,8.54,-1.36,87.9,96.33,3,8
+pre-COVID,average,Avg: calendar SN + calendar ETS + calendar HW,1.142,6.83,-6.04,65.08,88.39,8,8
+pre-COVID,average,Avg: calendar seasonal naive + calendar ETS,1.35,8.05,-7.48,58.43,86.61,8,8
+pre-COVID,average,Avg: seasonal naive + ETS,1.357,8.1,-7.38,64.09,87.4,8,8
+pre-COVID,no fix,ETS (auto),1.113,6.76,-5.11,71.83,89.68,8,8
+pre-COVID,no fix,ETS + Fri/Sat,1.079,6.59,-5.34,64.98,86.41,8,8
+pre-COVID,no fix,Holt-Winters additive,0.954,5.72,-3.35,67.36,85.71,8,8
+pre-COVID,no fix,Holt-Winters additive + Fri/Sat,0.854,5.13,-3.17,69.35,87.6,8,8
+pre-COVID,no fix,Holt-Winters multiplicative,1.063,6.47,-4.48,73.41,90.97,8,8
+pre-COVID,no fix,LightGBM (global),1.015,6.16,1.48,63.89,68.25,8,8
+pre-COVID,no fix,"SARIMA (auto, logs)",0.744,4.37,-0.6,92.06,96.92,8,8
+pre-COVID,no fix,SARIMA + Fri/Sat (logs),0.784,4.56,-0.75,89.58,95.44,8,8
+pre-COVID,no fix,Seasonal average (2 yr),2.143,12.44,-12.11,,,1,8
+pre-COVID,no fix,Seasonal naive,1.767,10.39,-9.64,51.88,79.07,0,8
+pre-COVID,no fix,Seasonal naive + Fri/Sat,1.741,10.23,-9.62,48.02,80.85,7,8

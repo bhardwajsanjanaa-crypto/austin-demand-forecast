@@ -1,0 +1,21 @@
+event,date_start,date_end,in_austin,source_url,note
+UT football home game,2025-09-06,2025-09-06,true,https://texaslonghorns.com/news/2025/6/11/additional-kickoff-time-tv-window-assignments-announced-for-football,vs San Jose State; dates from search summary of official schedule (page text not machine-readable)
+UT football home game,2025-09-13,2025-09-13,true,https://texaslonghorns.com/news/2025/6/11/additional-kickoff-time-tv-window-assignments-announced-for-football,vs UTEP
+UT football home game,2025-09-20,2025-09-20,true,https://fbschedules.com/?p=211369,vs Sam Houston; moved from Sep 27 in a schedule revision
+UT football home game,2025-11-01,2025-11-01,true,https://texaslonghorns.com/news/2025/6/11/additional-kickoff-time-tv-window-assignments-announced-for-football,vs Vanderbilt
+UT football home game,2025-11-22,2025-11-22,true,https://texaslonghorns.com/news/2025/6/11/additional-kickoff-time-tv-window-assignments-announced-for-football,vs Arkansas
+UT football home game,2025-11-28,2025-11-28,true,https://texaslonghorns.com/news/2025/6/11/additional-kickoff-time-tv-window-assignments-announced-for-football,vs Texas A&M; no October 2025 home games
+UT football home game,2026-09-05,2026-09-05,true,https://texaslonghorns.com/news/2026/5/27/details-set-football-home-games-versus-texas-state-utsa,vs Texas State
+UT football home game,2026-09-12,2026-09-12,true,https://texaslonghorns.com/news/2026/5/12/football-set-for-primetime-matchups-vs-ohio-state-at-texas-am,vs Ohio State
+UT football home game,2026-09-19,2026-09-19,true,https://texaslonghorns.com/news/2026/5/27/details-set-football-home-games-versus-texas-state-utsa,vs UTSA
+UT football home game,2026-10-17,2026-10-17,true,https://texaslonghorns.com/news/2026/6/10/additional-kickoff-times-tv-window-assignments-announced-for-football,vs Florida
+UT football home game,2026-10-24,2026-10-24,true,https://texaslonghorns.com/news/2026/6/10/additional-kickoff-times-tv-window-assignments-announced-for-football,vs Ole Miss
+UT football home game,2026-10-31,2026-10-31,true,https://texaslonghorns.com/news/2026/6/10/additional-kickoff-times-tv-window-assignments-announced-for-football,vs Mississippi State
+UT football home game,2026-11-21,2026-11-21,true,https://texaslonghorns.com/news/2025/12/11/footballs-2026-schedule-announced,vs Arkansas; Oct 10 vs Oklahoma is in Dallas
+ACL Music Festival weekend,2023-10-06,2023-10-08,true,https://en.wikipedia.org/wiki/List_of_Austin_City_Limits_lineups_by_year,Zilker Park
+ACL Music Festival weekend,2023-10-13,2023-10-15,true,https://en.wikipedia.org/wiki/List_of_Austin_City_Limits_lineups_by_year,Zilker Park
+ACL Music Festival weekend,2024-10-04,2024-10-06,true,https://en.wikipedia.org/wiki/List_of_Austin_City_Limits_lineups_by_year,Zilker Park
+ACL Music Festival weekend,2024-10-11,2024-10-13,true,https://en.wikipedia.org/wiki/List_of_Austin_City_Limits_lineups_by_year,Zilker Park
+ACL Music Festival weekend,2025-10-03,2025-10-05,true,https://en.wikipedia.org/wiki/List_of_Austin_City_Limits_lineups_by_year,Zilker Park; second 2025 weekend not confirmed
+ACL Music Festival weekend,2026-10-02,2026-10-04,true,https://support.aclfestival.com/hc/en-us/articles/4405406283924-What-are-the-dates-of-ACL-Festival-2026,Zilker Park
+ACL Music Festival weekend,2026-10-09,2026-10-11,true,https://support.aclfestival.com/hc/en-us/articles/4405406283924-What-are-the-dates-of-ACL-Festival-2026,Zilker Park

@@ -1,0 +1,10 @@
+unique_id,mean_err_1_12,mean_err_late,growth,factor
+Airport,0.126,0.13,1.029,1.029
+Austin ex-campus,0.031,0.036,1.148,1.0
+Central,0.037,0.053,1.429,1.429
+Downtown,0.053,0.107,2.016,2.016
+East and Riverside,0.057,0.085,1.479,1.479
+North and Domain,0.052,0.06,1.17,1.17
+South,0.078,0.078,1.0,1.0
+South Central,0.068,0.117,1.728,1.728
+West and Lakes,0.032,0.026,0.823,1.0

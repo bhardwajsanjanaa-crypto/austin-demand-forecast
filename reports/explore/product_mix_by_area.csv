@@ -1,0 +1,31 @@
+area,period,liquor,wine,beer,drink_sales
+Central,12 months to Sep 2026,55.7,23.0,21.3,88791810.0
+Other,12 months to Sep 2026,48.9,15.4,35.8,293718.0
+South Central,12 months to Sep 2026,62.8,15.9,21.4,127445278.0
+Airport,12 months to Sep 2026,51.9,10.6,37.5,27353634.0
+West and Lakes,12 months to Sep 2026,58.4,19.8,21.8,112306683.0
+South,12 months to Sep 2026,56.7,4.1,39.2,62603840.0
+Downtown,12 months to Sep 2026,68.2,15.5,16.4,351908183.0
+North and Domain,12 months to Sep 2026,58.8,12.1,29.1,182805219.0
+East and Riverside,12 months to Sep 2026,67.2,7.5,25.3,163152012.0
+West and Lakes,2019,52.3,20.4,27.3,84608064.0
+South Central,2019,55.1,19.3,25.6,102421901.0
+South,2019,54.8,6.2,39.0,34298992.0
+Central,2019,51.3,22.1,26.7,52379294.0
+Downtown,2019,63.0,16.3,20.7,330524071.0
+East and Riverside,2019,57.8,12.5,29.7,90751507.0
+Airport,2019,49.8,13.2,37.0,12553202.0
+North and Domain,2019,56.0,15.0,29.0,163518113.0
+Other,2019,47.5,0.5,52.0,1604226.0
+Central,2022,56.3,24.5,19.2,72064634.0
+Downtown,2022,69.9,13.9,16.2,404315496.0
+Airport,2022,47.3,10.7,42.0,23493114.0
+North and Domain,2022,60.7,12.3,26.9,196208309.0
+East and Riverside,2022,64.4,9.9,25.7,120775943.0
+West and Lakes,2022,57.9,18.0,24.2,103451006.0
+South,2022,58.5,4.8,36.7,50743372.0
+South Central,2022,63.6,16.1,20.4,133923888.0
+Other,2022,58.6,1.6,39.9,2201448.0
+Austin ex-campus,12 months to Sep 2026,62.9,14.1,23.1,1116660377.0
+Austin ex-campus,2019,57.9,16.3,25.8,872659370.0
+Austin ex-campus,2022,63.9,14.0,22.1,1107177210.0

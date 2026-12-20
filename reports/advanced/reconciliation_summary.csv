@@ -1,0 +1,206 @@
+backtest,base,method,city_WAPE_pct,city_MASE,city_bias_pct,areas_mean_WAPE_pct,areas_mean_MASE,city_vs_sum_gap_pct
+post-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,OLS,3.378,0.822,1.798,6.658,1.428,0.0
+post-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,WLS-by-size,3.323,0.808,1.714,6.664,1.43,0.0
+post-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,WLS-structural,3.323,0.809,1.716,6.633,1.423,0.0
+post-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,base (not reconciled),3.394,0.826,1.818,6.663,1.431,0.803
+post-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,bottom-up,3.275,0.797,1.614,6.663,1.431,0.0
+post-COVID,Avg: calendar seasonal naive + calendar ETS · average,OLS,3.252,0.791,1.307,6.958,1.498,0.0
+post-COVID,Avg: calendar seasonal naive + calendar ETS · average,WLS-by-size,3.169,0.771,1.249,6.932,1.492,0.0
+post-COVID,Avg: calendar seasonal naive + calendar ETS · average,WLS-structural,3.169,0.771,1.253,6.896,1.485,0.0
+post-COVID,Avg: calendar seasonal naive + calendar ETS · average,base (not reconciled),3.279,0.798,1.32,6.927,1.492,1.07
+post-COVID,Avg: calendar seasonal naive + calendar ETS · average,bottom-up,3.1,0.754,1.186,6.927,1.492,0.0
+post-COVID,Avg: seasonal naive + ETS · average,OLS,4.167,1.014,1.51,7.277,1.568,0.0
+post-COVID,Avg: seasonal naive + ETS · average,WLS-by-size,4.121,1.003,1.537,7.219,1.553,0.0
+post-COVID,Avg: seasonal naive + ETS · average,WLS-structural,4.122,1.003,1.539,7.224,1.555,0.0
+post-COVID,Avg: seasonal naive + ETS · average,base (not reconciled),4.182,1.018,1.503,7.208,1.551,0.75
+post-COVID,Avg: seasonal naive + ETS · average,bottom-up,4.095,0.997,1.576,7.208,1.551,0.0
+post-COVID,ETS (auto) · bridged,OLS,4.474,1.089,1.539,7.542,1.619,0.0
+post-COVID,ETS (auto) · bridged,WLS-by-size,4.372,1.064,1.588,7.331,1.57,0.0
+post-COVID,ETS (auto) · bridged,WLS-structural,4.374,1.065,1.598,7.359,1.577,0.0
+post-COVID,ETS (auto) · bridged,base (not reconciled),4.52,1.1,1.525,7.311,1.565,1.501
+post-COVID,ETS (auto) · bridged,bottom-up,4.324,1.053,1.671,7.311,1.565,0.0
+post-COVID,ETS (auto) · no fix,OLS,5.011,1.219,0.067,8.361,1.818,0.0
+post-COVID,ETS (auto) · no fix,WLS-by-size,4.974,1.21,0.244,8.085,1.759,0.0
+post-COVID,ETS (auto) · no fix,WLS-structural,4.973,1.21,0.251,8.152,1.774,0.0
+post-COVID,ETS (auto) · no fix,base (not reconciled),5.038,1.226,0.021,8.041,1.748,1.099
+post-COVID,ETS (auto) · no fix,bottom-up,5.026,1.223,0.481,8.041,1.748,0.0
+post-COVID,ETS (auto) · post-recovery,OLS,6.66,1.619,0.942,10.845,2.357,0.0
+post-COVID,ETS (auto) · post-recovery,WLS-by-size,6.947,1.689,1.321,10.423,2.272,0.0
+post-COVID,ETS (auto) · post-recovery,WLS-structural,6.966,1.694,1.357,10.545,2.296,0.0
+post-COVID,ETS (auto) · post-recovery,base (not reconciled),6.66,1.619,0.838,10.661,2.325,2.574
+post-COVID,ETS (auto) · post-recovery,bottom-up,7.464,1.816,1.875,10.661,2.325,0.0
+post-COVID,ETS + Fri/Sat · bridged,OLS,3.789,0.922,1.224,7.223,1.539,0.0
+post-COVID,ETS + Fri/Sat · bridged,WLS-by-size,3.526,0.858,1.099,6.885,1.465,0.0
+post-COVID,ETS + Fri/Sat · bridged,WLS-structural,3.531,0.859,1.115,6.903,1.469,0.0
+post-COVID,ETS + Fri/Sat · bridged,base (not reconciled),3.882,0.944,1.251,6.849,1.457,2.132
+post-COVID,ETS + Fri/Sat · bridged,bottom-up,3.486,0.848,0.98,6.849,1.457,0.0
+post-COVID,Holt-Winters additive + Fri/Sat · bridged,OLS,4.056,0.987,2.78,6.833,1.454,0.0
+post-COVID,Holt-Winters additive + Fri/Sat · bridged,WLS-by-size,3.969,0.966,2.641,6.766,1.443,0.0
+post-COVID,Holt-Winters additive + Fri/Sat · bridged,WLS-structural,3.97,0.966,2.642,6.774,1.443,0.0
+post-COVID,Holt-Winters additive + Fri/Sat · bridged,base (not reconciled),4.08,0.993,2.814,6.744,1.439,0.595
+post-COVID,Holt-Winters additive + Fri/Sat · bridged,bottom-up,3.885,0.945,2.47,6.744,1.439,0.0
+post-COVID,Holt-Winters additive · bridged,OLS,4.952,1.205,2.979,7.574,1.615,0.0
+post-COVID,Holt-Winters additive · bridged,WLS-by-size,4.9,1.193,2.874,7.293,1.556,0.0
+post-COVID,Holt-Winters additive · bridged,WLS-structural,4.901,1.193,2.877,7.386,1.575,0.0
+post-COVID,Holt-Winters additive · bridged,base (not reconciled),4.968,1.209,3.005,7.208,1.536,0.815
+post-COVID,Holt-Winters additive · bridged,bottom-up,4.846,1.179,2.75,7.208,1.536,0.0
+post-COVID,Holt-Winters additive · no fix,OLS,9.491,2.31,3.818,13.056,2.798,0.0
+post-COVID,Holt-Winters additive · no fix,WLS-by-size,8.432,2.052,2.842,10.582,2.292,0.0
+post-COVID,Holt-Winters additive · no fix,WLS-structural,8.467,2.061,2.919,11.295,2.429,0.0
+post-COVID,Holt-Winters additive · no fix,base (not reconciled),9.759,2.376,4.043,9.94,2.155,4.121
+post-COVID,Holt-Winters additive · no fix,bottom-up,7.632,1.857,1.795,9.94,2.155,0.0
+post-COVID,Holt-Winters additive · post-recovery,OLS,5.527,1.345,4.054,8.143,1.76,0.0
+post-COVID,Holt-Winters additive · post-recovery,WLS-by-size,5.48,1.333,4.029,7.92,1.714,0.0
+post-COVID,Holt-Winters additive · post-recovery,WLS-structural,5.483,1.334,4.032,7.988,1.727,0.0
+post-COVID,Holt-Winters additive · post-recovery,base (not reconciled),5.539,1.348,4.059,7.877,1.705,0.771
+post-COVID,Holt-Winters additive · post-recovery,bottom-up,5.428,1.321,4.005,7.877,1.705,0.0
+post-COVID,Holt-Winters multiplicative · bridged,OLS,9.242,2.249,8.962,11.178,2.399,0.0
+post-COVID,Holt-Winters multiplicative · bridged,WLS-by-size,9.478,2.306,9.262,11.093,2.388,0.0
+post-COVID,Holt-Winters multiplicative · bridged,WLS-structural,9.484,2.308,9.269,11.17,2.401,0.0
+post-COVID,Holt-Winters multiplicative · bridged,base (not reconciled),9.186,2.235,8.886,11.285,2.43,1.364
+post-COVID,Holt-Winters multiplicative · bridged,bottom-up,9.841,2.395,9.652,11.285,2.43,0.0
+post-COVID,Holt-Winters multiplicative · no fix,OLS,4.589,1.117,1.021,7.836,1.704,0.0
+post-COVID,Holt-Winters multiplicative · no fix,WLS-by-size,4.642,1.13,1.487,7.703,1.663,0.0
+post-COVID,Holt-Winters multiplicative · no fix,WLS-structural,4.645,1.13,1.498,7.715,1.671,0.0
+post-COVID,Holt-Winters multiplicative · no fix,base (not reconciled),4.599,1.119,0.902,7.772,1.673,1.742
+post-COVID,Holt-Winters multiplicative · no fix,bottom-up,4.881,1.188,2.094,7.772,1.673,0.0
+post-COVID,Holt-Winters multiplicative · post-recovery,OLS,6.021,1.465,4.863,8.29,1.797,0.0
+post-COVID,Holt-Winters multiplicative · post-recovery,WLS-by-size,5.996,1.459,4.798,8.18,1.774,0.0
+post-COVID,Holt-Winters multiplicative · post-recovery,WLS-structural,5.998,1.459,4.8,8.211,1.78,0.0
+post-COVID,Holt-Winters multiplicative · post-recovery,base (not reconciled),6.029,1.467,4.879,8.153,1.767,0.756
+post-COVID,Holt-Winters multiplicative · post-recovery,bottom-up,5.977,1.454,4.721,8.153,1.767,0.0
+post-COVID,LightGBM (global) · bridged,OLS,8.201,1.995,7.045,10.47,2.233,0.0
+post-COVID,LightGBM (global) · bridged,WLS-by-size,8.893,2.164,8.492,10.01,2.12,0.0
+post-COVID,LightGBM (global) · bridged,WLS-structural,8.928,2.172,8.546,10.13,2.154,0.0
+post-COVID,LightGBM (global) · bridged,base (not reconciled),8.062,1.961,6.67,11.028,2.334,3.761
+post-COVID,LightGBM (global) · bridged,bottom-up,10.517,2.559,10.422,11.028,2.334,0.0
+post-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",OLS,4.06,0.988,1.608,6.811,1.47,0.0
+post-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",WLS-by-size,4.305,1.048,2.1,6.885,1.47,0.0
+post-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",WLS-structural,4.315,1.05,2.116,6.812,1.461,0.0
+post-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",base (not reconciled),4.025,0.979,1.481,7.208,1.536,1.981
+post-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",bottom-up,4.846,1.179,2.75,7.208,1.536,0.0
+post-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",OLS,3.107,0.756,1.412,6.446,1.395,0.0
+post-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",WLS-by-size,3.156,0.768,1.495,6.589,1.416,0.0
+post-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",WLS-structural,3.157,0.768,1.502,6.466,1.394,0.0
+post-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",base (not reconciled),3.099,0.754,1.39,6.663,1.431,1.333
+post-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",bottom-up,3.275,0.797,1.614,6.663,1.431,0.0
+post-COVID,"SARIMA (auto, logs) · bridged",OLS,6.566,1.598,5.379,9.208,1.953,0.0
+post-COVID,"SARIMA (auto, logs) · bridged",WLS-by-size,6.554,1.595,5.453,9.128,1.939,0.0
+post-COVID,"SARIMA (auto, logs) · bridged",WLS-structural,6.555,1.596,5.456,9.162,1.945,0.0
+post-COVID,"SARIMA (auto, logs) · bridged",base (not reconciled),6.574,1.6,5.359,9.157,1.947,0.792
+post-COVID,"SARIMA (auto, logs) · bridged",bottom-up,6.56,1.597,5.552,9.157,1.947,0.0
+post-COVID,"SARIMA (auto, logs) · dummies",OLS,6.741,1.64,3.226,11.462,2.471,0.0
+post-COVID,"SARIMA (auto, logs) · dummies",WLS-by-size,5.812,1.415,3.128,9.163,1.969,0.0
+post-COVID,"SARIMA (auto, logs) · dummies",WLS-structural,5.835,1.42,3.226,9.768,2.101,0.0
+post-COVID,"SARIMA (auto, logs) · dummies",base (not reconciled),7.018,1.708,3.226,8.837,1.892,4.822
+post-COVID,"SARIMA (auto, logs) · dummies",bottom-up,5.319,1.295,3.226,8.837,1.892,0.0
+post-COVID,"SARIMA (auto, logs) · no fix",OLS,9.553,2.323,-5.907,14.278,3.101,0.0
+post-COVID,"SARIMA (auto, logs) · no fix",WLS-by-size,8.806,2.142,-2.967,10.483,2.294,0.0
+post-COVID,"SARIMA (auto, logs) · no fix",WLS-structural,8.788,2.137,-2.794,11.463,2.5,0.0
+post-COVID,"SARIMA (auto, logs) · no fix",base (not reconciled),9.856,2.397,-6.686,10.465,2.28,8.367
+post-COVID,"SARIMA (auto, logs) · no fix",bottom-up,8.721,2.122,1.097,10.465,2.28,0.0
+post-COVID,"SARIMA (auto, logs) · post-recovery",OLS,6.403,1.556,-2.021,9.56,2.082,0.0
+post-COVID,"SARIMA (auto, logs) · post-recovery",WLS-by-size,5.972,1.452,-1.794,8.83,1.929,0.0
+post-COVID,"SARIMA (auto, logs) · post-recovery",WLS-structural,5.959,1.449,-1.776,8.977,1.96,0.0
+post-COVID,"SARIMA (auto, logs) · post-recovery",base (not reconciled),6.526,1.586,-2.083,8.536,1.864,1.76
+post-COVID,"SARIMA (auto, logs) · post-recovery",bottom-up,5.473,1.331,-1.47,8.536,1.864,0.0
+post-COVID,SARIMA + Fri/Sat (logs) · bridged,OLS,5.88,1.431,5.089,8.219,1.762,0.0
+post-COVID,SARIMA + Fri/Sat (logs) · bridged,WLS-by-size,6.383,1.554,5.708,8.417,1.785,0.0
+post-COVID,SARIMA + Fri/Sat (logs) · bridged,WLS-structural,6.394,1.556,5.719,8.389,1.787,0.0
+post-COVID,SARIMA + Fri/Sat (logs) · bridged,base (not reconciled),5.76,1.402,4.932,8.788,1.86,1.587
+post-COVID,SARIMA + Fri/Sat (logs) · bridged,bottom-up,7.082,1.724,6.507,8.788,1.86,0.0
+post-COVID,Seasonal average (2 yr) · no fix,OLS,4.295,1.045,1.853,9.413,2.055,0.0
+post-COVID,Seasonal average (2 yr) · no fix,WLS-by-size,4.291,1.044,1.845,9.418,2.056,0.0
+post-COVID,Seasonal average (2 yr) · no fix,WLS-structural,4.291,1.044,1.845,9.415,2.055,0.0
+post-COVID,Seasonal average (2 yr) · no fix,base (not reconciled),4.296,1.045,1.855,9.418,2.056,0.019
+post-COVID,Seasonal average (2 yr) · no fix,bottom-up,4.286,1.043,1.836,9.418,2.056,0.0
+post-COVID,Seasonal naive + Fri/Sat · bridged,OLS,3.097,0.754,1.39,7.74,1.693,0.0
+post-COVID,Seasonal naive + Fri/Sat · bridged,WLS-by-size,3.09,0.752,1.391,7.75,1.695,0.0
+post-COVID,Seasonal naive + Fri/Sat · bridged,WLS-structural,3.09,0.752,1.391,7.744,1.694,0.0
+post-COVID,Seasonal naive + Fri/Sat · bridged,base (not reconciled),3.099,0.754,1.39,7.749,1.695,0.056
+post-COVID,Seasonal naive + Fri/Sat · bridged,bottom-up,3.08,0.749,1.392,7.749,1.695,0.0
+post-COVID,Seasonal naive · no fix,OLS,4.025,0.979,1.481,7.948,1.735,0.0
+post-COVID,Seasonal naive · no fix,WLS-by-size,4.025,0.979,1.481,7.948,1.735,0.0
+post-COVID,Seasonal naive · no fix,WLS-structural,4.025,0.979,1.481,7.948,1.735,0.0
+post-COVID,Seasonal naive · no fix,base (not reconciled),4.025,0.979,1.481,7.948,1.735,0.0
+post-COVID,Seasonal naive · no fix,bottom-up,4.025,0.979,1.481,7.948,1.735,0.0
+pre-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,OLS,5.714,1.198,-5.713,7.156,1.192,0.0
+pre-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,WLS-by-size,5.62,1.178,-5.62,6.912,1.157,0.0
+pre-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,WLS-structural,5.618,1.177,-5.618,6.975,1.165,0.0
+pre-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,base (not reconciled),5.738,1.203,-5.737,6.831,1.142,0.659
+pre-COVID,Avg: calendar SN + calendar ETS + calendar HW · average,bottom-up,5.499,1.152,-5.499,6.831,1.142,0.0
+pre-COVID,Avg: calendar seasonal naive + calendar ETS · average,OLS,7.042,1.475,-7.042,8.128,1.361,0.0
+pre-COVID,Avg: calendar seasonal naive + calendar ETS · average,WLS-by-size,7.059,1.479,-7.059,8.047,1.349,0.0
+pre-COVID,Avg: calendar seasonal naive + calendar ETS · average,WLS-structural,7.056,1.478,-7.056,8.043,1.349,0.0
+pre-COVID,Avg: calendar seasonal naive + calendar ETS · average,base (not reconciled),7.038,1.474,-7.038,8.053,1.35,0.841
+pre-COVID,Avg: calendar seasonal naive + calendar ETS · average,bottom-up,7.073,1.482,-7.073,8.053,1.35,0.0
+pre-COVID,Avg: seasonal naive + ETS · average,OLS,6.815,1.427,-6.815,8.297,1.387,0.0
+pre-COVID,Avg: seasonal naive + ETS · average,WLS-by-size,6.81,1.426,-6.81,8.136,1.364,0.0
+pre-COVID,Avg: seasonal naive + ETS · average,WLS-structural,6.808,1.426,-6.808,8.181,1.37,0.0
+pre-COVID,Avg: seasonal naive + ETS · average,base (not reconciled),6.817,1.428,-6.817,8.096,1.357,0.828
+pre-COVID,Avg: seasonal naive + ETS · average,bottom-up,6.798,1.424,-6.798,8.096,1.357,0.0
+pre-COVID,ETS (auto) · no fix,OLS,4.342,0.909,-4.011,7.287,1.191,0.0
+pre-COVID,ETS (auto) · no fix,WLS-by-size,4.269,0.894,-4.006,6.801,1.123,0.0
+pre-COVID,ETS (auto) · no fix,WLS-structural,4.26,0.892,-3.996,6.853,1.13,0.0
+pre-COVID,ETS (auto) · no fix,base (not reconciled),4.373,0.915,-4.015,6.757,1.113,1.608
+pre-COVID,ETS (auto) · no fix,bottom-up,4.255,0.892,-3.976,6.757,1.113,0.0
+pre-COVID,ETS + Fri/Sat · no fix,OLS,4.611,0.965,-4.486,7.447,1.191,0.0
+pre-COVID,ETS + Fri/Sat · no fix,WLS-by-size,4.605,0.965,-4.525,6.601,1.081,0.0
+pre-COVID,ETS + Fri/Sat · no fix,WLS-structural,4.593,0.962,-4.514,6.791,1.107,0.0
+pre-COVID,ETS + Fri/Sat · no fix,base (not reconciled),4.624,0.968,-4.479,6.587,1.079,1.625
+pre-COVID,ETS + Fri/Sat · no fix,bottom-up,4.62,0.968,-4.548,6.587,1.079,0.0
+pre-COVID,Holt-Winters additive + Fri/Sat · no fix,OLS,3.354,0.704,-3.057,6.047,0.985,0.0
+pre-COVID,Holt-Winters additive + Fri/Sat · no fix,WLS-by-size,3.11,0.653,-2.75,5.244,0.875,0.0
+pre-COVID,Holt-Winters additive + Fri/Sat · no fix,WLS-structural,3.104,0.651,-2.743,5.502,0.907,0.0
+pre-COVID,Holt-Winters additive + Fri/Sat · no fix,base (not reconciled),3.421,0.718,-3.135,5.133,0.854,1.316
+pre-COVID,Holt-Winters additive + Fri/Sat · no fix,bottom-up,2.876,0.603,-2.352,5.133,0.854,0.0
+pre-COVID,Holt-Winters additive · no fix,OLS,3.997,0.84,-3.532,7.579,1.205,0.0
+pre-COVID,Holt-Winters additive · no fix,WLS-by-size,3.65,0.766,-3.143,5.77,0.965,0.0
+pre-COVID,Holt-Winters additive · no fix,WLS-structural,3.632,0.762,-3.116,6.271,1.029,0.0
+pre-COVID,Holt-Winters additive · no fix,base (not reconciled),4.122,0.866,-3.637,5.718,0.954,2.723
+pre-COVID,Holt-Winters additive · no fix,bottom-up,3.604,0.754,-2.596,5.718,0.954,0.0
+pre-COVID,Holt-Winters multiplicative · no fix,OLS,3.777,0.791,-3.548,6.575,1.079,0.0
+pre-COVID,Holt-Winters multiplicative · no fix,WLS-by-size,3.786,0.793,-3.565,6.471,1.064,0.0
+pre-COVID,Holt-Winters multiplicative · no fix,WLS-structural,3.785,0.793,-3.564,6.498,1.068,0.0
+pre-COVID,Holt-Winters multiplicative · no fix,base (not reconciled),3.775,0.791,-3.544,6.469,1.063,0.641
+pre-COVID,Holt-Winters multiplicative · no fix,bottom-up,3.814,0.799,-3.584,6.469,1.063,0.0
+pre-COVID,LightGBM (global) · no fix,OLS,3.035,0.635,0.014,8.314,1.279,0.0
+pre-COVID,LightGBM (global) · no fix,WLS-by-size,3.183,0.667,0.823,5.965,0.979,0.0
+pre-COVID,LightGBM (global) · no fix,WLS-structural,3.198,0.67,0.856,6.823,1.086,0.0
+pre-COVID,LightGBM (global) · no fix,base (not reconciled),3.028,0.634,-0.197,6.157,1.015,2.848
+pre-COVID,LightGBM (global) · no fix,bottom-up,3.807,0.798,1.909,6.157,1.015,0.0
+pre-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",OLS,8.917,1.868,-8.917,16.897,2.54,0.0
+pre-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",WLS-by-size,6.284,1.316,-6.284,7.709,1.311,0.0
+pre-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",WLS-structural,6.108,1.279,-6.108,11.226,1.73,0.0
+pre-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",base (not reconciled),9.62,2.015,-9.62,5.718,0.954,8.21
+pre-COVID,"Mixed (Milestone 3 picks): seasonal naive city, HW additive areas",bottom-up,3.604,0.754,-2.596,5.718,0.954,0.0
+pre-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",OLS,9.187,1.924,-9.187,13.868,2.168,0.0
+pre-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",WLS-by-size,7.603,1.593,-7.603,8.557,1.453,0.0
+pre-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",WLS-structural,7.548,1.581,-7.548,10.473,1.678,0.0
+pre-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",base (not reconciled),9.597,2.01,-9.597,6.831,1.142,4.662
+pre-COVID,"Mixed (picked after Milestone 4 results): calendar SN city, calendar 3-model average areas",bottom-up,5.499,1.152,-5.499,6.831,1.142,0.0
+pre-COVID,"SARIMA (auto, logs) · no fix",OLS,2.696,0.566,-0.716,5.537,0.909,0.0
+pre-COVID,"SARIMA (auto, logs) · no fix",WLS-by-size,2.347,0.493,-0.5,4.503,0.769,0.0
+pre-COVID,"SARIMA (auto, logs) · no fix",WLS-structural,2.344,0.492,-0.492,4.837,0.811,0.0
+pre-COVID,"SARIMA (auto, logs) · no fix",base (not reconciled),2.792,0.587,-0.772,4.373,0.744,1.393
+pre-COVID,"SARIMA (auto, logs) · no fix",bottom-up,2.112,0.443,-0.211,4.373,0.744,0.0
+pre-COVID,SARIMA + Fri/Sat (logs) · no fix,OLS,2.132,0.448,-0.572,5.011,0.852,0.0
+pre-COVID,SARIMA + Fri/Sat (logs) · no fix,WLS-by-size,2.141,0.449,-0.275,4.555,0.785,0.0
+pre-COVID,SARIMA + Fri/Sat (logs) · no fix,WLS-structural,2.141,0.449,-0.272,4.708,0.808,0.0
+pre-COVID,SARIMA + Fri/Sat (logs) · no fix,base (not reconciled),2.138,0.45,-0.647,4.559,0.784,0.961
+pre-COVID,SARIMA + Fri/Sat (logs) · no fix,bottom-up,2.212,0.463,0.104,4.559,0.784,0.0
+pre-COVID,Seasonal average (2 yr) · no fix,OLS,12.494,2.616,-12.494,12.403,2.137,0.0
+pre-COVID,Seasonal average (2 yr) · no fix,WLS-by-size,12.507,2.618,-12.507,12.43,2.141,0.0
+pre-COVID,Seasonal average (2 yr) · no fix,WLS-structural,12.507,2.618,-12.507,12.421,2.14,0.0
+pre-COVID,Seasonal average (2 yr) · no fix,base (not reconciled),12.491,2.615,-12.491,12.444,2.143,0.036
+pre-COVID,Seasonal average (2 yr) · no fix,bottom-up,12.522,2.622,-12.522,12.444,2.143,0.0
+pre-COVID,Seasonal naive + Fri/Sat · no fix,OLS,9.597,2.01,-9.597,10.222,1.74,0.0
+pre-COVID,Seasonal naive + Fri/Sat · no fix,WLS-by-size,9.597,2.01,-9.597,10.228,1.741,0.0
+pre-COVID,Seasonal naive + Fri/Sat · no fix,WLS-structural,9.597,2.01,-9.597,10.225,1.741,0.0
+pre-COVID,Seasonal naive + Fri/Sat · no fix,base (not reconciled),9.597,2.01,-9.597,10.228,1.741,0.022
+pre-COVID,Seasonal naive + Fri/Sat · no fix,bottom-up,9.598,2.01,-9.598,10.228,1.741,0.0
+pre-COVID,Seasonal naive · no fix,OLS,9.62,2.015,-9.62,10.391,1.767,0.0
+pre-COVID,Seasonal naive · no fix,WLS-by-size,9.62,2.015,-9.62,10.391,1.767,0.0
+pre-COVID,Seasonal naive · no fix,WLS-structural,9.62,2.015,-9.62,10.391,1.767,0.0
+pre-COVID,Seasonal naive · no fix,base (not reconciled),9.62,2.015,-9.62,10.391,1.767,0.0
+pre-COVID,Seasonal naive · no fix,bottom-up,9.62,2.015,-9.62,10.391,1.767,0.0

@@ -1,0 +1,221 @@
+area,role,year,months,total_dollars,avg_selling_locations
+Airport,modeled,2007,12,2723216.0,8.9
+Airport,modeled,2008,12,2952479.0,9.0
+Airport,modeled,2009,12,2965938.0,8.2
+Airport,modeled,2010,12,3255243.0,8.1
+Airport,modeled,2011,12,3740952.0,9.0
+Airport,modeled,2012,12,4155982.0,9.0
+Airport,modeled,2013,12,7107204.0,10.3
+Airport,modeled,2014,12,8997407.0,10.5
+Airport,modeled,2015,12,10644818.0,11.0
+Airport,modeled,2016,12,10424663.0,11.3
+Airport,modeled,2017,12,10774761.0,11.5
+Airport,modeled,2018,12,10539408.0,10.9
+Airport,modeled,2019,12,12553202.0,14.1
+Airport,modeled,2020,12,4601062.0,10.3
+Airport,modeled,2021,12,13735607.0,15.9
+Airport,modeled,2022,12,23505064.0,18.8
+Airport,modeled,2023,12,24562943.0,17.9
+Airport,modeled,2024,12,25482463.0,18.9
+Airport,modeled,2025,12,25268366.0,21.2
+Airport,modeled,2026,10,22583750.0,21.9
+Central,modeled,2007,12,23686510.0,46.4
+Central,modeled,2008,12,28148401.0,51.5
+Central,modeled,2009,12,29142833.0,55.6
+Central,modeled,2010,12,32278931.0,59.5
+Central,modeled,2011,12,35853546.0,65.1
+Central,modeled,2012,12,37514878.0,66.8
+Central,modeled,2013,12,41792842.0,73.1
+Central,modeled,2014,12,45074576.0,81.4
+Central,modeled,2015,12,48154342.0,86.6
+Central,modeled,2016,12,47559194.0,89.1
+Central,modeled,2017,12,47365423.0,91.7
+Central,modeled,2018,12,49834914.0,91.5
+Central,modeled,2019,12,52560820.0,88.3
+Central,modeled,2020,12,26574497.0,75.9
+Central,modeled,2021,12,54757363.0,93.0
+Central,modeled,2022,12,72237579.0,101.5
+Central,modeled,2023,12,78405137.0,111.0
+Central,modeled,2024,12,82141618.0,110.4
+Central,modeled,2025,12,87424688.0,112.3
+Central,modeled,2026,10,74919984.0,112.2
+Downtown,modeled,2007,12,143288353.0,181.3
+Downtown,modeled,2008,12,149886185.0,187.6
+Downtown,modeled,2009,12,148167566.0,199.4
+Downtown,modeled,2010,12,153870035.0,202.3
+Downtown,modeled,2011,12,178891748.0,206.8
+Downtown,modeled,2012,12,197527163.0,199.8
+Downtown,modeled,2013,12,217052624.0,214.1
+Downtown,modeled,2014,12,228401200.0,216.8
+Downtown,modeled,2015,12,252547362.0,223.3
+Downtown,modeled,2016,12,269843440.0,239.2
+Downtown,modeled,2017,12,279089951.0,240.1
+Downtown,modeled,2018,12,310044694.0,242.8
+Downtown,modeled,2019,12,331436158.0,245.3
+Downtown,modeled,2020,12,126939904.0,176.6
+Downtown,modeled,2021,12,292229239.0,219.8
+Downtown,modeled,2022,12,406834139.0,232.1
+Downtown,modeled,2023,12,399072911.0,245.9
+Downtown,modeled,2024,12,381141461.0,261.3
+Downtown,modeled,2025,12,361629689.0,263.1
+Downtown,modeled,2026,10,304320982.0,264.4
+East and Riverside,modeled,2007,12,16786109.0,54.7
+East and Riverside,modeled,2008,12,17855425.0,58.0
+East and Riverside,modeled,2009,12,18310125.0,59.2
+East and Riverside,modeled,2010,12,21565227.0,64.6
+East and Riverside,modeled,2011,12,25701715.0,73.3
+East and Riverside,modeled,2012,12,33437860.0,78.9
+East and Riverside,modeled,2013,12,40286050.0,86.3
+East and Riverside,modeled,2014,12,46320977.0,97.7
+East and Riverside,modeled,2015,12,55246028.0,108.0
+East and Riverside,modeled,2016,12,55428608.0,107.2
+East and Riverside,modeled,2017,12,63678327.0,114.7
+East and Riverside,modeled,2018,12,77420120.0,126.3
+East and Riverside,modeled,2019,12,90783671.0,137.5
+East and Riverside,modeled,2020,12,41619062.0,114.3
+East and Riverside,modeled,2021,12,88796276.0,144.4
+East and Riverside,modeled,2022,12,121746132.0,160.4
+East and Riverside,modeled,2023,12,139738347.0,172.5
+East and Riverside,modeled,2024,12,150096958.0,191.4
+East and Riverside,modeled,2025,12,159474073.0,198.7
+East and Riverside,modeled,2026,10,141059925.0,209.9
+North and Domain,modeled,2007,12,79589203.0,138.0
+North and Domain,modeled,2008,12,79702852.0,139.7
+North and Domain,modeled,2009,12,76757488.0,146.8
+North and Domain,modeled,2010,12,84560406.0,159.3
+North and Domain,modeled,2011,12,92017645.0,161.8
+North and Domain,modeled,2012,12,98931935.0,164.8
+North and Domain,modeled,2013,12,106153534.0,162.0
+North and Domain,modeled,2014,12,114592022.0,161.4
+North and Domain,modeled,2015,12,119317326.0,170.5
+North and Domain,modeled,2016,12,135060809.0,186.8
+North and Domain,modeled,2017,12,148247777.0,204.3
+North and Domain,modeled,2018,12,152722718.0,208.3
+North and Domain,modeled,2019,12,164768081.0,216.1
+North and Domain,modeled,2020,12,89445586.0,184.5
+North and Domain,modeled,2021,12,165964450.0,219.9
+North and Domain,modeled,2022,12,196397912.0,240.1
+North and Domain,modeled,2023,12,192697016.0,252.6
+North and Domain,modeled,2024,12,176906905.0,258.6
+North and Domain,modeled,2025,12,182734338.0,266.8
+North and Domain,modeled,2026,10,154400411.0,272.0
+Other,modeled,2007,12,919769.0,2.4
+Other,modeled,2008,12,688155.0,2.8
+Other,modeled,2009,12,514963.0,2.8
+Other,modeled,2010,12,409700.0,1.2
+Other,modeled,2011,12,387909.0,1.1
+Other,modeled,2012,12,397904.0,1.3
+Other,modeled,2013,12,446630.0,1.3
+Other,modeled,2014,12,1452041.0,1.9
+Other,modeled,2015,12,1810324.0,2.1
+Other,modeled,2016,12,1786095.0,2.0
+Other,modeled,2017,12,1542816.0,1.6
+Other,modeled,2018,12,1180337.0,1.0
+Other,modeled,2019,12,1604226.0,1.0
+Other,modeled,2020,12,1826271.0,0.9
+Other,modeled,2021,12,2271298.0,1.3
+Other,modeled,2022,12,2201448.0,1.8
+Other,modeled,2023,12,1754317.0,3.0
+Other,modeled,2024,12,1496364.0,3.0
+Other,modeled,2025,12,1051924.0,2.8
+Other,modeled,2026,10,130562.0,2.2
+South,modeled,2007,12,10333570.0,38.3
+South,modeled,2008,12,13656673.0,45.0
+South,modeled,2009,12,16018276.0,50.8
+South,modeled,2010,12,19549665.0,52.3
+South,modeled,2011,12,20011127.0,52.3
+South,modeled,2012,12,22309311.0,55.8
+South,modeled,2013,12,25119870.0,57.3
+South,modeled,2014,12,26546901.0,58.8
+South,modeled,2015,12,27568816.0,64.4
+South,modeled,2016,12,28062942.0,63.9
+South,modeled,2017,12,29945244.0,65.0
+South,modeled,2018,12,30897210.0,65.6
+South,modeled,2019,12,34302205.0,70.6
+South,modeled,2020,12,21769098.0,65.0
+South,modeled,2021,12,41816010.0,76.3
+South,modeled,2022,12,50817099.0,85.4
+South,modeled,2023,12,54956224.0,90.3
+South,modeled,2024,12,56421729.0,98.4
+South,modeled,2025,12,62530047.0,105.4
+South,modeled,2026,10,52941629.0,109.7
+South Central,modeled,2007,12,41922150.0,67.7
+South Central,modeled,2008,12,42259384.0,69.6
+South Central,modeled,2009,12,46887174.0,76.3
+South Central,modeled,2010,12,53143319.0,79.8
+South Central,modeled,2011,12,60288170.0,87.0
+South Central,modeled,2012,12,64531997.0,87.1
+South Central,modeled,2013,12,65785943.0,86.8
+South Central,modeled,2014,12,73222803.0,89.2
+South Central,modeled,2015,12,80393624.0,93.1
+South Central,modeled,2016,12,84771289.0,98.5
+South Central,modeled,2017,12,88084418.0,102.6
+South Central,modeled,2018,12,95137816.0,105.5
+South Central,modeled,2019,12,102629883.0,105.5
+South Central,modeled,2020,12,55600827.0,92.3
+South Central,modeled,2021,12,104070832.0,109.4
+South Central,modeled,2022,12,134369051.0,115.0
+South Central,modeled,2023,12,141531949.0,120.1
+South Central,modeled,2024,12,129311273.0,120.3
+South Central,modeled,2025,12,123578781.0,127.6
+South Central,modeled,2026,10,106935779.0,133.7
+West and Lakes,modeled,2007,12,37492284.0,94.9
+West and Lakes,modeled,2008,12,40659409.0,96.6
+West and Lakes,modeled,2009,12,40765373.0,101.7
+West and Lakes,modeled,2010,12,47119045.0,108.1
+West and Lakes,modeled,2011,12,50617702.0,111.0
+West and Lakes,modeled,2012,12,57817925.0,115.2
+West and Lakes,modeled,2013,12,60555169.0,116.1
+West and Lakes,modeled,2014,12,64372477.0,116.9
+West and Lakes,modeled,2015,12,69641963.0,119.3
+West and Lakes,modeled,2016,12,73237182.0,123.1
+West and Lakes,modeled,2017,12,72368903.0,128.8
+West and Lakes,modeled,2018,12,73566091.0,134.0
+West and Lakes,modeled,2019,12,84738158.0,148.2
+West and Lakes,modeled,2020,12,55820824.0,139.7
+West and Lakes,modeled,2021,12,88844510.0,156.5
+West and Lakes,modeled,2022,12,103719656.0,166.6
+West and Lakes,modeled,2023,12,108982129.0,178.8
+West and Lakes,modeled,2024,12,112795416.0,184.1
+West and Lakes,modeled,2025,12,112416647.0,191.7
+West and Lakes,modeled,2026,10,94566517.0,199.5
+Festival and large event filings,scheduled,2007,12,0.0,0.0
+Festival and large event filings,scheduled,2008,12,0.0,0.0
+Festival and large event filings,scheduled,2009,12,0.0,0.0
+Festival and large event filings,scheduled,2010,12,0.0,0.0
+Festival and large event filings,scheduled,2011,12,0.0,0.0
+Festival and large event filings,scheduled,2012,12,0.0,0.0
+Festival and large event filings,scheduled,2013,12,0.0,0.0
+Festival and large event filings,scheduled,2014,12,0.0,0.0
+Festival and large event filings,scheduled,2015,12,0.0,0.0
+Festival and large event filings,scheduled,2016,12,0.0,0.0
+Festival and large event filings,scheduled,2017,12,0.0,0.0
+Festival and large event filings,scheduled,2018,12,0.0,0.0
+Festival and large event filings,scheduled,2019,12,0.0,0.0
+Festival and large event filings,scheduled,2020,12,0.0,0.0
+Festival and large event filings,scheduled,2021,12,0.0,0.0
+Festival and large event filings,scheduled,2022,12,0.0,0.0
+Festival and large event filings,scheduled,2023,12,17364823.0,0.2
+Festival and large event filings,scheduled,2024,12,19655104.0,0.3
+Festival and large event filings,scheduled,2025,12,17552733.0,0.3
+Festival and large event filings,scheduled,2026,10,15410855.0,0.3
+UT campus,scheduled,2007,12,2115698.0,4.0
+UT campus,scheduled,2008,12,2857414.0,4.0
+UT campus,scheduled,2009,12,3082709.0,4.0
+UT campus,scheduled,2010,12,2756325.0,3.3
+UT campus,scheduled,2011,12,2823298.0,2.9
+UT campus,scheduled,2012,12,3149300.0,2.9
+UT campus,scheduled,2013,12,3374609.0,3.0
+UT campus,scheduled,2014,12,3539300.0,3.0
+UT campus,scheduled,2015,12,3016745.0,3.1
+UT campus,scheduled,2016,12,3425641.0,3.0
+UT campus,scheduled,2017,12,3856098.0,3.0
+UT campus,scheduled,2018,12,4851848.0,3.0
+UT campus,scheduled,2019,12,7429309.0,3.0
+UT campus,scheduled,2020,12,1773613.0,2.6
+UT campus,scheduled,2021,12,6474052.0,2.8
+UT campus,scheduled,2022,12,25056737.0,3.7
+UT campus,scheduled,2023,12,20959232.0,3.2
+UT campus,scheduled,2024,12,19478063.0,2.3
+UT campus,scheduled,2025,12,9203875.0,2.2
+UT campus,scheduled,2026,10,29590358.0,3.2

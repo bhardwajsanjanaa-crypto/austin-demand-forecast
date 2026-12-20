@@ -1,0 +1,2 @@
+rows_raw,rows_clean,duplicate_rows_dropped,locations,first_month,last_month_any_report,months_with_reports,rows_not_month_end,rows_missing_value,rows_negative_value,rows_zero_total,rows_total_only,rows_other_mismatch,rows_outside_city_limits,rows_other_city_spelling,rows_zip_not_5_chars,rows_zip_outside_787,rows_before_responsibility_begin,rows_after_responsibility_end
+247180,247179,1,3434,2007-01-01,2026-12-01,240,0,0,0,23773,527,0,15706,0,0,319,5425,0

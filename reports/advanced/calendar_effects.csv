@@ -1,0 +1,163 @@
+cutoff,unique_id,pct_per_extra_fri_sat,backtest
+2023-12-01,Austin ex-campus,3.315,post-COVID
+2023-12-01,Airport,2.537,post-COVID
+2023-12-01,Central,2.73,post-COVID
+2023-12-01,Downtown,4.231,post-COVID
+2023-12-01,East and Riverside,3.152,post-COVID
+2023-12-01,North and Domain,2.755,post-COVID
+2023-12-01,South,2.637,post-COVID
+2023-12-01,South Central,2.507,post-COVID
+2023-12-01,West and Lakes,2.653,post-COVID
+2024-01-01,Austin ex-campus,3.315,post-COVID
+2024-01-01,Airport,2.537,post-COVID
+2024-01-01,Central,2.73,post-COVID
+2024-01-01,Downtown,4.231,post-COVID
+2024-01-01,East and Riverside,3.152,post-COVID
+2024-01-01,North and Domain,2.755,post-COVID
+2024-01-01,South,2.637,post-COVID
+2024-01-01,South Central,2.507,post-COVID
+2024-01-01,West and Lakes,2.653,post-COVID
+2024-02-01,Austin ex-campus,3.34,post-COVID
+2024-02-01,Airport,2.56,post-COVID
+2024-02-01,Central,2.764,post-COVID
+2024-02-01,Downtown,4.25,post-COVID
+2024-02-01,East and Riverside,3.191,post-COVID
+2024-02-01,North and Domain,2.767,post-COVID
+2024-02-01,South,2.659,post-COVID
+2024-02-01,South Central,2.551,post-COVID
+2024-02-01,West and Lakes,2.675,post-COVID
+2024-03-01,Austin ex-campus,3.285,post-COVID
+2024-03-01,Airport,2.501,post-COVID
+2024-03-01,Central,2.704,post-COVID
+2024-03-01,Downtown,4.112,post-COVID
+2024-03-01,East and Riverside,3.166,post-COVID
+2024-03-01,North and Domain,2.776,post-COVID
+2024-03-01,South,2.724,post-COVID
+2024-03-01,South Central,2.568,post-COVID
+2024-03-01,West and Lakes,2.655,post-COVID
+2024-04-01,Austin ex-campus,3.232,post-COVID
+2024-04-01,Airport,2.402,post-COVID
+2024-04-01,Central,2.696,post-COVID
+2024-04-01,Downtown,4.019,post-COVID
+2024-04-01,East and Riverside,3.106,post-COVID
+2024-04-01,North and Domain,2.765,post-COVID
+2024-04-01,South,2.702,post-COVID
+2024-04-01,South Central,2.532,post-COVID
+2024-04-01,West and Lakes,2.647,post-COVID
+2024-05-01,Austin ex-campus,3.24,post-COVID
+2024-05-01,Airport,2.454,post-COVID
+2024-05-01,Central,2.69,post-COVID
+2024-05-01,Downtown,4.035,post-COVID
+2024-05-01,East and Riverside,3.133,post-COVID
+2024-05-01,North and Domain,2.763,post-COVID
+2024-05-01,South,2.693,post-COVID
+2024-05-01,South Central,2.528,post-COVID
+2024-05-01,West and Lakes,2.632,post-COVID
+2024-06-01,Austin ex-campus,3.227,post-COVID
+2024-06-01,Airport,2.469,post-COVID
+2024-06-01,Central,2.673,post-COVID
+2024-06-01,Downtown,4.025,post-COVID
+2024-06-01,East and Riverside,3.129,post-COVID
+2024-06-01,North and Domain,2.753,post-COVID
+2024-06-01,South,2.67,post-COVID
+2024-06-01,South Central,2.498,post-COVID
+2024-06-01,West and Lakes,2.61,post-COVID
+2024-07-01,Austin ex-campus,3.277,post-COVID
+2024-07-01,Airport,2.45,post-COVID
+2024-07-01,Central,2.742,post-COVID
+2024-07-01,Downtown,4.07,post-COVID
+2024-07-01,East and Riverside,3.18,post-COVID
+2024-07-01,North and Domain,2.772,post-COVID
+2024-07-01,South,2.759,post-COVID
+2024-07-01,South Central,2.59,post-COVID
+2024-07-01,West and Lakes,2.686,post-COVID
+2024-08-01,Austin ex-campus,3.228,post-COVID
+2024-08-01,Airport,2.436,post-COVID
+2024-08-01,Central,2.701,post-COVID
+2024-08-01,Downtown,4.04,post-COVID
+2024-08-01,East and Riverside,3.122,post-COVID
+2024-08-01,North and Domain,2.695,post-COVID
+2024-08-01,South,2.682,post-COVID
+2024-08-01,South Central,2.488,post-COVID
+2024-08-01,West and Lakes,2.66,post-COVID
+2018-04-01,Austin ex-campus,3.507,pre-COVID
+2018-04-01,Airport,2.905,pre-COVID
+2018-04-01,Central,2.85,pre-COVID
+2018-04-01,Downtown,4.576,pre-COVID
+2018-04-01,East and Riverside,3.083,pre-COVID
+2018-04-01,North and Domain,2.809,pre-COVID
+2018-04-01,South,2.771,pre-COVID
+2018-04-01,South Central,2.618,pre-COVID
+2018-04-01,West and Lakes,2.895,pre-COVID
+2018-05-01,Austin ex-campus,3.486,pre-COVID
+2018-05-01,Airport,2.892,pre-COVID
+2018-05-01,Central,2.83,pre-COVID
+2018-05-01,Downtown,4.522,pre-COVID
+2018-05-01,East and Riverside,3.033,pre-COVID
+2018-05-01,North and Domain,2.802,pre-COVID
+2018-05-01,South,2.772,pre-COVID
+2018-05-01,South Central,2.598,pre-COVID
+2018-05-01,West and Lakes,2.96,pre-COVID
+2018-06-01,Austin ex-campus,3.458,pre-COVID
+2018-06-01,Airport,2.587,pre-COVID
+2018-06-01,Central,2.791,pre-COVID
+2018-06-01,Downtown,4.513,pre-COVID
+2018-06-01,East and Riverside,3.122,pre-COVID
+2018-06-01,North and Domain,2.773,pre-COVID
+2018-06-01,South,2.677,pre-COVID
+2018-06-01,South Central,2.579,pre-COVID
+2018-06-01,West and Lakes,2.853,pre-COVID
+2018-07-01,Austin ex-campus,3.462,pre-COVID
+2018-07-01,Airport,2.553,pre-COVID
+2018-07-01,Central,2.795,pre-COVID
+2018-07-01,Downtown,4.531,pre-COVID
+2018-07-01,East and Riverside,3.069,pre-COVID
+2018-07-01,North and Domain,2.775,pre-COVID
+2018-07-01,South,2.717,pre-COVID
+2018-07-01,South Central,2.563,pre-COVID
+2018-07-01,West and Lakes,2.885,pre-COVID
+2018-08-01,Austin ex-campus,3.462,pre-COVID
+2018-08-01,Airport,2.527,pre-COVID
+2018-08-01,Central,2.798,pre-COVID
+2018-08-01,Downtown,4.532,pre-COVID
+2018-08-01,East and Riverside,3.081,pre-COVID
+2018-08-01,North and Domain,2.769,pre-COVID
+2018-08-01,South,2.711,pre-COVID
+2018-08-01,South Central,2.561,pre-COVID
+2018-08-01,West and Lakes,2.885,pre-COVID
+2018-09-01,Austin ex-campus,3.488,pre-COVID
+2018-09-01,Airport,2.512,pre-COVID
+2018-09-01,Central,2.804,pre-COVID
+2018-09-01,Downtown,4.579,pre-COVID
+2018-09-01,East and Riverside,3.112,pre-COVID
+2018-09-01,North and Domain,2.778,pre-COVID
+2018-09-01,South,2.708,pre-COVID
+2018-09-01,South Central,2.578,pre-COVID
+2018-09-01,West and Lakes,2.888,pre-COVID
+2018-10-01,Austin ex-campus,3.467,pre-COVID
+2018-10-01,Airport,2.556,pre-COVID
+2018-10-01,Central,2.84,pre-COVID
+2018-10-01,Downtown,4.544,pre-COVID
+2018-10-01,East and Riverside,3.071,pre-COVID
+2018-10-01,North and Domain,2.788,pre-COVID
+2018-10-01,South,2.709,pre-COVID
+2018-10-01,South Central,2.545,pre-COVID
+2018-10-01,West and Lakes,2.855,pre-COVID
+2018-11-01,Austin ex-campus,3.462,pre-COVID
+2018-11-01,Airport,2.557,pre-COVID
+2018-11-01,Central,2.843,pre-COVID
+2018-11-01,Downtown,4.525,pre-COVID
+2018-11-01,East and Riverside,3.078,pre-COVID
+2018-11-01,North and Domain,2.772,pre-COVID
+2018-11-01,South,2.697,pre-COVID
+2018-11-01,South Central,2.556,pre-COVID
+2018-11-01,West and Lakes,2.887,pre-COVID
+2018-12-01,Austin ex-campus,3.466,pre-COVID
+2018-12-01,Airport,2.504,pre-COVID
+2018-12-01,Central,2.852,pre-COVID
+2018-12-01,Downtown,4.529,pre-COVID
+2018-12-01,East and Riverside,3.086,pre-COVID
+2018-12-01,North and Domain,2.772,pre-COVID
+2018-12-01,South,2.693,pre-COVID
+2018-12-01,South Central,2.558,pre-COVID
+2018-12-01,West and Lakes,2.9,pre-COVID

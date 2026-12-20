@@ -1,0 +1,28 @@
+area,from,to,total_growth_pct,venues_growth_pct,per_venue_growth_pct,per_venue_growth_real_pct,share_of_change_from_venues
+Airport,2019,2025,101.3,50.4,33.9,19.3,0.58
+Airport,2022,2025,7.5,12.8,-4.7,-9.4,1.66
+Airport,2025 Jan-Sep,2026 Jan-Sep,12.0,8.3,3.4,2.9,0.71
+Central,2019,2025,66.3,27.1,30.9,16.6,0.47
+Central,2022,2025,21.0,10.5,9.5,4.1,0.53
+Central,2025 Jan-Sep,2026 Jan-Sep,2.7,0.2,2.5,2.0,0.07
+Downtown,2019,2025,9.1,7.3,1.7,-9.4,0.8
+Downtown,2022,2025,-11.1,13.4,-21.6,-25.5,-1.06
+Downtown,2025 Jan-Sep,2026 Jan-Sep,-0.8,0.5,-1.4,-1.8,
+East and Riverside,2019,2025,75.7,44.5,21.6,8.3,0.65
+East and Riverside,2022,2025,31.0,23.9,5.7,0.5,0.79
+East and Riverside,2025 Jan-Sep,2026 Jan-Sep,4.3,5.6,-1.3,-1.7,1.31
+North and Domain,2019,2025,10.9,23.5,-10.2,-20.0,2.04
+North and Domain,2022,2025,-7.0,11.1,-16.3,-20.4,-1.46
+North and Domain,2025 Jan-Sep,2026 Jan-Sep,1.2,1.6,-0.3,-0.8,1.27
+South,2019,2025,82.3,49.3,22.1,8.8,0.67
+South,2022,2025,23.0,23.4,-0.3,-5.2,1.01
+South,2025 Jan-Sep,2026 Jan-Sep,1.1,4.7,-3.4,-3.8,4.16
+South Central,2019,2025,20.4,20.9,-0.4,-11.3,1.02
+South Central,2022,2025,-8.0,11.0,-17.1,-21.2,-1.24
+South Central,2025 Jan-Sep,2026 Jan-Sep,5.0,6.0,-0.9,-1.3,1.19
+West and Lakes,2019,2025,32.7,29.4,2.6,-8.6,0.91
+West and Lakes,2022,2025,8.4,15.1,-5.8,-10.5,1.74
+West and Lakes,2025 Jan-Sep,2026 Jan-Sep,0.2,4.8,-4.4,-4.8,
+Austin ex-campus,2019,2025,27.5,25.6,1.5,-9.5,0.94
+Austin ex-campus,2022,2025,0.4,14.9,-12.7,-17.0,
+Austin ex-campus,2025 Jan-Sep,2026 Jan-Sep,1.5,3.1,-1.5,-1.9,1.97

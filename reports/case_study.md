@@ -2,6 +2,8 @@
 
 **Austin bar and restaurant sales outside UT campus and festival filings are forecast at $1.155B in 2027, up 1.6% on 2026, or about 1.2% after inflation.** Demand is flat-to-slow, so timing and place matter more than riding growth.
 
+**Live app:** https://austin-demand-forecast.streamlit.app
+
 ## Question
 A beverage brand's regional marketing manager has to decide when and where to spend in Austin in 2027. How much will bars and restaurants sell each month, by area, and which months should get the money?
 

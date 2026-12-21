@@ -275,7 +275,7 @@ def main() -> None:
     infl = [real_change(v) for v in years["change_pct"]]
     years["assumed_2027_inflation_pct"] = [i for i, _ in infl]
     years["real_change_pct"] = [r for _, r in infl]
-    years.round(2).to_csv(OUT / "year_totals.csv", index=False)
+    years.round(4).to_csv(OUT / "year_totals.csv", index=False)
 
     write_app_files(raw_all, detail, split)
 

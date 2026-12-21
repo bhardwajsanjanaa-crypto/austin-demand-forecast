@@ -2,6 +2,8 @@
 
 Monthly forecast of on-premise sales in Austin (bars and restaurants with a mixed beverage or private club permit) through December 2027, for the city and 8 areas, turned into a 2027 planning calendar for a beverage brand. Store and other off-premise sales are not in the data.
 
+**Live app:** https://austin-demand-forecast.streamlit.app
+
 ## Finding
 **Austin bar and restaurant sales outside UT campus and festival filings are forecast at $1.155B in 2027, up 1.6% on 2026, or about 1.2% after inflation.**
 - 2026 = January to October actual plus the November and December forecast.
@@ -85,12 +87,12 @@ Source: `reports/advanced/all_models_summary.csv`, `reports/advanced/all_models_
 - **Data source:** Texas Comptroller of Public Accounts, Mixed Beverage Gross Receipts, published on the Texas Open Data Portal ([data.texas.gov, dataset naix-2893](https://data.texas.gov/dataset/Mixed-Beverage-Gross-Receipts/naix-2893)). Snapshot of 2026-12-17.
 - **Terms of use:** no data license is stated on the dataset; its metadata credits "Texas Comptroller of Public Accounts". As checked on 2026-12-20, the portal's footer links to the "Terms of Service" of its software provider, not to terms written for the data, and no Texas-specific terms text could be found to quote. Check the portal before reusing the data.
 - **What this repo includes:** only area-level and city-level outputs (monthly totals, forecasts, ranges and summary tables). It does not include the raw file (`data/raw/` is not committed) or any location-level rows, and it does not assess individual venues.
-- **Other sources:** U.S. Bureau of Labor Statistics, CPI-U, alcoholic beverages away from home (series CUUR0000SEFW). Event dates in `data/reference/events.csv`, each with a source URL.
+- **Other sources:** U.S. Bureau of Labor Statistics, CPI-U, alcoholic beverages away from home (series CUUR0000SEFW). Event dates in `data/reference/events.csv`, each with a source URL. Zip code shapes for the app's map: U.S. Census Bureau, 2020 ZIP Code Tabulation Areas (TIGERweb, public domain), in `data/reference/austin_zcta.geojson`.
 
 Case study: [reports/case_study.md](reports/case_study.md).
 
 ## App
-A small Streamlit app shows the 2027 forecast by area with its ranges, the planning calendar and the holdout test. It reads only the files in `data/processed/` and `reports/final/`.
+Live at https://austin-demand-forecast.streamlit.app. A small Streamlit app, written for a non-technical visitor, shows the key findings, the 2027 forecast by area with its likely range, a map of 2027 growth by area, the planning calendar, the holdout test and an About page with the city total. It reads only committed outputs: `data/processed/`, `data/reference/` and the result tables in `reports/final/`, `reports/explore/` and `reports/advanced/`. The app calls Austin excluding campus and festivals "Austin (excluding campus & festivals)" and rounds money to "$1.16 billion". To run it locally:
 ```
 streamlit run app/streamlit_app.py
 ```
@@ -200,8 +202,8 @@ config.yaml          cutoff, horizon, areas, event rule, locked model choice, po
 Makefile             make data / explore / backtest / forecast / test / app
 sql/                 cleaning, quality checks and monthly series (DuckDB)
 src/                 download, checks, exploration, backtests, final forecast, plots
-app/                 Streamlit app (reads data/processed and reports/final only)
-data/reference/      areas.csv (zip to area), events.csv (with sources), BLS price index
+app/                 Streamlit app (reads committed outputs only: processed data, result tables, reference files)
+data/reference/      areas.csv (zip to area), events.csv (with sources), BLS price index, Census zip shapes for the map
 data/processed/      2027 forecast, scheduled ranges, monthly history, holdout results (totals only)
 reports/             figures, result tables and the one-page case study (reports/case_study.md)
 tests/               checks on keys, no future data, areas adding up, holdout rules, app

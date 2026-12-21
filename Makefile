@@ -10,6 +10,7 @@ data:
 	$(PY) src/quality_checks.py
 	$(PY) src/scheduled.py
 	$(PY) src/download_cpi.py
+	$(PY) src/download_zcta.py
 	$(PY) src/plots.py
 
 # Milestone 2: decomposition, venues versus sales per venue, product mix.

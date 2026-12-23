@@ -15,24 +15,59 @@ def test_app_runs_without_errors():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(APP), default_timeout=60).run()
     assert not at.exception
-    assert [t.label for t in at.tabs] == ["Key findings", "2027 forecast", "Growth map", "Planning calendar",
-                                         "Did the model work?", "About"]
+    assert [t.label for t in at.tabs] == ["Key findings", "2027 sales forecast, growth", "Planning calendar", "About"]
+    assert at.title[0].value == "Austin bar and restaurant liquor sales - Trends and Forecast Dashboard"
     page = " ".join(m.value for m in at.markdown)
-    assert "$1.16 billion" in page and "Up 1.6%" in page and "Accurate to 2.5%" in page
+    assert "$1.16 billion" in page and "up 1.6%" in page  # sub heading
+    assert "March–May and October" in page and "January" in page  # peaks and quietest month
     assert "ex-campus" not in page  # internal series id never shown
-    assert "March–May and October" in page and "January" in page  # headline: peaks and quietest month
     assert "$114.2 million" in page  # money format below a billion
-    assert "inflation adjusted" in page and "tested on 2026" in page
-    assert "Calendar-adjusted seasonal naive" in page and "Seasonal naive" in page
-    for vague in ("simple rule", "Simple rule", "never saw", "Our model", "Runner-up model"):
-        assert vague not in page, vague  # real model names only
-    assert page.count("Why?") == 3  # one explanation under each key finding
+    assert "Why?" not in page and page.count("Takeaway:") == 4  # one line under each of the 4 findings
+    for finding in ("October is the biggest month", "Sales are shifting from Downtown to East Austin",
+                    "Weekend days drive 3.2% more sales", "Liquor sales growth flattened after COVID"):
+        assert finding in page, finding
+    assert "about 7.1% a year from 2015 to 2019, but only 0.6% a year" in page
+    assert [s.label for s in at.selectbox] == ["Select Area", "Select Area"]
+    assert "Did the model work" not in page and "Accurate to" not in page  # removed tab and boxes
     for plan in ("Go big", "Get ready", "Try new ideas", "How the analysis was done"):
         assert plan in page
-    radio = [str(o) for o in at.radio[1].options]
-    assert radio == ["Calendar-adjusted seasonal naive (chosen)", "Seasonal naive (baseline)",
-                     "Calendar-adjusted ETS (runner-up)"]
 
+
+@needs_run
+def test_one_selection_drives_forecast_and_map():
+    import json
+
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(APP), default_timeout=60).run()
+    at.selectbox(key="fc_series").select("Downtown").run()
+    assert not at.exception
+    assert any(m.value == "#### 2027 forecast: Downtown" for m in at.markdown)
+    charts = [json.loads(c.proto.spec) for c in at.get("plotly_chart")]
+    areas = next(t for c in charts for t in c["data"] if t["type"] == "choroplethmap" and t.get("colorbar"))
+    assert len(set(areas["marker"]["opacity"])) == 2  # the selected area stands out, the others fade
+
+
+@needs_run
+def test_map_toggle_switches_between_growth_and_revenue():
+    import json
+
+    from streamlit.testing.v1 import AppTest
+
+    def map_traces(at):
+        specs = [json.loads(c.proto.spec)["data"] for c in at.get("plotly_chart")]
+        traces = next(d for d in specs if any(t["type"] == "choroplethmap" for t in d))
+        bar = next(t["colorbar"]["title"]["text"] for t in traces if t.get("colorbar"))
+        return bar, next(t["text"] for t in traces if t["type"] == "scattermap")
+
+    at = AppTest.from_file(str(APP), default_timeout=60).run()
+    bar, labels = map_traces(at)
+    assert bar == "2027 growth" and "Airport +4.4%" in labels
+    at.session_state["map_metric"] = "Revenue"
+    at.run()
+    assert not at.exception
+    bar, labels = map_traces(at)
+    assert bar.startswith("2027 sales") and "Downtown $371M" in labels
+    assert any("<b>Downtown</b> sells the most: $370.5 million, 32% of Austin sales." in m.value for m in at.markdown)
 
 
 def test_map_shapes_cover_every_forecast_area():

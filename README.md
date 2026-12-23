@@ -92,7 +92,7 @@ Source: `reports/advanced/all_models_summary.csv`, `reports/advanced/all_models_
 Case study: [reports/case_study.md](reports/case_study.md).
 
 ## App
-Live at https://austin-demand-forecast.streamlit.app. A small Streamlit app, written for a non-technical visitor, shows the key findings, the 2027 forecast by area with its likely range, a map of 2027 growth by area, the planning calendar, the holdout test and an About page with the city total. It reads only committed outputs: `data/processed/`, `data/reference/` and the result tables in `reports/final/`, `reports/explore/` and `reports/advanced/`. The app calls Austin excluding campus and festivals "Austin (excluding campus & festivals)" and rounds money to "$1.16 billion". To run it locally:
+Live at https://austin-demand-forecast.streamlit.app. A small Streamlit app, written for a non-technical visitor, has four tabs: a dashboard of four key findings, the 2027 forecast next to a growth map (one area selection drives both), the planning calendar, and an About page with the method, the holdout result and the city total. It reads only committed outputs: `data/processed/`, `data/reference/` and the result tables in `reports/final/`, `reports/explore/` and `reports/advanced/`. The app calls Austin excluding campus and festivals "Austin (excluding campus & festivals)" and rounds money to "$1.16 billion". To run it locally:
 ```
 streamlit run app/streamlit_app.py
 ```

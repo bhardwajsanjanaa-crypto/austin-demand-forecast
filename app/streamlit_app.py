@@ -310,11 +310,12 @@ with tab_fc:
     # Map of % growth or revenue: the selected area keeps full color, the others fade.
     with right:
         map_card = st.container(border=True, height="stretch", key="card_map")
-    head, toggle = map_card.columns([2.1, 1], vertical_alignment="center")
+    # A wrapping row: the toggle keeps its full width, on the right, and drops below the title on small screens.
+    head_row = map_card.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center")
+    head, toggle = head_row.container(width="content"), head_row.container(width="content")
     revenue = toggle.segmented_control("Map shows", ["Revenue", "% growth"], default="% growth", key="map_metric",
-                                       label_visibility="collapsed", required=True,
-                                       width="stretch") == "Revenue"
-    head.markdown("#### Where are sales highest in 2027?" if revenue else "#### Where is growth expected in 2027?")
+                                       label_visibility="collapsed", required=True) == "Revenue"
+    head.markdown("#### Highest sales in 2027" if revenue else "#### Fastest growth in 2027", width="content")
     g = pd.DataFrame([(a, *year_growth(a)) for a in forecast_areas], columns=["area", "total", "growth"])
     z = D["areas"].merge(g, on="area", how="left")
     z = z[z.zip5.isin({f["id"] for f in D["zcta"]["features"]})]

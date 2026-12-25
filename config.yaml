@@ -4,12 +4,12 @@ city: AUSTIN                      # location_city filter on the Comptroller data
 
 # Last month with complete reports. Chosen 2026-12-17 from the snapshot of that day:
 # at least 99% of the previous month's filers had filed again, and the report count
-# held steady. November 2026 was still filling up. Agreed with Sanjana at the Milestone 1 review.
+# held steady. November 2026 was still filling up.
 # Separate decision from the target. October totals may still be revised: compare
 # October totals and splits against the January 2027 snapshot.
 cutoff_month: 2026-10
 
-# Main forecast series: total receipts (liquor + wine + beer + cover). See CLAUDE.md, "Target".
+# Main forecast series: total receipts (liquor + wine + beer + cover). See README.md, "Data decisions".
 target: total
 # Product mix uses only reports with a breakdown, through this month, because the
 # latest months' splits look unfinished in the 2026-12-17 snapshot.
@@ -29,13 +29,13 @@ completeness:
 
 holdout_months: 12                # last complete months kept untouched until models are chosen
 
-areas: data/reference/areas.csv     # zip to area map, agreed with Sanjana 2026-12-18
+areas: data/reference/areas.csv     # zip to area map, fixed 2026-12-18
 
 # UT campus (zip 78712) is its own series, outside the modeled hierarchy: its stadium
 # and arena filings have a reporting gap in fall 2023 to 2025. Forecast as a scheduled range.
 campus_zip: "78712"
 
-# Festival and large event filings (agreed with Sanjana 2026-12-18). A location-month is an
+# Festival and large event filings (rule fixed 2026-12-18). A location-month is an
 # event row when it is at least `min_amount`, outside the campus zip, and either
 #   relative: at least `ratio` x the location's trailing 12-month median (positive months,
 #             current month excluded) AND at least `city_share` of that month's city total, or
@@ -113,11 +113,11 @@ final:
     peak_at_least: 1.05     # "Support the peak"
     quiet_at_most: 0.95     # "Test in a quiet month"
     build_months_before: 1  # "Build before the peak": the month before a peak, if not itself a peak
-  # Monitoring rule (CLAUDE.md): review the model if actuals fall outside the 80% interval two
+  # Monitoring rule: review the model if actuals fall outside the 80% interval two
   # months in a row.
   monitor_months_in_a_row: 2
 
-# Planning assumptions chosen on 2026-12-20, AFTER the holdout was scored (Sanjana's decision).
+# Planning assumptions chosen on 2026-12-20, AFTER the holdout was scored.
 # They do not touch the locked Austin ex-campus model or its holdout score: the holdout city
 # total still uses the earlier campus rule (src/scheduled.py, campus_ranges).
 post_holdout:

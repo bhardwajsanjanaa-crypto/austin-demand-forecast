@@ -1,4 +1,4 @@
-"""Alcohol-only robustness check (CLAUDE.md, "Target").
+"""Alcohol-only robustness check.
 
 The main series is total receipts (liquor + wine + beer + cover). After the model was chosen,
 refit it on alcohol only (liquor + wine + beer) through `alcohol_check_end` and compare trend,

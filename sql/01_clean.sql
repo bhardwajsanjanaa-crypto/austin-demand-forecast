@@ -41,7 +41,7 @@ select
     * exclude (dup_rank, rows_for_key_month, distinct_amounts),
     date_trunc('month', month_end)::date                       as month,
     liquor + wine + beer                                       as alcohol,     -- drinks only; used for product mix
-    -- Main forecast series is total (see CLAUDE.md, "Target"). Cover is under 1% of it.
+    -- Main forecast series is total (see README.md, "Data decisions"). Cover is under 1% of it.
     rows_for_key_month > 1                                     as had_duplicate,
     total = 0                                                  as zero_total,  -- filed, no sales
     -- Positive total with liquor, wine, beer and cover all 0: the split is missing,

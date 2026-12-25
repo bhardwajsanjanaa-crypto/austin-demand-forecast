@@ -1,7 +1,7 @@
 """Scheduled ranges for the two series that are not fitted with a model.
 
 The event series and UT campus have too few, too irregular observations for a
-statistical model (CLAUDE.md, "Area map"). Each gets a point and a low-high range per
+statistical model. Each gets a point and a low-high range per
 forecast month, built from simple, explainable rules:
 
 Festival and large event filings (only the amount above each location's trailing median)

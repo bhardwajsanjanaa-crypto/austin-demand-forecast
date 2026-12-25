@@ -53,7 +53,7 @@ def main() -> None:
     for sql_file in ["01_clean.sql", "02_quality_checks.sql"]:
         con.execute((SQL_DIR / sql_file).read_text())
 
-    # Series and area checks use the agreed cutoff and rules in config.yaml.
+    # Series and area checks use the cutoff and rules in config.yaml.
     config = yaml.safe_load(CONFIG.read_text())
     cutoff = str(config["cutoff_month"])  # e.g. 2026-10
     rule = config["event_rule"]

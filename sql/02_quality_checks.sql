@@ -3,7 +3,7 @@
 -- Output: tables named qc_* hold totals only and go to reports/quality/.
 --         tables named qcloc_* hold location-level detail and go to data/interim/ (gitignored),
 --         because published work reports areas and totals, not individual venues.
--- Numbers in check order from CLAUDE.md, "Data checks before modeling".
+-- Checks are numbered in the order they run.
 
 -- 0. Overview -----------------------------------------------------------------
 create or replace table qc_overview as
@@ -238,7 +238,7 @@ select month(month) as calendar_month, count(*) as flagged_location_months,
 from qcloc_outliers group by 1 order by 1;
 
 -- Cover charges as a share of total, where the breakdown exists. This is the
--- evidence for using total receipts as the main series (CLAUDE.md, "Target").
+-- evidence for using total receipts as the main series (README.md, "Data decisions").
 create or replace table qc_cover_share_by_year as
 select year(month) as year,
     round(sum(cover) / sum(total), 4)                               as cover_share,

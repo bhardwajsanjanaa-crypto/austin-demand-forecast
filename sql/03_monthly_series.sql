@@ -4,7 +4,7 @@
 --   cutoff      first day of the last complete month
 --   campus_zip  UT campus zip, its own series
 --   ev_ratio, ev_share, ev_min, spring_months   event rule (config.yaml, event_rule)
--- Series: total receipts (CLAUDE.md, "Target"). Only months up to the cutoff.
+-- Series: total receipts (README.md, "Data decisions"). Only months up to the cutoff.
 --
 -- Hierarchy
 --   City total            = Austin excluding campus + event excess + UT campus

@@ -24,7 +24,7 @@ A beverage brand's regional marketing manager has to decide when and where to sp
 - **Build the month before each peak**: February and September in most areas (March in Central and West and Lakes, August in Downtown and Airport).
 - **Use January to test** new ideas: it is the quietest month in every area. August is quiet in most areas too.
 - **Match the product to the area.** Wine's share is highest in Central (23%) and West and Lakes (20%); beer's in South (39%) and Airport (38%).
-- **Refresh monthly.** Review the model if actual sales fall outside the 80% range two months in a row. That rule fired in October 2026, when sales came in above the range, so the January 2027 data decides whether to refit.
+- **Refresh monthly.** Review the model if actual sales fall outside the 80% range two months in a row. That rule fired in October 2026, when sales came in above the range. A scheduled job now refreshes the forecast and checks it on the 21st of each month.
 
 ## Limits
 - One test year is a small check, and October 2026 figures are still provisional.

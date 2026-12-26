@@ -43,11 +43,11 @@ def get_json(url: str, params: dict | None = None, tries: int = 5):
             time.sleep(2**attempt)
 
 
-def main() -> None:
-    RAW_DIR.mkdir(parents=True, exist_ok=True)
+def download(raw_dir: Path = RAW_DIR) -> Path:
+    raw_dir.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
-    out_csv = RAW_DIR / f"naix-2893_austin_{today}.csv"
-    out_meta = RAW_DIR / f"naix-2893_austin_{today}.manifest.json"
+    out_csv = raw_dir / f"naix-2893_austin_{today}.csv"
+    out_meta = raw_dir / f"naix-2893_austin_{today}.manifest.json"
 
     view = get_json(VIEW_URL)
     columns = [c["fieldName"] for c in view["columns"] if not c["fieldName"].startswith(":")]
@@ -98,7 +98,8 @@ def main() -> None:
     if n != expected:
         raise SystemExit(f"Row count mismatch: downloaded {n:,}, API reports {expected:,}")
     print(f"OK: {n:,} rows saved to {out_csv}")
+    return out_csv
 
 
 if __name__ == "__main__":
-    main()
+    download()

@@ -1,6 +1,6 @@
 PY ?= python
 
-.PHONY: all data explore backtest forecast app test lint
+.PHONY: all data explore backtest forecast refresh app test lint
 
 all: data explore backtest forecast test
 
@@ -30,6 +30,11 @@ forecast:
 	$(PY) src/final.py
 	$(PY) src/final_plots.py
 	$(PY) src/robustness.py
+
+# Monthly refresh: new filings, updated live forecast in data/live/, forecast check. Runs on the 21st
+# of each month in GitHub Actions; the study's own files are not touched.
+refresh:
+	$(PY) src/live.py
 
 app:
 	streamlit run app/streamlit_app.py

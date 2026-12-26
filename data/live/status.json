@@ -1,0 +1,61 @@
+{
+  "checked_on": "2026-12-20",
+  "snapshot": "2026-12-17",
+  "portal_updated": "2026-12-12",
+  "rows": 247180,
+  "waiting_for": {
+    "month": "2026-11",
+    "filed_pct": 16.8
+  },
+  "data_through": "2026-10",
+  "new_months": [],
+  "city_models": [
+    "Seasonal naive + Fri/Sat"
+  ],
+  "area_models": [
+    "Seasonal naive + Fri/Sat",
+    "ETS + Fri/Sat",
+    "Holt-Winters additive + Fri/Sat"
+  ],
+  "total_2027": 1155298951,
+  "total_2027_before": null,
+  "advice": [
+    {
+      "level": "watch",
+      "topic": "Misses",
+      "finding": "Austin sales landed above the likely range 2 months in a row.",
+      "action": "Look for a cause first: revisions, a one-off event, a new pattern. Switch models only if the model re-test below agrees."
+    },
+    {
+      "level": "keep",
+      "topic": "Accuracy",
+      "finding": "Error over the latest 12 scored months: 2.5%, against 4.0% for simply repeating last year.",
+      "action": "Nothing to change."
+    },
+    {
+      "level": "keep",
+      "topic": "Model re-test, Austin",
+      "finding": "Austin: Seasonal naive + Fri/Sat (in use) 2.2% error, Average of all three 2.4%, better at 3 of 9 start dates.",
+      "action": "No model is clearly better. Nothing to change."
+    },
+    {
+      "level": "keep",
+      "topic": "Model re-test, Areas",
+      "finding": "Areas: Average of all three (in use) 4.2% error, Holt-Winters + Fri/Sat 5.0%, better at 0 of 9 start dates.",
+      "action": "No model is clearly better. Nothing to change."
+    },
+    {
+      "level": "keep",
+      "topic": "Ranges, Austin",
+      "finding": "Austin: the likely range caught 75% of the latest 12 months (target 80%).",
+      "action": "Nothing to change."
+    },
+    {
+      "level": "keep",
+      "topic": "Ranges, Areas",
+      "finding": "Areas: the likely range caught 93% of the latest 12 months (target 80%).",
+      "action": "Nothing to change."
+    }
+  ],
+  "verdict": "watch"
+}

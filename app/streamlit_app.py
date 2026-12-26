@@ -1,7 +1,7 @@
 """Austin bar and restaurant sales: trends and forecast dashboard for a general audience.
 
-Reads only committed files: data/processed/*.csv, reports/final/*.csv (written by src/final.py), reports/explore/
-(area shares, venue split, yearly totals, Fri/Sat counts), reports/advanced/ (backtest scores) and data/reference/.
+Reads only committed files. The forecast, history and tracker come from data/live/, refreshed every month by src/live.py.
+The study's findings come from reports/final/, reports/explore/ and reports/advanced/, which stay fixed.
 Run: streamlit run app/streamlit_app.py
 """
 
@@ -15,7 +15,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-PROCESSED, FINAL_DIR = ROOT / "data" / "processed", ROOT / "reports" / "final"
+LIVE, FINAL_DIR = ROOT / "data" / "live", ROOT / "reports" / "final"
 REFERENCE, EXPLORE = ROOT / "data" / "reference", ROOT / "reports" / "explore"
 ADVANCED = ROOT / "reports" / "advanced"
 
@@ -37,20 +37,24 @@ LIKELY_TIP = "Where 8 in 10 months should land, based on how far this model's pa
 TITLE = "Austin bar and restaurant liquor sales - Trends and Forecast Dashboard"
 SCOPE = ("Sales = liquor, wine, beer and small cover charges at Austin bars and restaurants, excluding UT campus and "
          "large festival filings. See About for why.")
-SOURCE = ("Data: Texas Comptroller of Public Accounts, Mixed Beverage Gross Receipts (data.texas.gov, naix-2893), "
-          "snapshot 2026-12-17. October 2026 is provisional. Map: U.S. Census Bureau, 2020 ZCTAs.")
+VERDICT = {"keep": ("On track", "#2e7d32", "The model stays as it is."),
+           "watch": ("Worth watching", "#b26a00", "The model stays, but something needs a closer look."),
+           "change": ("Tuning suggested", "#b3261e", "At least one setting should change.")}
 
 
 @st.cache_data
-def load() -> dict:
+def load(version: float) -> dict:
+    """`version` is the time of the last refresh, so new data is never hidden by the cache."""
     def read(path: Path) -> pd.DataFrame:
         df = pd.read_csv(path)
         if "month" in df:
             df["month"] = pd.to_datetime(df["month"])
         return df
-    return {"fc": read(PROCESSED / "forecast_2027.csv"), "hist": read(PROCESSED / "history_monthly.csv"),
-            "cal": read(FINAL_DIR / "planning_calendar_2027.csv"),
-            "years": read(FINAL_DIR / "year_totals.csv").set_index("series"),
+    return {"fc": read(LIVE / "forecast.csv"), "hist": read(LIVE / "history_monthly.csv"),
+            "cal": read(LIVE / "planning_calendar.csv"),
+            "years": read(LIVE / "year_totals.csv").set_index("series"),
+            "status": json.loads((LIVE / "status.json").read_text()), "perf": read(LIVE / "performance.csv"),
+            "retest": pd.read_csv(LIVE / "model_retest.csv"),
             "summary": read(FINAL_DIR / "holdout_summary.csv").rename(columns={"unique_id": "series"}),
             "share": read(EXPLORE / "area_share_by_year.csv"),
             "areas": pd.read_csv(REFERENCE / "areas.csv", dtype={"zip5": str}),
@@ -94,12 +98,17 @@ def month_runs(months: list[int]) -> str:
 
 
 def year_growth(series: str) -> tuple[float, float]:
-    """2027 forecast total and its change on 2026 (Jan-Oct actual + Nov-Dec forecast)."""
-    f = D["fc"][D["fc"].series == series]
-    h = D["hist"][D["hist"].series == series]
-    y27 = f[f.month.dt.year == 2027].point.sum()
-    y26 = h[h.month.dt.year == 2026].sales.sum() + f[f.month.dt.year == 2026].point.sum()
+    """2027 total and its change on 2026. Months already filed count at their actual sales."""
+    y27, y26 = year_path(series, 2027).point.sum(), year_path(series, 2026).point.sum()
     return y27, 100 * (y27 / y26 - 1)
+
+
+def year_path(series: str, year: int) -> pd.DataFrame:
+    """The 12 months of a year: actual sales where filed, the forecast for the rest."""
+    h = D["hist"][D["hist"].series == series].rename(columns={"sales": "point"}).assign(actual=True)
+    f = D["fc"][D["fc"].series == series][["month", "series", "point"]].assign(actual=False)
+    both = pd.concat([d for d in (h, f) if len(d)])
+    return both[both.month.dt.year == year].sort_values("month").reset_index(drop=True)
 
 
 def area_label_points(zcta: dict, zips: pd.DataFrame) -> pd.DataFrame:
@@ -147,7 +156,13 @@ h1 {font-size:2rem !important; padding-bottom:0.4rem !important}
            color:#1f2a37}
 .plan {font-size:0.92rem; line-height:1.5}
 </style>""", unsafe_allow_html=True)
-D = load()
+D = load(max(f.stat().st_mtime for f in LIVE.iterdir()))
+STATUS = D["status"]
+THROUGH = pd.Timestamp(STATUS["data_through"])  # last complete month
+SOURCE = ("Data: Texas Comptroller of Public Accounts, Mixed Beverage Gross Receipts (data.texas.gov, naix-2893), "
+          f"complete through {THROUGH:%B %Y}, downloaded {STATUS['snapshot']}. {THROUGH:%B %Y} is provisional. "
+          "Map: U.S. Census Bureau, 2020 ZCTAs.")
+LEFT_2026 = [m.month for m in pd.date_range(THROUGH, "2026-12-01", freq="MS")[1:]]  # 2026 months still forecast
 yrs, cal = D["years"], D["cal"]
 wape = D["summary"].set_index(["model", "series"])["WAPE_pct"]
 austin_cal = cal[cal.series == EX].sort_values("month")
@@ -159,8 +174,8 @@ st.title(TITLE)
 st.markdown(f"<p class='headline'>Austin's bars and restaurants are expected to sell <b>{money(y27)}</b> in 2027, "
             f"<b>up {growth:.1f}%</b> on 2026. Sales peak in <b>{peaks}</b>; <b>{quietest}</b> is the quietest "
             f"month.</p>", unsafe_allow_html=True)
-tab_key, tab_fc, tab_cal, tab_about = st.tabs(["Key findings", "2027 sales forecast, growth", "Planning calendar",
-                                               "About"])
+tab_key, tab_fc, tab_cal, tab_track, tab_about = st.tabs(["Key findings", "2027 sales forecast, growth",
+                                                          "Planning calendar", "Forecast tracker", "About"])
 per_night = D["weekend"].loc[EX, "pct_per_extra_fri_sat"]
 
 # Key findings ------------------------------------------------------------------------------
@@ -178,11 +193,11 @@ with tab_key:
     fs = D["fri_sat"]
 
     # 1. Biggest month
-    fa = D["fc"][(D["fc"].series == EX) & (D["fc"].month.dt.year == 2027)].sort_values("month")
+    fa = year_path(EX, 2027)
     top = fa.loc[fa.point.idxmax()]
     with row1[0], st.container(border=True, height="stretch", key="card_month"):
         st.markdown(f"#### {top.month:%B} is the biggest month")
-        stat(f"{money(top.point)} expected in {top.month:%B} 2027, {100 * (top.point / fa.point.mean() - 1):.0f}% "
+        stat(f"{money(top.point)} {'sold' if top.actual else 'expected'} in {top.month:%B} 2027, {100 * (top.point / fa.point.mean() - 1):.0f}% "
                  "above an average month.")
         fig = go.Figure(go.Bar(x=[m[:3] for m in MONTHS], y=fa.point / 1e6,
                                marker_color=[ORANGE if m == top.month else GREY for m in fa.month],
@@ -238,7 +253,7 @@ with tab_key:
     with row2[1], st.container(border=True, height="stretch", key="card_flat"):
         st.markdown("#### Liquor sales growth flattened after COVID")
         stat(f"Sales grew about {before:.1f}% a year from 2015 to 2019, but only {after:.1f}% a year from 2022 to "
-                 "2026. 2026 includes a November and December forecast.")
+             "2026." + (f" 2026 includes a forecast for {month_runs(LEFT_2026)}." if LEFT_2026 else ""))
         colors = [BLUE if y < 2020 else GREY if y < 2022 else ORANGE for y in t.index]
         fig = go.Figure(go.Bar(x=t.index, y=t / 1e9, marker_color=colors,
                                hovertemplate="%{x}: $%{y:.2f} billion<extra></extra>"))
@@ -260,12 +275,13 @@ with tab_fc:
     f = fc[fc.series == series].sort_values("month")
     h = hist[hist.series == series].sort_values("month")
     total, change = year_growth(series)
-    peak = f[f.month.dt.year == 2027].nlargest(1, "point").iloc[0]
+    p27 = year_path(series, 2027)
+    peak = p27.nlargest(1, "point").iloc[0]
 
     fig = go.Figure()
     if view == "2026 vs 2027":
         f27 = f[f.month.dt.year == 2027]
-        x = [m[:3] for m in MONTHS]
+        x = list(f27.month.dt.strftime("%b"))
         if wide:
             band(fig, x, f27.lo_95, f27.hi_95, "Wider range", "rgba(244,114,48,0.10)")
         band(fig, x, f27.lo_80, f27.hi_80, "Likely range", "rgba(244,114,48,0.22)")
@@ -274,15 +290,22 @@ with tab_fc:
         fig.add_trace(go.Scatter(x=[m[:3] for m in h26.month.dt.strftime("%B")], y=h26.sales / 1e6, name="2026 actual",
                                  mode="lines+markers", line={"color": BLUE, "width": 2.5},
                                  hovertemplate="2026 actual: $%{y:.1f} million<extra></extra>"))
-        joined = pd.concat([h26.tail(1).rename(columns={"sales": "point"}), f26])
-        fig.add_trace(go.Scatter(x=[m[:3] for m in joined.month.dt.strftime("%B")], y=joined.point / 1e6,
-                                 name="2026 forecast (Nov–Dec)", mode="lines", line={"color": BLUE, "width": 2, "dash": "dot"},
-                                 hovertemplate="2026 forecast: $%{y:.1f} million<extra></extra>"))
+        if len(f26):
+            joined = pd.concat([h26.tail(1).rename(columns={"sales": "point"}), f26])
+            fig.add_trace(go.Scatter(x=joined.month.dt.strftime("%b"), y=joined.point / 1e6,
+                                     name="2026 forecast", mode="lines", line={"color": BLUE, "width": 2, "dash": "dot"},
+                                     hovertemplate="2026 forecast: $%{y:.1f} million<extra></extra>"))
         fig.add_trace(go.Scatter(x=x, y=f27.point / 1e6, name="2027 forecast", mode="lines+markers",
                                  line={"color": ORANGE, "width": 3},
                                  hovertemplate="2027 forecast: $%{y:.1f} million<extra></extra>"))
+        h27 = h[h.month.dt.year == 2027]
+        if len(h27):
+            fig.add_trace(go.Scatter(x=h27.month.dt.strftime("%b"), y=h27.sales / 1e6, name="2027 actual",
+                                     mode="lines+markers", line={"color": INK, "width": 3},
+                                     hovertemplate="2027 actual: $%{y:.1f} million<extra></extra>"))
+        fig.update_xaxes(categoryorder="array", categoryarray=[m[:3] for m in MONTHS])
         for month, text in ((3, "March–May peak"), (10, "October peak")):
-            v = f27[f27.month.dt.month == month].point.iloc[0] / 1e6
+            v = p27[p27.month.dt.month == month].point.iloc[0] / 1e6
             fig.add_annotation(x=MONTHS[month - 1][:3], y=v, text=f"<b>{text}</b><br>${v:.1f} million", showarrow=True,
                                arrowhead=0, ax=0, ay=-48, font={"color": INK}, bgcolor="rgba(255,255,255,0.85)")
     else:
@@ -303,9 +326,9 @@ with tab_fc:
         n2.metric("Biggest month", f"{peak.month:%B}", money(peak.point), delta_color="off", delta_arrow="off")
         st.markdown("Shaded area = **Likely range**", help=LIKELY_TIP)
         st.plotly_chart(layout(fig, 510).update_layout(margin={"t": 40}), width="stretch", key="fc_chart")
-        if series != EX:
-            st.caption("November and December 2027 ranges are wider for areas: past forecasts missed by more "
-                       "that far ahead.")
+        far = [m.month for m in f.month if (m.year - THROUGH.year) * 12 + m.month - THROUGH.month >= 13]
+        if series != EX and far:
+            st.caption(f"The {month_runs(far)} 2027 range is wider for areas: past forecasts missed by more that far ahead.")
 
     # Map of % growth or revenue: the selected area keeps full color, the others fade.
     with right:
@@ -393,7 +416,7 @@ with tab_cal:
                      range=[min(pct.min(), 0) * 1.45 - 3, max(pct.max(), 0) * 1.45 + 3])
     st.plotly_chart(layout(fig, 430, money_axis=False).update_layout(hovermode="closest", showlegend=False),
                     width="stretch", key="cal_chart")
-    fc_area = D["fc"][(D["fc"].series == area) & (D["fc"].month.dt.year == 2027)].sort_values("month")
+    fc_area = year_path(area, 2027)
     year_total = fc_area.point.sum()
     _, area_growth = year_growth(area)
 
@@ -465,6 +488,63 @@ with tab_cal:
         fig.update_layout(height=470, margin={"l": 10, "r": 10, "t": 10, "b": 10}, yaxis={"autorange": "reversed"},
                           plot_bgcolor="white")
         st.plotly_chart(fig, width="stretch", key="cal_all")
+
+# Forecast tracker --------------------------------------------------------------------------
+with tab_track:
+    word, color, meaning = VERDICT[STATUS["verdict"]]
+    st.markdown(f"<p class='headline'>Is the forecast holding up? <b style='color:{color}'>{word}.</b> {meaning}</p>",
+                unsafe_allow_html=True)
+    waiting = STATUS["waiting_for"]
+    st.caption(f"Last checked {pd.Timestamp(STATUS['checked_on']):%B %d, %Y}. Complete data through {THROUGH:%B %Y}."
+               + (f" {pd.Timestamp(waiting['month']):%B %Y} is still filling up: {waiting['filed_pct']:.0f}% of regular "
+                  "filers have reported (99% needed)." if waiting else "") + " Checked on the 21st of every month.")
+    perf = D["perf"]
+    pick = st.columns([1, 2])[0].selectbox("Select Area", [EX, *sorted(set(perf.series) - {EX})], format_func=name,
+                                           key="track_area")
+    p = perf[perf.series == pick].sort_values("month").tail(24)
+    p12, now = p.tail(12), p.iloc[-1]
+
+    def error(col: str) -> float:
+        return 100 * (p12.actual - p12[col]).abs().sum() / p12.actual.sum()
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric(f"Latest scored month: {now.month:%B %Y}", f"{now.miss_pct:+.1f}%",
+              f"{money(now.actual)} actual, {money(now.forecast)} forecast", delta_color="off", delta_arrow="off")
+    m2.metric(f"Error over the last {len(p12)} months", f"{error('forecast'):.1f}%",
+              f"{error('baseline'):.1f}% if we had just repeated last year", delta_color="off", delta_arrow="off")
+    m3.metric("Months inside the likely range", f"{int(p12.inside_80.sum())} of {len(p12)}", "about 8 in 10 expected",
+              delta_color="off", delta_arrow="off")
+    with st.container(border=True, key="card_track"):
+        fig = go.Figure()
+        band(fig, p.month, p.lo_80, p.hi_80, "Likely range", "rgba(244,114,48,0.22)")
+        fig.add_trace(go.Scatter(x=p.month, y=p.forecast / 1e6, name="Forecast", mode="lines",
+                                 line={"color": ORANGE, "width": 2.5},
+                                 hovertemplate="Forecast: $%{y:.1f} million<extra></extra>"))
+        fig.add_trace(go.Scatter(x=p.month, y=p.actual / 1e6, name="Actual", mode="lines+markers",
+                                 line={"color": BLUE, "width": 2.5}, customdata=p.miss_pct,
+                                 hovertemplate="Actual: $%{y:.1f} million (%{customdata:+.1f}%)<extra></extra>"))
+        live = p[p.source == "live"]
+        if len(live) and len(live) < len(p):
+            fig.add_vline(x=live.month.min() - pd.Timedelta(days=15), line_dash="dot", line_color="#8894a0")
+            fig.add_annotation(x=live.month.min() - pd.Timedelta(days=15), y=1, yref="paper", text="live from here",
+                               showarrow=False, xanchor="left", font={"color": INK})
+        fig.update_xaxes(tickformat="%b %Y")
+        st.plotly_chart(layout(fig, 380), width="stretch", key="track_chart")
+        st.caption("Each month is scored against the last forecast made before that month was known. "
+                   + ("November 2025 to October 2026 is the study's test year, forecast in one go from October 2025."
+                      if (p.source == "test year").any() else "") + ("" if len(live) else " No month has been scored live yet."))
+    st.markdown("##### Does it need tuning?")
+    icon = {"keep": "🟢 Keep", "watch": "🟠 Watch", "change": "🔴 Change"}
+    st.markdown("| | What the check found | What to do |\n|---|---|---|\n" + "\n".join(
+        f"| {icon[a['level']]} | {a['finding']} | {a['action']} |" for a in STATUS["advice"]))
+    st.caption("Advice only: the model is never changed automatically. Austin means Austin excluding campus and festivals.")
+    with st.expander("Models re-tested on the latest data"):
+        rt = D["retest"][D["retest"].made_on == D["retest"].made_on.max()]
+        table = rt.pivot(index="model", columns="group", values="error_pct").sort_values("Austin")
+        used = {g: rt[(rt.group == g) & rt.in_use].model.iloc[0] for g in table}
+        st.dataframe(pd.DataFrame({g: [f"{v:.1f}%" + (" (in use)" if m == used[g] else "") for m, v in table[g].items()]
+                                   for g in table}, index=table.index.rename("Model")), width="stretch")
+        st.caption("Average error of 6-month forecasts from the 9 most recent start dates. Areas = average over the 8 areas.")
 
 # About -------------------------------------------------------------------------------------
 with tab_about:
@@ -539,14 +619,16 @@ not model forecasts.
    2026: {wape[(FINAL, EX)]:.1f}% error (WAPE) for Austin, against {wape[(BASELINE, EX)]:.1f}% for the baseline. The models were then refit on all data through October 2026 to forecast 2027.
 8. **Ranges.** The likely (80%) and wider (95%) ranges come from how far the model's own backtest forecasts missed.
    For the areas, November and December 2027 ranges are widened because errors grew 13 to 14 months ahead.
-9. **Monitoring.** If actual sales fall outside the likely range two months in a row, the model is reviewed.
-   This rule fired in October 2026; the January 2027 data will decide whether to refit.
+9. **Monthly refresh.** On the 21st of each month a scheduled job downloads all filings again, adds any month where
+   at least 99% of regular filers have reported, refits the models and scores the last forecast. The Forecast
+   tracker tab shows the result. Steps 1 to 8 describe the original study of December 2026 and do not change, and
+   neither do the area shares and weekend effect in Key findings.
 
-**Limits.** One test year is a small check. October 2026 figures are provisional. The 2027 price rise is an
+**Limits.** One test year is a small check. {THROUGH:%B %Y} figures are provisional. The 2027 price rise is an
 assumption. The calendar shows when demand is high, not when marketing works best.
 
 **Credit.** Texas Comptroller of Public Accounts, Mixed Beverage Gross Receipts (data.texas.gov, dataset
-naix-2893), snapshot of 2026-12-17; no license is stated on the dataset. Prices: U.S. Bureau of Labor Statistics,
+naix-2893), downloaded {STATUS['snapshot']}; no license is stated on the dataset. Prices: U.S. Bureau of Labor Statistics,
 CPI-U alcoholic beverages away from home. Map: U.S. Census Bureau, 2020 ZIP Code Tabulation Areas. Only area and
 city totals are shown; no venue is assessed.
 """)

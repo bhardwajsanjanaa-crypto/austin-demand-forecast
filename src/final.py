@@ -111,24 +111,27 @@ def same_month_last_year(y: pd.Series, cutoff: pd.Timestamp, months: pd.Datetime
     return pd.Series([y[copied(m)] for m in months], index=months)
 
 
-def forecast_from(raw_all: pd.DataFrame, cutoff: pd.Timestamp, widths: pd.DataFrame) -> pd.DataFrame:
+def forecast_from(raw_all: pd.DataFrame, cutoff: pd.Timestamp, widths: pd.DataFrame, h: int = bt.H,
+                  city_models: list[str] | None = None, area_models: list[str] | None = None) -> pd.DataFrame:
     """All three forecasts made at `cutoff` from data up to it. Long frame: model, unique_id, ds,
-    point and interval bounds."""
+    point and interval bounds. The models default to the locked choice; the monthly refresh
+    (src/live.py) passes its own horizon and models."""
+    city_models, area_models = city_models or [FIN["city_model"]], area_models or FIN["area_models"]
     raw_all = raw_all.loc[:cutoff]
     raw = raw_all.drop(columns="Other")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        cal, effects = adv.calendar_runs(raw.apply(covid_bridge), raw, [cutoff], FIN["covid_treatment"])
+        cal, effects = adv.calendar_runs(raw.apply(covid_bridge), raw, [cutoff], FIN["covid_treatment"], h=h)
         sn = adv.tidy(StatsForecast(models=[SeasonalNaive(season_length=12)], freq="MS")
-                      .forecast(df=long(raw), h=bt.H, level=LEVELS))
+                      .forecast(df=long(raw), h=h, level=LEVELS))
     months = pd.DatetimeIndex(sorted(cal["ds"].unique()))
 
     # Locked choice: city from one model, areas from the average of three, reconciled by size.
     wide = cal.pivot_table(index="ds", columns=["model", "unique_id"], values="point")
     areas = [c for c in raw if c != EX_CAMPUS]
-    base = pd.DataFrame({EX_CAMPUS: wide[(FIN["city_model"], EX_CAMPUS)]})
+    base = pd.DataFrame({EX_CAMPUS: wide.loc[:, [(m, EX_CAMPUS) for m in city_models]].mean(axis=1)})
     for a in areas:
-        base[a] = wide.loc[:, [(m, a) for m in FIN["area_models"]]].mean(axis=1)
+        base[a] = wide.loc[:, [(m, a) for m in area_models]].mean(axis=1)
     base["Other"] = same_month_last_year(raw_all["Other"], cutoff, months)
     final = adv.by_size(base).drop(columns="Other").stack().rename("point").reset_index()
     for lv in LEVELS:

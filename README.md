@@ -4,6 +4,8 @@ Monthly forecast of on-premise sales in Austin (bars and restaurants with a mixe
 
 **Live app:** https://austin-demand-forecast.streamlit.app
 
+**This README describes the original study, on data through October 2026.** The live forecast is refreshed every month, so the app's numbers move on from the ones below ([Monthly refresh](#monthly-refresh)).
+
 ## Finding
 **Austin bar and restaurant sales outside UT campus and festival filings are forecast at $1.155B in 2027, up 1.6% on 2026, or about 1.2% after inflation.**
 - 2026 = January to October actual plus the November and December forecast.
@@ -25,7 +27,7 @@ Monthly forecast of on-premise sales in Austin (bars and restaurants with a mixe
 - The full city total, with the campus and festival ranges built as of October 2025, had 2.89% error; 11 of 12 months fell inside its planning range.
 - Source: `reports/final/holdout_summary.csv`, `reports/final/holdout_city_total.csv`.
 
-**Monitoring.** The review rule fired in October 2026. September and October 2026 both came in above the 80% range of the forecast made in October 2025, by 6.8% and 5.0%. October 2026 is provisional, so the January 2027 snapshot will decide whether to refit.
+**Monitoring.** The review rule fired in October 2026. September and October 2026 both came in above the 80% range of the forecast made in October 2025, by 6.8% and 5.0%. October 2026 is provisional. The monthly refresh now tracks this ([Monthly refresh](#monthly-refresh)).
 
 ![2027 forecast](reports/figures/m5_forecast_2027.png)
 
@@ -92,10 +94,23 @@ Source: `reports/advanced/all_models_summary.csv`, `reports/advanced/all_models_
 Case study: [reports/case_study.md](reports/case_study.md).
 
 ## App
-Live at https://austin-demand-forecast.streamlit.app. A small Streamlit app, written for a non-technical visitor, has four tabs: a dashboard of four key findings, the 2027 forecast next to a growth map (one area selection drives both), the planning calendar, and an About page with the method, the holdout result and the city total. It reads only committed outputs: `data/processed/`, `data/reference/` and the result tables in `reports/final/`, `reports/explore/` and `reports/advanced/`. The app calls Austin excluding campus and festivals "Austin (excluding campus & festivals)" and rounds money to "$1.16 billion". To run it locally:
+Live at https://austin-demand-forecast.streamlit.app. A small Streamlit app, written for a non-technical visitor, has five tabs: a dashboard of four key findings, the 2027 forecast next to a growth map (one area selection drives both), the planning calendar, a forecast tracker (how the forecast is doing and whether it needs tuning), and an About page with the method, the holdout result and the city total. It reads only committed outputs: `data/live/` (refreshed monthly), `data/reference/` and the study's result tables in `reports/final/`, `reports/explore/` and `reports/advanced/`. The app calls Austin excluding campus and festivals "Austin (excluding campus & festivals)" and rounds money to "$1.16 billion". To run it locally:
 ```
 streamlit run app/streamlit_app.py
 ```
+
+## Monthly refresh
+On the 21st of each month a scheduled GitHub Actions job (`.github/workflows/monthly-refresh.yml`) runs `src/live.py` and publishes the result to `data/live/`, which the app reads. The study's files in `data/processed/` and `reports/` never change.
+1. **New filings.** All Austin filings are downloaded again, because the Comptroller also corrects past months. The raw file is not kept in the repo.
+2. **Complete months only.** A month is added once at least 99% of continuing filers have reported and the report count is at least 98% of normal, the same rule as in the study. Reports are due on the 20th of the following month and then take time to appear, so a refresh usually adds the month before last.
+3. **Forecast.** The models are refitted and the rest of 2027 is forecast again. 2027 totals combine actual months with the remaining forecast.
+4. **Score.** Every forecast is kept in `forecast_log.csv`. Each new month is scored against the last forecast made before it was known, next to the baseline.
+5. **Re-test.** The candidate models are compared again on the latest data: 6-month forecasts from the 9 most recent start dates.
+6. **Advice.** `monthly_check.md`, also posted as a GitHub issue, says keep, watch or change for each part, with the setting to edit. A switch of model is suggested only when another model cuts the error by at least 10% and wins at 7 or more of the 9 start dates, in two monthly checks in a row. These thresholds are judgment calls, set in `config.yaml` (`live.rules`).
+
+**To tune the forecast,** edit the `live` section of `config.yaml`, then run the job from the Actions tab or wait for the next one. Models are never switched automatically.
+
+**Safety stops.** Nothing is published if a past month changed by more than 5%, the portal lost more than 1% of its rows, the 2027 total moved by more than 5% in one refresh, or a test fails.
 
 ## Data decisions
 
@@ -191,6 +206,7 @@ make explore     # Milestone 2: decomposition, venues, product mix
 make backtest    # Milestones 3-4: rolling backtests, about 13 minutes; the holdout year is never used
 make forecast    # Milestone 5: holdout scored once, 2027 forecast, calendar, alcohol-only check
 make test        # pytest
+make refresh     # monthly refresh: new filings, updated live forecast, forecast check
 make app         # Streamlit app
 ```
 Each target runs the scripts in `src/` in order; see the `Makefile`.
@@ -198,13 +214,14 @@ Each target runs the scripts in `src/` in order; see the `Makefile`.
 ## Repo map
 ```
 README.md            finding first, then method, limits and data decisions
-config.yaml          cutoff, horizon, areas, event rule, locked model choice, post-holdout assumptions
-Makefile             make data / explore / backtest / forecast / test / app
+config.yaml          cutoff, horizon, areas, event rule, locked model choice, post-holdout assumptions, live forecast settings
+Makefile             make data / explore / backtest / forecast / refresh / test / app
 sql/                 cleaning, quality checks and monthly series (DuckDB)
-src/                 download, checks, exploration, backtests, final forecast, plots
-app/                 Streamlit app (reads committed outputs only: processed data, result tables, reference files)
+src/                 download, checks, exploration, backtests, final forecast, monthly refresh (live.py), plots
+app/                 Streamlit app (reads committed outputs only: live data, result tables, reference files)
 data/reference/      areas.csv (zip to area), events.csv (with sources), BLS price index, Census zip shapes for the map
 data/processed/      2027 forecast, scheduled ranges, monthly history, holdout results (totals only)
+data/live/           live forecast, history, scores and forecast check, refreshed monthly (totals only)
 reports/             figures, result tables and the one-page case study (reports/case_study.md)
-tests/               checks on keys, no future data, areas adding up, holdout rules, app
+tests/               checks on keys, no future data, areas adding up, holdout rules, monthly refresh, app
 ```

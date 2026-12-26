@@ -39,10 +39,13 @@ LOCATION_LEVEL = {"qc_event_filings", "qc_event_rule_screen", "qc_duplicates", "
                   "qc_outliers_by_zip", "qc_outliers_by_year", "qc_outliers_by_calendar_month"}
 
 
-def main() -> None:
-    raw = latest_snapshot()
-    (INTERIM / "quality").mkdir(parents=True, exist_ok=True)
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+def build(raw: Path, interim: Path = INTERIM, report_dir: Path = REPORT_DIR, choose_cutoff=None):
+    """Clean one snapshot, run every check and write the monthly series. Returns the DuckDB
+    connection, the cutoff used and the number of check tables.
+    `choose_cutoff`, if given, picks the cutoff month from the qc_months table (used by the
+    monthly refresh, src/live.py); otherwise the cutoff comes from config.yaml."""
+    (interim / "quality").mkdir(parents=True, exist_ok=True)
+    report_dir.mkdir(parents=True, exist_ok=True)
 
     con = duckdb.connect()
     # Views cannot take query parameters, so the path is quoted into the SQL text.
@@ -56,6 +59,8 @@ def main() -> None:
     # Series and area checks use the cutoff and rules in config.yaml.
     config = yaml.safe_load(CONFIG.read_text())
     cutoff = str(config["cutoff_month"])  # e.g. 2026-10
+    if choose_cutoff:
+        cutoff = choose_cutoff(con.sql("select * from qc_months").df())
     rule = config["event_rule"]
     con.execute(f"set variable cutoff = date '{cutoff}-01'")
     con.execute(f"set variable campus_zip = '{int(config['campus_zip']):05d}'")
@@ -67,21 +72,27 @@ def main() -> None:
     areas = str(AREAS).replace("'", "''")
     con.execute(f"create table areas as select * from read_csv('{areas}', all_varchar = true, header = true)")
     con.execute((SQL_DIR / "03_monthly_series.sql").read_text())
-    con.execute(f"copy area_month to '{INTERIM / 'area_month.parquet'}' (format parquet)")
-    con.execute(f"copy city_split to '{INTERIM / 'city_split.parquet'}' (format parquet)")
+    con.execute(f"copy area_month to '{interim / 'area_month.parquet'}' (format parquet)")
+    con.execute(f"copy city_split to '{interim / 'city_split.parquet'}' (format parquet)")
     # Event location-months (location keys, so kept out of reports/): product mix leaves them out.
-    con.execute(f"copy (select location_key, month from event_rows) to '{INTERIM / 'event_rows.parquet'}' (format parquet)")
+    con.execute(f"copy (select location_key, month from event_rows) to '{interim / 'event_rows.parquet'}' (format parquet)")
 
-    con.execute(f"copy clean to '{INTERIM / 'clean.parquet'}' (format parquet)")
+    con.execute(f"copy clean to '{interim / 'clean.parquet'}' (format parquet)")
 
     tables = [r[0] for r in con.execute(
         "select table_name from information_schema.tables "
         "where table_name like 'qc%' order by table_name").fetchall()]
     for t in tables:
         local = t.startswith("qcloc_") or t in LOCATION_LEVEL
-        out = (INTERIM / "quality" if local else REPORT_DIR) / f"{t}.csv"
+        out = (interim / "quality" if local else report_dir) / f"{t}.csv"
         con.execute(f"copy {t} to '{out}' (header, delimiter ',')")
 
+    return con, cutoff, len(tables)
+
+
+def main() -> None:
+    raw = latest_snapshot()
+    con, cutoff, n_tables = build(raw)
     print(f"Snapshot: {raw.name}")
     print(con.sql("select * from qc_overview").df().T.to_string(header=False))
     print(f"\nAreas through cutoff {cutoff}:")
@@ -90,7 +101,7 @@ def main() -> None:
     print(con.sql("select * from qc_event_filings").df().to_string(index=False))
     print("\nTrend split, January to cutoff month:")
     print(con.sql("select * from qc_trend_split where year >= 2021").df().to_string(index=False))
-    print(f"\nWrote {len(tables)} check tables to {REPORT_DIR.relative_to(ROOT)} "
+    print(f"\nWrote {n_tables} check tables to {REPORT_DIR.relative_to(ROOT)} "
           f"and {(INTERIM / 'quality').relative_to(ROOT)}")
 
 

@@ -1,0 +1,56 @@
+# On the 21st of each month: download the filings, update the live forecast in data/live/ (which the
+# app reads), test it, commit it, and post the forecast check to one GitHub issue.
+# If a safety stop or a test fails, nothing is committed and GitHub reports the failed run.
+# Logs and issues here are public: src/live.py prints area and city totals only.
+name: Monthly refresh
+
+on:
+  schedule:
+    - cron: "17 15 21 * *"   # 15:17 UTC = 9:17 am in Austin (10:17 am in summer)
+  workflow_dispatch:          # the "Run workflow" button, for a run at any time
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: monthly-refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Download filings and update the forecast
+        run: python src/live.py
+
+      - name: Test the new files and the app
+        run: pytest -q tests/test_live.py tests/test_app.py
+
+      - name: Publish to the app
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live
+          through=$(python -c "import json; print(json.load(open('data/live/status.json'))['data_through'])")
+          git diff --cached --quiet || git commit -m "Monthly refresh: data through $through"
+          git push
+
+      - name: Post the forecast check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Monthly forecast check"
+          number=$(gh issue list --state open --limit 200 --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -z "$number" ]; then
+            gh issue create --title "$title" --assignee "$GITHUB_REPOSITORY_OWNER" --body-file data/live/monthly_check.md
+          else
+            gh issue comment "$number" --body-file data/live/monthly_check.md
+          fi

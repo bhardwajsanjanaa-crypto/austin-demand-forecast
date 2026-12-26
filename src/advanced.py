@@ -111,7 +111,8 @@ def tidy(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # Models --------------------------------------------------------------------------------
-def calendar_runs(train: pd.DataFrame, raw: pd.DataFrame, cutoffs, treatment: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+def calendar_runs(train: pd.DataFrame, raw: pd.DataFrame, cutoffs, treatment: str,
+                  h: int = H) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Calendar-adjusted versions of seasonal naive, ETS and Holt-Winters additive, refitted at each cutoff."""
     parts, effects = [], []
     for c in cutoffs:
@@ -123,7 +124,7 @@ def calendar_runs(train: pd.DataFrame, raw: pd.DataFrame, cutoffs, treatment: st
         for name, make in CAL_MODELS.items():
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                f = tidy(StatsForecast(models=[make()], freq="MS").forecast(df=long(adj), h=H, level=LEVELS))
+                f = tidy(StatsForecast(models=[make()], freq="MS").forecast(df=long(adj), h=h, level=LEVELS))
             factor = np.exp(f["unique_id"].map(b).to_numpy() * fs_gap(pd.DatetimeIndex(f["ds"])))
             cols = ["point"] + [f"{s}_{lv}" for lv in LEVELS for s in ("lo", "hi")]
             f[cols] = f[cols].mul(factor, axis=0)

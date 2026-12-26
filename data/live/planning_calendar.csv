@@ -1,0 +1,109 @@
+month,series,index,label
+2027-01,Airport,0.7,Test in a quiet month
+2027-01,Austin ex-campus,0.81,Test in a quiet month
+2027-01,Central,0.83,Test in a quiet month
+2027-01,Downtown,0.79,Test in a quiet month
+2027-01,East and Riverside,0.8,Test in a quiet month
+2027-01,North and Domain,0.87,Test in a quiet month
+2027-01,South,0.89,Test in a quiet month
+2027-01,South Central,0.79,Test in a quiet month
+2027-01,West and Lakes,0.8,Test in a quiet month
+2027-02,Airport,0.84,Build before the peak
+2027-02,Austin ex-campus,0.93,Build before the peak
+2027-02,Central,0.98,Steady
+2027-02,Downtown,0.93,Build before the peak
+2027-02,East and Riverside,0.94,Build before the peak
+2027-02,North and Domain,0.95,Build before the peak
+2027-02,South,0.92,Build before the peak
+2027-02,South Central,0.93,Build before the peak
+2027-02,West and Lakes,0.89,Test in a quiet month
+2027-03,Airport,1.14,Support the peak
+2027-03,Austin ex-campus,1.09,Support the peak
+2027-03,Central,1.04,Build before the peak
+2027-03,Downtown,1.06,Support the peak
+2027-03,East and Riverside,1.18,Support the peak
+2027-03,North and Domain,1.06,Support the peak
+2027-03,South,1.06,Support the peak
+2027-03,South Central,1.14,Support the peak
+2027-03,West and Lakes,1.04,Build before the peak
+2027-04,Airport,1.05,Support the peak
+2027-04,Austin ex-campus,1.1,Support the peak
+2027-04,Central,1.13,Support the peak
+2027-04,Downtown,1.1,Support the peak
+2027-04,East and Riverside,1.07,Support the peak
+2027-04,North and Domain,1.08,Support the peak
+2027-04,South,1.05,Support the peak
+2027-04,South Central,1.14,Support the peak
+2027-04,West and Lakes,1.11,Support the peak
+2027-05,Airport,1.01,Steady
+2027-05,Austin ex-campus,1.09,Support the peak
+2027-05,Central,1.11,Support the peak
+2027-05,Downtown,1.06,Support the peak
+2027-05,East and Riverside,1.09,Support the peak
+2027-05,North and Domain,1.07,Support the peak
+2027-05,South,1.09,Support the peak
+2027-05,South Central,1.13,Support the peak
+2027-05,West and Lakes,1.14,Support the peak
+2027-06,Airport,1.04,Steady
+2027-06,Austin ex-campus,0.96,Steady
+2027-06,Central,0.93,Test in a quiet month
+2027-06,Downtown,0.91,Test in a quiet month
+2027-06,East and Riverside,1.01,Steady
+2027-06,North and Domain,0.98,Steady
+2027-06,South,1.01,Steady
+2027-06,South Central,0.94,Test in a quiet month
+2027-06,West and Lakes,1.01,Steady
+2027-07,Airport,0.97,Steady
+2027-07,Austin ex-campus,0.95,Test in a quiet month
+2027-07,Central,0.91,Test in a quiet month
+2027-07,Downtown,0.91,Test in a quiet month
+2027-07,East and Riverside,0.98,Steady
+2027-07,North and Domain,1.0,Steady
+2027-07,South,0.99,Steady
+2027-07,South Central,0.94,Test in a quiet month
+2027-07,West and Lakes,0.99,Steady
+2027-08,Airport,0.82,Build before the peak
+2027-08,Austin ex-campus,0.9,Test in a quiet month
+2027-08,Central,0.91,Test in a quiet month
+2027-08,Downtown,0.87,Build before the peak
+2027-08,East and Riverside,0.89,Test in a quiet month
+2027-08,North and Domain,0.95,Test in a quiet month
+2027-08,South,0.92,Test in a quiet month
+2027-08,South Central,0.86,Test in a quiet month
+2027-08,West and Lakes,0.95,Test in a quiet month
+2027-09,Airport,1.11,Support the peak
+2027-09,Austin ex-campus,1.02,Build before the peak
+2027-09,Central,1.01,Build before the peak
+2027-09,Downtown,1.11,Support the peak
+2027-09,East and Riverside,0.97,Build before the peak
+2027-09,North and Domain,0.96,Build before the peak
+2027-09,South,1.04,Build before the peak
+2027-09,South Central,0.95,Build before the peak
+2027-09,West and Lakes,0.99,Build before the peak
+2027-10,Airport,1.23,Support the peak
+2027-10,Austin ex-campus,1.19,Support the peak
+2027-10,Central,1.12,Support the peak
+2027-10,Downtown,1.3,Support the peak
+2027-10,East and Riverside,1.19,Support the peak
+2027-10,North and Domain,1.1,Support the peak
+2027-10,South,1.09,Support the peak
+2027-10,South Central,1.15,Support the peak
+2027-10,West and Lakes,1.11,Support the peak
+2027-11,Airport,1.12,Support the peak
+2027-11,Austin ex-campus,0.96,Steady
+2027-11,Central,1.0,Steady
+2027-11,Downtown,0.98,Steady
+2027-11,East and Riverside,0.95,Test in a quiet month
+2027-11,North and Domain,0.89,Build before the peak
+2027-11,South,0.93,Test in a quiet month
+2027-11,South Central,1.0,Build before the peak
+2027-11,West and Lakes,0.96,Steady
+2027-12,Airport,0.98,Steady
+2027-12,Austin ex-campus,1.01,Steady
+2027-12,Central,1.03,Steady
+2027-12,Downtown,0.99,Steady
+2027-12,East and Riverside,0.92,Test in a quiet month
+2027-12,North and Domain,1.1,Support the peak
+2027-12,South,0.99,Steady
+2027-12,South Central,1.05,Support the peak
+2027-12,West and Lakes,1.0,Steady

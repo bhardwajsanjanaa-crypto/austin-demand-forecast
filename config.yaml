@@ -144,3 +144,30 @@ post_holdout:
   # 2027 growth after inflation: assumed 2027 price change = BLS CPI for alcohol away from home,
   # last 12 months available against the 12 before. An assumption, not a forecast.
   inflation_months: 12
+
+# Monthly refresh (src/live.py), run on the 21st of each month by
+# .github/workflows/monthly-refresh.yml. Everything above describes the finished study and stays
+# fixed; the refresh writes its own files to data/live/. To tune the live forecast, change the
+# settings here. The refresh gives advice but never changes them itself.
+live:
+  # More than one model = their simple average. Options: the three names under final.area_models.
+  city_models: ["Seasonal naive + Fri/Sat"]
+  area_models: ["Seasonal naive + Fri/Sat", "ETS + Fri/Sat", "Holt-Winters additive + Fri/Sat"]
+  range_multiplier: {city: 1.0, areas: 1.0}   # above 1 = wider ranges
+  # Every month, all candidate models are re-tested on the latest data: from each of the last
+  # `n_origins` possible start dates, forecast `horizon` months ahead.
+  challenger: {horizon: 6, n_origins: 9}
+  # When to give which advice. These thresholds are judgment calls, set to avoid reacting to noise.
+  rules:
+    recent_months: 12          # score to date = the latest 12 scored months
+    bias_months: 3             # this many misses in a row in the same direction ...
+    bias_pct: 3                # ... averaging at least this much = the level is off
+    challenger_gain_pct: 10    # another model must cut the error by at least this share ...
+    challenger_min_wins: 7     # ... and win at this many of the 9 start dates ...
+    challenger_checks: 2       # ... in this many monthly checks in a row, before switching
+    range_low_pct: 65          # widen the 80% ranges if they catch fewer months than this
+  # Safety stops: if one is hit, nothing is published and the run fails with the reason.
+  stops:
+    history_revision_pct: 5    # a past month's Austin total moved by more than this
+    rows_lost_pct: 1           # the portal has this many fewer rows than last time
+    forecast_change_pct: 5     # the 2027 total moved by more than this in one refresh

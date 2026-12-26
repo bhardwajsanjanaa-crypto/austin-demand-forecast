@@ -11,6 +11,8 @@ Steps
   3. Refit the models in config `live` and forecast from the next month to December 2027.
   4. Keep every forecast ever made (forecast_log.csv). Score each new month against the last
      forecast made before it was known, next to the baseline (seasonal naive).
+     Past months are re-scored with the latest revised sales. change_log.csv keeps one line per
+     check and series: the error then, and how far the 2027 forecast is from the study's original one.
   5. Re-test the candidate models on the latest data.
   6. Turn 4 and 5 into advice: keep, watch or change, with the setting to edit. Advice only:
      models are changed by a person, in config.yaml.
@@ -159,7 +161,8 @@ def score(log: pd.DataFrame, hist: pd.DataFrame) -> pd.DataFrame:
 
 def test_year() -> pd.DataFrame:
     """The study's 12 held-out months, so the record does not start empty. Forecast in one go from
-    October 2025; figures as scored then."""
+    October 2025. `performance` replaces the sales with the latest revised figures; the study's own
+    score (reports/final/holdout_summary.csv) stays as it was."""
     h = pd.read_csv(fn.PROCESSED / "holdout_2026.csv", parse_dates=["month"])
     base = h[h["model"] == fn.BASELINE].rename(columns={"point": "baseline"})[["series", "month", "baseline"]]
     h = h[h["model"] == fn.FINAL].merge(base, on=["series", "month"]).rename(columns={"point": "forecast"})
@@ -170,12 +173,60 @@ def test_year() -> pd.DataFrame:
 
 
 def performance(log: pd.DataFrame, hist: pd.DataFrame, before: pd.DataFrame) -> pd.DataFrame:
+    """Every scored month, always against the latest revised sales, so one revision cannot leave a
+    warning standing on figures the Comptroller has since corrected."""
+    before = before.assign(actual=[hist.at[m, s] if m in hist.index and s in hist else a
+                                   for m, s, a in zip(before["month"], before["series"], before["actual"])])
     p = pd.concat([d for d in (before, score(log, hist)) if len(d)], ignore_index=True)
     # Miss = actual against forecast: positive means sales beat the forecast.
     p["miss_pct"] = 100 * (p["actual"] / p["forecast"] - 1)
     p["baseline_miss_pct"] = 100 * (p["actual"] / p["baseline"] - 1)
     p["inside_80"] = p["actual"].between(p["lo_80"], p["hi_80"])
     return p.sort_values(["series", "month"]).reset_index(drop=True)
+
+
+def original_forecast() -> pd.DataFrame:
+    """The study's forecast (November 2026 to December 2027), months x series. It never changes."""
+    f = pd.read_csv(fn.PROCESSED / "forecast_2027.csv", parse_dates=["month"])
+    return f.pivot(index="month", columns="series", values="point")
+
+
+def against_original(hist: pd.DataFrame, fc: pd.DataFrame, series: list[str]) -> pd.DataFrame:
+    """Month by month: the original forecast next to the latest view (actual sales once filed)."""
+    first, rows = original_forecast(), []
+    for s in series:
+        now = full_path(hist, fc, s)
+        for m, was in first[s].items():
+            rows.append({"series": s, "month": m, "original_forecast": was, "latest": now[m],
+                         "latest_is": "actual" if m <= hist.index.max() else "forecast",
+                         "difference_pct": 100 * (now[m] / was - 1)})
+    return pd.DataFrame(rows)
+
+
+def change_rows(perf: pd.DataFrame, versus: pd.DataFrame, made_on: str, cutoff: pd.Timestamp, verdict: str) -> pd.DataFrame:
+    """This check's lines in change_log.csv, one per series: error over the latest 12 scored months and
+    the 2027 total, each next to the study's original figure."""
+    tested = pd.read_csv(fn.OUT / "holdout_summary.csv").query("model == @fn.FINAL").set_index("unique_id")["WAPE_pct"]
+    rows = []
+    for s, v in versus[versus["month"].dt.year == 2027].groupby("series", sort=False):
+        p = perf[perf["series"] == s].sort_values("month").tail(RULES["recent_months"])
+        now, was = v["latest"].sum(), v["original_forecast"].sum()
+        rows.append({"made_on": made_on, "data_through": cutoff, "series": s, "months_scored": len(p),
+                     "error_pct": wape(p["actual"], p["forecast"]), "baseline_error_pct": wape(p["actual"], p["baseline"]),
+                     "original_error_pct": tested[s], "total_2027": now, "original_total_2027": was,
+                     "total_vs_original_pct": 100 * (now / was - 1), "verdict": verdict})
+    return pd.DataFrame(rows)
+
+
+def original_rows(series: list[str]) -> pd.DataFrame:
+    """The first lines of change_log.csv: the study's own error and forecast, as published."""
+    t = pd.read_csv(fn.OUT / "holdout_summary.csv").set_index(["model", "unique_id"])["WAPE_pct"]
+    total = original_forecast().loc["2027"].sum()
+    return pd.DataFrame([{"made_on": str(fn.FIN_POST["decided_on"]), "data_through": STUDY_CUTOFF, "series": s,
+                          "months_scored": fn.CFG["holdout_months"], "error_pct": t[(fn.FINAL, s)],
+                          "baseline_error_pct": t[(fn.BASELINE, s)], "original_error_pct": t[(fn.FINAL, s)],
+                          "total_2027": total[s], "original_total_2027": total[s], "total_vs_original_pct": 0.0,
+                          "verdict": "original"} for s in series])
 
 
 # 5. Re-test the candidates -----------------------------------------------------------------
@@ -271,8 +322,8 @@ def advise(perf: pd.DataFrame, ch_log: pd.DataFrame) -> list[dict]:
 
     # Against the baseline.
     m, b = wape(recent["actual"], recent["forecast"]), wape(recent["actual"], recent["baseline"])
-    add("keep" if m <= b else "watch", "Accuracy", f"Error over the latest {len(recent)} scored months: {m:.1f}%, against "
-        f"{b:.1f}% for simply repeating last year.",
+    add("keep" if m <= b else "watch", "Accuracy", f"Error over the latest {len(recent)} scored months: {m:.2f}%, against "
+        f"{b:.2f}% for simply repeating last year.",
         "Nothing to change." if m <= b else "The model is not earning its place right now. See the model re-test.")
 
     # Another model.
@@ -386,18 +437,27 @@ def refresh(raw_all: pd.DataFrame, hist: pd.DataFrame, made_on: str, meta: dict,
     status["advice"] = advise(perf, ch_log)
     status["verdict"] = status["advice"][0]["level"]
 
+    series = [EX_CAMPUS, *sorted(set(perf["series"]) - {EX_CAMPUS})]
+    versus = against_original(hist, fc, series)
+    changes = read_log("change_log.csv", folder)
+    changes = original_rows(series) if changes.empty else changes[changes["made_on"] != made_on]
+    changes = pd.concat([changes, change_rows(perf, versus, made_on, cutoff, status["verdict"])], ignore_index=True)
+
     folder.mkdir(parents=True, exist_ok=True)
     num = {c: 0 for c in ("point", *fn.BANDS, "planning_low", "planning_high", "baseline", "actual", "forecast",
-                          "first_forecast")}
+                          "first_forecast", "original_forecast", "latest", "total_2027", "original_total_2027")}
     h_out = hist.loc["2015-01":].stack().rename("sales").reset_index()
     h_out.columns = ["month", "series", "sales"]
     for name, df in {"forecast": fc.round(num), "history_monthly": h_out.round(0), "planning_calendar": calendar(hist, fc),
                      "year_totals": years, "forecast_log": log.round(num),
                      "performance": perf.round({**num, "miss_pct": 2, "baseline_miss_pct": 2}),
-                     "model_retest": ch_log.round({"error_pct": 3}), "revisions": rev}.items():
+                     "model_retest": ch_log.round({"error_pct": 3}), "revisions": rev,
+                     "against_original": versus.round({**num, "difference_pct": 2}),
+                     "change_log": changes.round({**num, "error_pct": 3, "baseline_error_pct": 3, "original_error_pct": 3,
+                                                  "total_vs_original_pct": 2})}.items():
         df.to_csv(folder / f"{name}.csv", index=False, date_format="%Y-%m")
     (folder / "status.json").write_text(json.dumps(status, indent=2) + "\n")
-    (folder / "monthly_check.md").write_text(report(status, perf, ch, rev, years))
+    (folder / "monthly_check.md").write_text(report(status, perf, ch, rev, years, changes))
     return status
 
 
@@ -405,7 +465,8 @@ def refresh(raw_all: pd.DataFrame, hist: pd.DataFrame, made_on: str, meta: dict,
 VERDICT = {"keep": "Keep the model as it is", "watch": "Keep the model, but watch it", "change": "Tuning suggested"}
 
 
-def report(status: dict, perf: pd.DataFrame, ch: pd.DataFrame, rev: pd.DataFrame, years: pd.DataFrame) -> str:
+def report(status: dict, perf: pd.DataFrame, ch: pd.DataFrame, rev: pd.DataFrame, years: pd.DataFrame,
+           changes: pd.DataFrame) -> str:
     m = lambda v: f"${v / 1e9:.3f}B" if v >= 1e9 else f"${v / 1e6:.1f}M"
     through = pd.Timestamp(status["data_through"])
     y = years.set_index("series").loc[EX_CAMPUS]
@@ -433,7 +494,13 @@ def report(status: dict, perf: pd.DataFrame, ch: pd.DataFrame, rev: pd.DataFrame
     for r in last.sort_values("actual", ascending=False).itertuples():
         lines.append(f"| {'Austin' if r.series == EX_CAMPUS else r.series} | {m(r.actual)} | {m(r.forecast)} | {r.miss_pct:+.1f}% | "
                      f"{r.baseline_miss_pct:+.1f}% | {'yes' if r.inside_80 else 'NO'} |")
-    lines += ["", "Miss = actual against forecast. Austin excludes UT campus and large festival filings.", "",
+    lines += ["", "Miss = actual against forecast, with the latest revised sales. Austin excludes UT campus and large festival filings.", "",
+              "## Change since the original forecast", "",
+              "| Series | Error, latest 12 months | Original test error | 2027 now | 2027 original | Difference |", "|---|---|---|---|---|---|"]
+    for r in changes[changes["made_on"] == status["checked_on"]].itertuples():
+        lines.append(f"| {'Austin' if r.series == EX_CAMPUS else r.series} | {r.error_pct:.2f}% | {r.original_error_pct:.2f}% | "
+                     f"{m(r.total_2027)} | {m(r.original_total_2027)} | {r.total_vs_original_pct:+.1f}% |")
+    lines += ["", "Original = the study of December 2026. Every check is kept in `data/live/change_log.csv`.", "",
               "## Does it need tuning?", "", "| | Finding | What to do |", "|---|---|---|"]
     for a in status["advice"]:
         lines.append(f"| **{a['level'].upper()}** | {a['finding']} | {a['action']} |")

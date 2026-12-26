@@ -95,8 +95,19 @@ def test_tracker_shows_the_verdict_and_every_piece_of_advice():
     page = " ".join(m.value for m in at.markdown)
     assert "Is the forecast holding up?" in page
     assert all(a["finding"] in page and a["action"] in page for a in status["advice"])
+    log = pd.read_csv(LIVE / "change_log.csv")
+    latest = log[log.series == EX].sort_values("made_on").iloc[-1]
+    assert any(m.value == f"{latest.error_pct:.2f}%" for m in at.metric)  # the latest error, not the original one
+
+    def shown(at):
+        return next(d.value for d in at.dataframe if "Change from original" in d.value)
+
+    assert len(shown(at)) == log.made_on.nunique() and "(original)" in shown(at).Checked.iloc[-1]
+    assert shown(at)["Error, last 12 months"].iloc[0] == f"{latest.error_pct:.2f}%"
     at.selectbox(key="track_area").select("Downtown").run()
     assert not at.exception
+    row = log[log.series == "Downtown"].sort_values("made_on").iloc[-1]
+    assert shown(at)["Change from original"].iloc[0] == f"{row.total_vs_original_pct:+.2f}%"
 
 
 def test_map_shapes_cover_every_forecast_area():

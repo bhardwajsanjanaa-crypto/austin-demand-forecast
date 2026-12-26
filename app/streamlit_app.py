@@ -55,6 +55,7 @@ def load(version: float) -> dict:
             "years": read(LIVE / "year_totals.csv").set_index("series"),
             "status": json.loads((LIVE / "status.json").read_text()), "perf": read(LIVE / "performance.csv"),
             "retest": pd.read_csv(LIVE / "model_retest.csv"),
+            "changes": pd.read_csv(LIVE / "change_log.csv"), "versus": read(LIVE / "against_original.csv"),
             "summary": read(FINAL_DIR / "holdout_summary.csv").rename(columns={"unique_id": "series"}),
             "share": read(EXPLORE / "area_share_by_year.csv"),
             "areas": pd.read_csv(REFERENCE / "areas.csv", dtype={"zip5": str}),
@@ -496,7 +497,7 @@ with tab_track:
                 unsafe_allow_html=True)
     waiting = STATUS["waiting_for"]
     st.caption(f"Last checked {pd.Timestamp(STATUS['checked_on']):%B %d, %Y}. Complete data through {THROUGH:%B %Y}."
-               + (f" {pd.Timestamp(waiting['month']):%B %Y} is still filling up: {waiting['filed_pct']:.0f}% of regular "
+               + (f" {pd.Timestamp(waiting['month']):%B %Y} is still filling up: {waiting['filed_pct']:.1f}% of regular "
                   "filers have reported (99% needed)." if waiting else "") + " Checked on the 21st of every month.")
     perf = D["perf"]
     pick = st.columns([1, 2])[0].selectbox("Select Area", [EX, *sorted(set(perf.series) - {EX})], format_func=name,
@@ -510,8 +511,8 @@ with tab_track:
     m1, m2, m3 = st.columns(3)
     m1.metric(f"Latest scored month: {now.month:%B %Y}", f"{now.miss_pct:+.1f}%",
               f"{money(now.actual)} actual, {money(now.forecast)} forecast", delta_color="off", delta_arrow="off")
-    m2.metric(f"Error over the last {len(p12)} months", f"{error('forecast'):.1f}%",
-              f"{error('baseline'):.1f}% if we had just repeated last year", delta_color="off", delta_arrow="off")
+    m2.metric(f"Error over the last {len(p12)} months", f"{error('forecast'):.2f}%",
+              f"{error('baseline'):.2f}% if we had just repeated last year", delta_color="off", delta_arrow="off")
     m3.metric("Months inside the likely range", f"{int(p12.inside_80.sum())} of {len(p12)}", "about 8 in 10 expected",
               delta_color="off", delta_arrow="off")
     with st.container(border=True, key="card_track"):
@@ -530,7 +531,8 @@ with tab_track:
                                showarrow=False, xanchor="left", font={"color": INK})
         fig.update_xaxes(tickformat="%b %Y")
         st.plotly_chart(layout(fig, 380), width="stretch", key="track_chart")
-        st.caption("Each month is scored against the last forecast made before that month was known. "
+        st.caption("Uses the latest revised sales, updated monthly. Each month is scored against the last forecast made "
+                   "before that month was known. "
                    + ("November 2025 to October 2026 is the study's test year, forecast in one go from October 2025."
                       if (p.source == "test year").any() else "") + ("" if len(live) else " No month has been scored live yet."))
     st.markdown("##### Does it need tuning?")
@@ -545,6 +547,26 @@ with tab_track:
         st.dataframe(pd.DataFrame({g: [f"{v:.1f}%" + (" (in use)" if m == used[g] else "") for m, v in table[g].items()]
                                    for g in table}, index=table.index.rename("Model")), width="stretch")
         st.caption("Average error of 6-month forecasts from the 9 most recent start dates. Areas = average over the 8 areas.")
+
+    st.markdown(f"##### Change since the original forecast: {name(pick)}")
+    log = D["changes"][D["changes"].series == pick].sort_values("made_on", ascending=False)
+    st.dataframe(pd.DataFrame({
+        "Checked": [f"{pd.Timestamp(r.made_on):%b %d, %Y}" + (" (original)" if r.verdict == "original" else "")
+                    for r in log.itertuples()],
+        "Data through": [f"{pd.Timestamp(d):%b %Y}" for d in log.data_through],
+        "Error, last 12 months": [f"{v:.2f}%" for v in log.error_pct],
+        "Error if we repeat last year": [f"{v:.2f}%" for v in log.baseline_error_pct],
+        "2027 forecast": [f"${v / 1e6:,.1f} million" for v in log.total_2027],
+        "Change from original": [f"{v:+.2f}%" for v in log.total_vs_original_pct]}), hide_index=True, width="stretch")
+    st.caption("One line is added at every check, newest first. The original line is the study's own test and forecast, and "
+               "never changes. As months are filed, the 2027 figure becomes actual sales plus the remaining forecast.")
+    with st.expander("Original and latest forecast by month"):
+        v = D["versus"][D["versus"].series == pick].sort_values("month")
+        st.dataframe(pd.DataFrame({
+            "Month": v.month.dt.strftime("%b %Y"), "Original forecast": [f"${x / 1e6:.1f} million" for x in v.original_forecast],
+            "Latest": [f"${x / 1e6:.1f} million" for x in v.latest], "Latest is": v.latest_is.map({"actual": "Actual sales",
+                                                                                              "forecast": "Forecast"}),
+            "Difference": [f"{x:+.1f}%" for x in v.difference_pct]}), hide_index=True, width="stretch")
 
 # About -------------------------------------------------------------------------------------
 with tab_about:
@@ -621,7 +643,7 @@ not model forecasts.
    For the areas, November and December 2027 ranges are widened because errors grew 13 to 14 months ahead.
 9. **Monthly refresh.** On the 21st of each month a scheduled job downloads all filings again, adds any month where
    at least 99% of regular filers have reported, refits the models and scores the last forecast. The Forecast
-   tracker tab shows the result. Steps 1 to 8 describe the original study of December 2026 and do not change, and
+   tracker tab shows the result and keeps a log of every check. Steps 1 to 8 describe the original study of December 2026 and do not change, and
    neither do the area shares and weekend effect in Key findings.
 
 **Limits.** One test year is a small check. {THROUGH:%B %Y} figures are provisional. The 2027 price rise is an

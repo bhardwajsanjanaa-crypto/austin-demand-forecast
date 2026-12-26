@@ -1,6 +1,6 @@
 {
   "checked_on": "2026-12-26",
-  "snapshot": "2026-12-26",
+  "snapshot": "2026-12-25",
   "portal_updated": "2026-12-24",
   "rows": 248324,
   "waiting_for": {
@@ -18,18 +18,18 @@
     "Holt-Winters additive + Fri/Sat"
   ],
   "total_2027": 1152280646,
-  "total_2027_before": 1155298951,
+  "total_2027_before": 1152280646,
   "advice": [
     {
-      "level": "watch",
+      "level": "keep",
       "topic": "Misses",
-      "finding": "Austin sales landed above the likely range 2 months in a row.",
-      "action": "Look for a cause first: revisions, a one-off event, a new pattern. Switch models only if the model re-test below agrees."
+      "finding": "Austin's latest scored month was inside the likely range.",
+      "action": "Nothing to change."
     },
     {
       "level": "keep",
       "topic": "Accuracy",
-      "finding": "Error over the latest 12 scored months: 2.5%, against 4.0% for simply repeating last year.",
+      "finding": "Error over the latest 12 scored months: 2.45%, against 3.89% for simply repeating last year.",
       "action": "Nothing to change."
     },
     {
@@ -47,7 +47,7 @@
     {
       "level": "keep",
       "topic": "Ranges, Austin",
-      "finding": "Austin: the likely range caught 75% of the latest 12 months (target 80%).",
+      "finding": "Austin: the likely range caught 83% of the latest 12 months (target 80%).",
       "action": "Nothing to change."
     },
     {
@@ -57,5 +57,5 @@
       "action": "Nothing to change."
     }
   ],
-  "verdict": "watch"
+  "verdict": "keep"
 }

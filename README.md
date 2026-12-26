@@ -104,9 +104,10 @@ On the 21st of each month a scheduled GitHub Actions job (`.github/workflows/mon
 1. **New filings.** All Austin filings are downloaded again, because the Comptroller also corrects past months. The raw file is not kept in the repo.
 2. **Complete months only.** A month is added once at least 99% of continuing filers have reported and the report count is at least 98% of normal, the same rule as in the study. Reports are due on the 20th of the following month and then take time to appear, so a refresh usually adds the month before last.
 3. **Forecast.** The models are refitted and the rest of 2027 is forecast again. 2027 totals combine actual months with the remaining forecast.
-4. **Score.** Every forecast is kept in `forecast_log.csv`. Each new month is scored against the last forecast made before it was known, next to the baseline.
-5. **Re-test.** The candidate models are compared again on the latest data: 6-month forecasts from the 9 most recent start dates.
-6. **Advice.** `monthly_check.md`, also posted as a GitHub issue, says keep, watch or change for each part, with the setting to edit. A switch of model is suggested only when another model cuts the error by at least 10% and wins at 7 or more of the 9 start dates, in two monthly checks in a row. These thresholds are judgment calls, set in `config.yaml` (`live.rules`).
+4. **Score.** Every forecast is kept in `forecast_log.csv`. Each new month is scored against the last forecast made before it was known, next to the baseline. Scores always use the latest revised sales, so the live error can differ slightly from the study's test result above (2.53%), which never changes.
+5. **Log.** `change_log.csv` gains one line per series at every check: the error over the latest 12 months and the 2027 total, each next to the study's original figure. `against_original.csv` compares the original and the latest forecast month by month.
+6. **Re-test.** The candidate models are compared again on the latest data: 6-month forecasts from the 9 most recent start dates.
+7. **Advice.** `monthly_check.md`, also posted as a GitHub issue, says keep, watch or change for each part, with the setting to edit. A switch of model is suggested only when another model cuts the error by at least 10% and wins at 7 or more of the 9 start dates, in two monthly checks in a row. These thresholds are judgment calls, set in `config.yaml` (`live.rules`).
 
 **To tune the forecast,** edit the `live` section of `config.yaml`, then run the job from the Actions tab or wait for the next one. Models are never switched automatically.
 

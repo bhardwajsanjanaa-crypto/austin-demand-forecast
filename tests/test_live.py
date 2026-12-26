@@ -59,6 +59,28 @@ def test_months_are_scored_against_the_last_forecast_made_before_them():
     assert live.score(log, pd.DataFrame({EX_CAMPUS: [1.0]}, index=[pd.Timestamp("2026-10-01")])).empty
 
 
+def test_scores_use_the_latest_revised_sales():
+    oct_ = pd.Timestamp("2026-10-01")
+    before = pd.DataFrame([{"source": "test year", "series": EX_CAMPUS, "month": oct_, "made_on": "", "months_ahead": 12,
+                            "actual": 106.0, "forecast": 100.0, "lo_80": 95.0, "hi_80": 105.0, "baseline": 95.0,
+                            "first_forecast": 100.0}])
+    log = pd.DataFrame(columns=["made_on", "data_through", "series", "month", "point", "lo_80", "hi_80", "baseline"])
+    revised = live.performance(log, pd.DataFrame({EX_CAMPUS: [104.0]}, index=[oct_]), before).iloc[0]
+    assert revised.actual == 104 and np.isclose(revised.miss_pct, 4) and revised.inside_80
+    kept = live.performance(log, pd.DataFrame({EX_CAMPUS: [1.0]}, index=[pd.Timestamp("2026-09-01")]), before).iloc[0]
+    assert kept.actual == 106 and not kept.inside_80  # nothing newer on file: keep the figure we have
+
+
+def test_change_against_the_original_uses_actual_sales_once_filed():
+    first = live.original_forecast()[EX_CAMPUS]
+    nov = pd.Timestamp("2026-11-01")
+    hist = pd.DataFrame({EX_CAMPUS: [first[nov] * 1.1]}, index=[nov])
+    fc = pd.DataFrame({"series": EX_CAMPUS, "month": first.index[1:], "point": first.to_numpy()[1:] * 0.9})
+    v = live.against_original(hist, fc, [EX_CAMPUS]).set_index("month")
+    assert v.at[nov, "latest_is"] == "actual" and np.isclose(v.at[nov, "difference_pct"], 10)
+    assert (v.latest_is.iloc[1:] == "forecast").all() and np.allclose(v.difference_pct.iloc[1:], -10)
+
+
 def test_one_miss_waits_and_two_in_a_row_ask_for_a_review():
     ch = retest("2026-11", {}, {})
     assert levels(live.advise(scored([0, 0, 8], [True, True, False]), ch))["Misses"] == "keep"
@@ -131,6 +153,23 @@ def test_first_forecast_on_file_is_the_studys():
     first = log[log.made_on == log.made_on.min()].set_index(["series", "month"]).point
     study = pd.read_csv(live.fn.PROCESSED / "forecast_2027.csv").set_index(["series", "month"]).point
     assert np.allclose(first, study.reindex(first.index), atol=1)
+
+
+@needs_run
+def test_change_log_starts_with_the_study_and_matches_the_latest_files():
+    log = pd.read_csv(live.LIVE / "change_log.csv")
+    assert not log.duplicated(["made_on", "series"]).any() and log.groupby("made_on").series.nunique().eq(9).all()
+    ex = log[log.series == EX_CAMPUS].sort_values("made_on")
+    first, now = ex.iloc[0], ex.iloc[-1]
+    summary = pd.read_csv(live.fn.OUT / "holdout_summary.csv").set_index(["model", "unique_id"]).WAPE_pct
+    assert first.verdict == "original" and np.isclose(first.error_pct, summary[(live.fn.FINAL, EX_CAMPUS)], atol=0.001)
+    assert ex.original_error_pct.nunique() == 1 and ex.original_total_2027.nunique() == 1  # the original never moves
+    status = json.loads((live.LIVE / "status.json").read_text())
+    assert now.made_on == status["checked_on"] and np.isclose(now.total_2027, status["total_2027"], atol=20)
+    p = pd.read_csv(live.LIVE / "performance.csv").merge(pd.read_csv(live.LIVE / "history_monthly.csv"), on=["series", "month"])
+    assert np.allclose(p.actual, p.sales, atol=1)  # every score uses the sales on file now
+    p = p[p.series == EX_CAMPUS].sort_values("month").tail(12)
+    assert np.isclose(now.error_pct, live.wape(p.actual, p.forecast), atol=0.001)
 
 
 @needs_run

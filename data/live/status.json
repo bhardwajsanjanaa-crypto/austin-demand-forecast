@@ -1,11 +1,11 @@
 {
-  "checked_on": "2026-12-20",
-  "snapshot": "2026-12-17",
-  "portal_updated": "2026-12-12",
-  "rows": 247180,
+  "checked_on": "2026-12-26",
+  "snapshot": "2026-12-26",
+  "portal_updated": "2026-12-24",
+  "rows": 248324,
   "waiting_for": {
     "month": "2026-11",
-    "filed_pct": 16.8
+    "filed_pct": 94.5
   },
   "data_through": "2026-10",
   "new_months": [],
@@ -17,8 +17,8 @@
     "ETS + Fri/Sat",
     "Holt-Winters additive + Fri/Sat"
   ],
-  "total_2027": 1155298951,
-  "total_2027_before": null,
+  "total_2027": 1152280646,
+  "total_2027_before": 1155298951,
   "advice": [
     {
       "level": "watch",
@@ -35,13 +35,13 @@
     {
       "level": "keep",
       "topic": "Model re-test, Austin",
-      "finding": "Austin: Seasonal naive + Fri/Sat (in use) 2.2% error, Average of all three 2.4%, better at 3 of 9 start dates.",
+      "finding": "Austin: Seasonal naive + Fri/Sat (in use) 2.2% error, Average of all three 2.3%, better at 3 of 9 start dates.",
       "action": "No model is clearly better. Nothing to change."
     },
     {
       "level": "keep",
       "topic": "Model re-test, Areas",
-      "finding": "Areas: Average of all three (in use) 4.2% error, Holt-Winters + Fri/Sat 5.0%, better at 0 of 9 start dates.",
+      "finding": "Areas: Average of all three (in use) 4.1% error, Holt-Winters + Fri/Sat 5.0%, better at 0 of 9 start dates.",
       "action": "No model is clearly better. Nothing to change."
     },
     {

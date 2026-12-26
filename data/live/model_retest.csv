@@ -9,3 +9,13 @@ made_on,data_through,group,model,error_pct,wins_vs_in_use,start_dates,in_use
 2026-12-20,2026-10,Areas,Holt-Winters + Fri/Sat,5.001,0,9,False
 2026-12-20,2026-10,Areas,Average of all three,4.156,0,9,True
 2026-12-20,2026-10,Areas,Seasonal naive (baseline),6.08,0,9,False
+2026-12-26,2026-10,Austin,Seasonal naive + Fri/Sat,2.183,0,9,True
+2026-12-26,2026-10,Austin,ETS + Fri/Sat,2.479,2,9,False
+2026-12-26,2026-10,Austin,Holt-Winters + Fri/Sat,2.78,2,9,False
+2026-12-26,2026-10,Austin,Average of all three,2.347,3,9,False
+2026-12-26,2026-10,Austin,Seasonal naive (baseline),3.316,0,9,False
+2026-12-26,2026-10,Areas,Seasonal naive + Fri/Sat,5.751,0,9,False
+2026-12-26,2026-10,Areas,ETS + Fri/Sat,5.032,1,9,False
+2026-12-26,2026-10,Areas,Holt-Winters + Fri/Sat,4.978,0,9,False
+2026-12-26,2026-10,Areas,Average of all three,4.136,0,9,True
+2026-12-26,2026-10,Areas,Seasonal naive (baseline),6.059,0,9,False
